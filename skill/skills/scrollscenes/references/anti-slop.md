@@ -27,7 +27,7 @@ A clean result does not prove that the page is original, so the questions at the
 | Frosted glass panels (`glass-panels`) | Costs performance and has no reason | A solid surface with a line |
 | Emoji as icons (`emoji-icons`) | Looks different on every device | The brand's own marks, or no icon |
 | Every section centered (`everything-centered`) | No rhythm, hard to read | Align to one edge and center only the big moment |
-| The same few default fonts for display (`default-headline-font`) | Nobody chose it | The brand's font, or one with a reason |
+| The same few default fonts for display (`default-headline-font`) | Nobody chose it | The brand's font, or one with a reason. The list is in [build-recipes.md](build-recipes.md), craft-lint checks it |
 | "Unlock", "seamless", "supercharge", "not just X but Y" (`stock-phrases`) | True of anything | What it does, with a real noun and number |
 | Everything fades and slides up (`reveal-everywhere`) | Motion without a job | [motion-rules.md](motion-rules.md) |
 | Lorem ipsum, "Your text here" (`placeholder-copy`) | Unfinished | Real copy, or cut it |

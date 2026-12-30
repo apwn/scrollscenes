@@ -34,6 +34,17 @@ Ideas to start from. Step 5 still asks for ONE signature move that only this bra
 ## References (look, don't copy)
 Oryzo AI (studio-lit product stage, callout rings), Why Zero (continuous narrative pacing, interactive UI inside the story), Apple AirPods Pro product pages (scroll-controlled product film).
 
+## Craft defaults
+Only for what the brand does not decide. Sizes are desktop / phone in px. Values and fluid sizes are in [tokens.css](tokens.css), other levels in [design-plan.md](../../references/design-plan.md).
+
+| | Default |
+|---|---|
+| Fonts | Bricolage Grotesque, 600 to 800. Text: the same, or Switzer. Geist Mono for logs and numbers |
+| h1 | L2, 72 / 36, heavy. The calm L1 version: 52 / 32 |
+| Section padding | 144 / 64 (L1: 128 / 64) |
+| Radii | Cards 12 to 16 px, controls 12 px or a pill |
+| Motion | Controls 150 ms `--ease-ui`. Stage 900 ms, the character arrives in 1200 and leaves in 700 ms |
+
 ## Pitfalls
 - Fake UI that does not match the real product.
 - 3D scenes that tank mobile performance.

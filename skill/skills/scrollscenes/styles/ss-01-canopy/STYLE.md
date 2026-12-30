@@ -33,6 +33,17 @@ Ideas to start from. Step 5 still asks for ONE signature move that only this bra
 ## References (look, don't copy)
 Explore Primland, Tengile MalaMala, Veluwe Nature Cabins, 100 Lost Species, Breathing with the Forest. The best of these keep Inquire / Book / Shop visible at all times.
 
+## Craft defaults
+Only for what the brand does not decide. Sizes are desktop / phone in px. Values and fluid sizes are in [tokens.css](tokens.css), other levels in [design-plan.md](../../references/design-plan.md).
+
+| | Default |
+|---|---|
+| Fonts | Newsreader or Gambetta, 300 or lighter is allowed at poster size. Text: Hanken Grotesk or Switzer |
+| h1 | L4 poster for a place with a big name, 112 / 44. L4 quiet, 56 / 34, or L5 quiet, 40 / 28, for luxury |
+| Section padding | 160 / 80, or full-screen scenes |
+| Radii | Cards 0 to 4 px, controls 2 to 4 px |
+| Motion | Controls 200 ms `--ease-ui`. Scenes 800 to 1600 ms `--ease-scene`, once |
+
 ## Pitfalls
 - Huge video weight (measured nature pages ranged from about 5 MB to over 300 MB on desktop first load).
 - An "enter with sound" gate in front of the content.

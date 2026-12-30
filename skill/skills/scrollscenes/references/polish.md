@@ -24,6 +24,17 @@ For one hero, section or set of small interactions. Read this file, [motion-rule
 | Hero entrance | 1.6 s, fades up, hides the headline | Remove | The headline must show at once |
 | Button hover | `transition: all`, also on touch | Fix | background 150 ms, fine pointers only, plus a pressed state |
 
+Do the same for the look of the scope. The page's own system wins, so the new value is one the page already uses:
+
+| What | Now | Keep, fix or remove | New value and reason |
+|---|---|---|---|
+| Fonts | Two families, body falls back to Arial in buttons | Fix | `font: inherit`. No new font |
+| Type sizes | Seven sizes between 14 and 20 px | Fix | The page's own 16 and 18 |
+| Spacing | 23, 37 and 45 px inside one card | Fix | 24 and 48, already used by its neighbours |
+| Radii | 12 px input inside a 10 px card with 8 px padding | Fix | 2 px inside |
+
+The numbers come from `craft-lint.mjs before --brand scrollscenes/brand.md`. Correct only what is inside the scope, and list the rest under "Seen outside the scope".
+
 Removing is often the best improvement. The signature move is small here: one thing in the hero that only this product could do. If the look changes a lot, sketch one frame first. Then run `plan-check.mjs scrollscenes`.
 
 ## 4. Build (Step 7)
@@ -39,7 +50,7 @@ Removing is often the best improvement. The signature move is small here: one th
 If the hero is in scope, run the hero checkpoint first: `node <skill>/scripts/visual-qa.mjs dist --hero --cta "<button>" --out qa/hero`, then look at `hero-sheet.jpg`.
 
 `node <skill>/scripts/qa.mjs dist --mode polish --before before --level <L> --cta "<button>"`. While fixing, repeat only `--only visual`.
-- Must-pass faults that the old page has too are warnings, and old warnings are notes. New ones count in full.
+- Must-pass faults that the old page has too are warnings, and old warnings are notes. New ones count in full, and craft-lint names each value that is new.
 - It lists changed files and changed text. Each one must be inside the scope.
 - Links, form fields, headings and tracking must all still be there. If the scope removes one, write why in `scrollscenes/kept.md` (format in [modes-and-intake.md](modes-and-intake.md)).
 - At most 100 KB more on the mobile first load.

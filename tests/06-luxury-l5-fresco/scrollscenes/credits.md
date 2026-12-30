@@ -15,3 +15,7 @@
 - Continuity: NOT consistent. Panel 3 shows a plain four-prong ring, panel 4 a ring with scrollwork and double claws. The stone in panel 2 is nearly round. Regenerate before launch.
 - Light: panel 2 has a window shadow on the right that the others do not have. Hidden with a long fade.
 - Sketch style: panels 2 and 4 are red chalk, 1 and 3 are sepia and grey. The loupe in the sketch of panel 1 already has some brass color.
+
+- 30 Dec 2026, ring fix: product sheet made from panel 4 (Magnific imagen-nano-banana-3). Panel 3 colour regenerated with that sheet as reference, then only the ornate setting was composited onto the original panel 3 so the stone stays in the tweezers. The panel 3 sketch still shows the plain ring.
+
+- 30 Dec 2026, panel 3 sketch: redrawn locally, with no Magnific credits. The ring lines were taken from the fixed colour panel and drawn back in the sketch style, so the sketch now has the scrollwork shoulders and paired claws. The stone stays in the tweezers. Lock-check against the colour panel: PASS, shift (0,0), correlation 0.74 / 0.74 / 0.81. Panel 1 still shows only the band, and the stone in panel 2 is still rounder than the emerald cut.

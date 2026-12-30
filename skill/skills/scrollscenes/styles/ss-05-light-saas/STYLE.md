@@ -55,6 +55,17 @@ Ideas to start from. Step 5 still asks for ONE signature move that only this bra
 ## References (look, don't copy)
 WinAds (winads.app): light, friendly SaaS page with a live "posting at 9:00" product queue, plain-words headlines, a three-step setup and an agent section with a one-line connect prompt. ClipStyles (clipstyles.com): agent-native chat demo with checked tool-call steps and real numbers, a before/after comparison, a "follow one clip through" flow, an honest comparison table and a copyable install message. Note: ClipStyles opens a pricing popup over the page, which is a pitfall for a story page; don't cover the story with popups. MiroMiro (miromiro.app): the page is a live product demo (a sample brand card with a "drag from the design to its code" interaction), a concrete before/after table with real values ("Rebuilt from a screenshot" vs "Copied with MiroMiro"), small live widgets for each feature (token swatch, inspector tooltip, easing preview), and an agent chat demo.
 
+## Craft defaults
+Only for what the brand does not decide. Sizes are desktop / phone in px. Values and fluid sizes are in [tokens.css](tokens.css), other levels in [design-plan.md](../../references/design-plan.md).
+
+| | Default |
+|---|---|
+| Fonts | Switzer or General Sans for both. Geist Mono for code |
+| h1 | L2, 72 / 36, or L1, 52 / 32 |
+| Section padding | L2: 144 / 64. L1: 128 / 64 |
+| Radii | Cards 12 to 24 px, controls 10 px or a pill |
+| Motion | Controls 160 ms `--ease-ui`. Reveals 400 to 650 ms `--ease-reveal`, once |
+
 ## Pitfalls
 - Looking like a plain template because the motion is subtle (commit to one strong pinned transformation).
 - Personalization that sends the visitor's input anywhere or writes it with innerHTML.
@@ -71,7 +82,7 @@ WinAds (winads.app): light, friendly SaaS page with a live "posting at 9:00" pro
 4. **Add the pinned transformation** next, since it is the screenshot moment. Add the smaller motions only after it works on a phone.
 5. **SEO and AI agents:** all story copy is real semantic HTML in the initial response (one h1, scene headlines as h2); title, meta description, canonical, lang; Open Graph and card tags using the screenshot moment as the share image; JSON-LD SoftwareApplication with the real offers; llms.txt at the root; sitemap.xml and robots.txt; a short plain-text FAQ. No popup or gate over the story.
 
-**Budget (L2):** mobile first load under 500 KB (aim for under 200 KB); Lighthouse mobile performance at least 95; no web fonts unless subset and small (system font stacks are fine); LCP under 2.5 s; CLS under 0.1.
+**Budget (L2):** mobile first load under 500 KB (aim for under 200 KB); Lighthouse mobile performance at least 95; fonts within the level's budget (60 KB at L1, 90 KB at L2), subset; LCP under 2.5 s; CLS under 0.1.
 
 Starting motion values are in [tokens.css](tokens.css).
 

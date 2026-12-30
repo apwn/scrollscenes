@@ -1,0 +1,115 @@
+#!/usr/bin/env node
+// craft-lint.mjs - 24 checks on type, spacing, shape and motion, with the values it found (Step 8).
+//
+// Usage:
+//   node craft-lint.mjs <url, index.html or folder> [--level <L1..L5>] [--style <SS-NN>] [--mode <mode>]
+//                       [--brand <brand.md|brand.json>] [--json <file>]
+//
+// qa.mjs runs it as the suite "craft". The brand wins: fonts, spacing, radii and easing written in the
+// brand file are accepted. Without --brand-* values, fonts named in its prose count too. Fonts read from
+// the page's own CSS never do: a page cannot excuse itself. The defaults behind the checks:
+// design-plan.md (type, spacing, radii), build-recipes.md (fonts) and motion-rules.md (motion), all in
+// references/.
+//   --level   sets the font budget (check 3). Without it that check is skipped
+//   --style   SS-04 may overshoot (check 21)
+//   --mode    new: "transition: all" is a FAIL, and a brand written for this page does not excuse
+//             four font families
+// Each check ends in an id. Waive a warning in qa-notes.md with it: waive: craft-11 | <reason>
+// Exit code 0 = no FAIL, 1 = FAIL, 2 = error.
+import fs from 'node:fs';
+import { DESKTOP, MOBILE, Report, launch, parse, scrollThrough, toUrl, visit, writeJson } from './lib/common.mjs';
+import { brandOrigin, isFallback, readBrand } from './lib/brand.mjs';
+import { UNCHOSEN, arm, craft } from './lib/craft.mjs';
+
+const { pos, opts } = parse(import.meta.url, { values: ['--level', '--style', '--mode', '--brand', '--json'], min: 1 });
+const url = await toUrl(pos[0]), level = (opts.level || '').toUpperCase(), style = (opts.style || '').toUpperCase(), isNew = (opts.mode || '').toLowerCase() === 'new';
+
+// ---------- what the brand allows ----------
+const brand = opts.brand ? await readBrand(opts.brand, url) : null, sheet = opts.brand ? fs.readFileSync(opts.brand, 'utf8') : '';
+const flat = s => (s || '').toLowerCase().replace(/[^a-z0-9.,()-]/g, ''), numbers = s => [...s.matchAll(/(\d+(?:\.\d+)?)\s?px/g)].map(m => +m[1]);
+const lines = sheet.split('\n'), brandFonts = lines.filter(l => /--brand-font/.test(l)).map(l => flat(l.split(':')[1]?.split(',')[0])).concat([...(isFallback(brand) ? brand.fonts : [brand?.display, brand?.body])].map(flat)).filter(Boolean);
+const brandSpace = lines.filter(l => /padding|spac|gap|margin|gutter/i.test(l) && !/"\w+":\s*\{/.test(l)).flatMap(numbers);
+const brandRadii = lines.filter(l => /radius|radii|rounded|moulded/i.test(l)).flatMap(numbers).concat(Object.values(brand?.radius || {}).map(parseFloat)).filter(Number.isFinite);
+const brandEase = [...sheet.matchAll(/cubic-bezier\([^)]*\)/g)].map(m => flat(m[0]).replace(/\b0\./g, '.')), isBrandEase = f => brandEase.includes(flat(f).replace(/\b0\./g, '.'));
+const near = (v, list) => list.some(x => Math.abs(x - v) <= 1);
+
+// ---------- defaults ----------
+const FONT_KB = { L1: 60, L2: 90, L3: 120, L4: 150, L5: 150 };
+const SCALE = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160], SECTION = [80, 112, 144], GUTTER = [20, 40]; // section and gutter values from the same defaults
+
+const browser = await launch(); let m, d, fluid, fluidM, fontBytes = 0, scripted = false;
+try {
+  const read = async (device, watch) => {
+    const page = await (await browser.newContext(device)).newPage(), jobs = [];
+    if (watch) page.on('response', r => { if (r.request().resourceType() === 'font') jobs.push(r.body().then(b => b.length, () => 0)); if (r.request().resourceType() === 'script') r.text().then(t => (scripted ||= /prefers-reduced-motion/.test(t)), () => {}); });
+    await visit(page, url); await page.evaluate(arm);
+    const bytes = (await Promise.all(jobs)).reduce((a, b) => a + b, 0);
+    if (watch) { fontBytes = bytes; scripted ||= await page.evaluate(() => [...document.scripts].some(s => /prefers-reduced-motion/.test(s.textContent))); }
+    await scrollThrough(page); await page.waitForTimeout(400);
+    return { page, data: await page.evaluate(craft) };
+  };
+  const [a, b] = await Promise.all([read(MOBILE, true), read(DESKTOP, false)]); m = a.data; d = b.data;
+  // A spacing value that changes with the window is fluid on purpose: only fixed ones belong on the scale.
+  const other = async (page, width, height) => { await page.setViewportSize({ width, height }); await page.waitForTimeout(300); return (await page.evaluate(craft)).space; };
+  [fluid, fluidM] = await Promise.all([other(b.page, 1380, 900), other(a.page, 376, 844)]);
+} catch (e) { console.error('ERROR: ' + e.message); await browser.close(); process.exit(2); }
+await browser.close();
+
+const r = new Report('Craft lint: ' + url + (brand ? '\n  Brand values: ' + brandOrigin(brand) : '')), kb = Math.round(fontBytes / 1024);
+/** items: the values found. qa.mjs compares them with the old page in Polish mode. */
+const add = (id, name, status, items = [], ok = '', tail = '') => { r.add(`${name} [craft-${String(id).padStart(2, '0')}]`, status, items.length ? items.slice(0, 8).join('; ') + (items.length > 8 ? ` and ${items.length - 8} more` : '') + tail : ok); r.checks.at(-1).items = items; };
+const both = f => { const out = new Map(); for (const [w, x] of [[390, m], [1440, d]]) for (const i of f(x)) out.set(i, [...(out.get(i) || []), w]); return [...out].map(([i, w]) => i + (w.length === 1 ? ` (${w[0]})` : '')); };
+const keys = k => [...new Set([...Object.keys(m.motion[k]), ...Object.keys(d.motion[k])])];
+const warn = l => (l.length ? 'WARN' : 'PASS');
+
+// ---------- fonts ----------
+const fams = [...m.fonts.families, ...d.fonts.families].filter((f, i, a) => a.findIndex(x => x.family === f.family) === i), mono = fams.find(f => f.mono), counted = fams.filter(f => f !== mono), list = fams.map(f => f.family).join(', ');
+const brandHasAll = !isNew && counted.every(f => brandFonts.includes(flat(f.family)));
+add(1, 'at most 2 font families, plus one mono', counted.length <= 2 || brandHasAll ? 'PASS' : counted.length >= 4 ? 'FAIL' : 'WARN', counted.length > 2 && !brandHasAll ? [`${counted.length}: ${counted.map(f => f.family).join(', ')}`] : [], list + (counted.length > 2 ? ' (the brand uses them)' : ''));
+add(2, 'every @font-face has font-display', d.fonts.noDisplay.length ? 'FAIL' : 'PASS', d.fonts.noDisplay, d.fonts.faces + ' faces');
+if (FONT_KB[level]) add(3, 'font weight is within the level budget', kb > FONT_KB[level] ? 'WARN' : 'PASS', kb > FONT_KB[level] ? [`${kb} KB, budget ${FONT_KB[level]} KB at ${level}`] : [], `${kb} KB of ${FONT_KB[level]} KB`);
+const pre = m.fonts.preload, idle = pre.filter(p => !p.used);
+add(4, 'at most 2 fonts preloaded, all used on the first screen', warn([...(pre.length > 2 ? [1] : []), ...idle]), [...(pre.length > 2 ? [`${pre.length} preloaded: ${pre.map(p => p.file).join(', ')}`] : []), ...idle.map(p => `${p.file} is not used on the first screen`)], pre.map(p => p.file).join(', ') || 'none preloaded');
+const face = d.fonts.display, unchosen = UNCHOSEN.some(f => flat(f) === flat(face)) && !brandFonts.includes(flat(face)) && !brand?.allowed?.includes('default-headline-font');
+add(5, 'display font was chosen [default-headline-font]', unchosen ? 'WARN' : 'PASS', unchosen ? [`${face} is a common default and is not in the brand file`] : [], face);
+
+// ---------- type ----------
+const small = [...(m.body && m.body < 15.95 ? [`body ${m.body}px (390)`] : []), ...(d.body && d.body < 15.95 ? [`body ${d.body}px (1440)`] : []), ...both(x => x.smallBody)];
+add(6, 'body text is 16px or more', warn(small), small, `${m.body}px mobile, ${d.body}px desktop`);
+const tiny = both(x => x.tiny); add(7, 'no text under 12px', tiny.length ? 'FAIL' : 'PASS', tiny);
+add(8, 'paragraphs are 45 to 75ch wide at 1440', warn(d.measure), d.measure);
+const lead = both(x => x.leading); add(9, 'display line height is 0.90 or more, 1.0 in capitals', lead.length ? 'FAIL' : 'PASS', lead);
+const track = both(x => x.tracking); add(10, 'display tracking is not tighter than -0.07em', warn(track), track);
+
+// ---------- spacing and shape ----------
+const off = {}; for (const [k, v] of [...Object.entries(d.space).filter(([k]) => fluid[k]), ...Object.entries(m.space).filter(([k]) => fluidM[k])]) {
+  const [prop, value] = k.split('|'), n = +value; if (near(n, [...SCALE, ...SECTION, ...brandSpace]) || (/padding|margin/.test(prop) && near(n, GUTTER))) continue;
+  (off[n] ??= { n: 0, at: `${v.at} ${prop}` }).n += v.n;
+}
+const offList = Object.entries(off).sort((a, b) => b[1].n - a[1].n);
+r.add('spacing is on the scale [craft-11]', warn(offList), offList.length ? `${offList.length} values: ` + offList.slice(0, 12).map(([v, x]) => `${v}px x${x.n} (${x.at})`).join(', ') + (offList.length > 12 ? ` and ${offList.slice(12).map(([v]) => v + 'px').join(', ')}` : '') : ''); r.checks.at(-1).items = offList.map(([v]) => v + 'px');
+const pads = []; for (const [x, lo, hi, w] of [[m, 48, 112, 390], [d, 80, 240, 1440]]) for (const [i, s] of x.sections.entries()) if (!s.scene) for (const k of i ? ['top', 'bottom'] : ['bottom']) { // the hero's top belongs to the header, not to a gap between sections
+  const v = s[k]; if (v && (v < lo || v > hi) && !near(v, brandSpace)) pads.push(`${v}px ${k} "${s.name}" (${w})`); }
+add(12, 'section padding is 48 to 112px on phones, 80 to 240px on desktop', warn(pads), pads);
+const heads = both(x => x.headings); add(13, 'more space above a heading than below it', warn(heads), heads);
+const radii = Object.entries(d.radii).filter(([v]) => !near(+v, brandRadii)), inner = Object.entries({ ...m.nested, ...d.nested }).filter(([, [a, b]]) => !(near(a, brandRadii) && near(b, brandRadii))).map(([k]) => k);
+const all = Object.entries(d.radii).map(([v, x]) => `${v}px x${x.n} (${x.at})`), many = Object.keys(d.radii).length > 3 && radii.length > 0;
+add(14, 'one radius system', warn([...(many ? [1] : []), ...inner]), [...(many ? [`${all.length} radii: ${all.join(', ')}`] : []), ...inner], all.join(', ') || 'no radii besides pills');
+
+// ---------- motion ----------
+const allT = keys('all'); add(15, 'no "transition: all"', allT.length ? (isNew ? 'FAIL' : 'WARN') : 'PASS', allT);
+const linear = keys('linear'); add(16, 'state changes are not linear', warn(linear), linear);
+const slow = Object.entries({ ...m.motion.slow, ...d.motion.slow }).sort((a, b) => b[1] - a[1]); add(17, 'hover and focus take 200ms or less', slow.some(([, t]) => t > 500) ? 'FAIL' : warn(slow), slow.map(([k]) => k), '', slow.some(([, t]) => t > 500) ? '. Over 500ms fails' : '');
+const ease = keys('easeIn'); add(18, 'entrances do not start with ease-in', warn(ease), ease);
+const exit = keys('exit'); add(19, 'exits are not longer than entrances', warn(exit), exit);
+const stag = keys('stagger'); add(20, 'stagger is 80ms or less, the last item starts within 500ms', warn(stag), stag);
+const over = style === 'SS-04' ? [] : Object.entries({ ...m.motion.over, ...d.motion.over }).filter(([, f]) => !isBrandEase(f)).map(([k]) => k); add(21, 'no overshoot outside SS-04', warn(over), over, style === 'SS-04' ? 'SS-04 may overshoot' : '');
+const lay = keys('layout'); add(22, 'no animated width, height, position, margin or padding', warn(lay), lay);
+const moves = m.moves || d.moves, answered = d.reducedCss > 0 || scripted;
+add(23, 'reduced motion is handled', moves && !answered ? 'FAIL' : 'PASS', moves && !answered ? ['the page animates, and no stylesheet or script asks for prefers-reduced-motion'] : [], !moves ? 'nothing moves' : d.reducedCss ? `${d.reducedCss} CSS blocks` : 'by a script only');
+const zero = keys('zero'); add(24, 'nothing grows from scale(0)', warn(zero), zero);
+if (d.fonts.unreadable) r.add('all stylesheets could be read', 'NOTE', `${d.fonts.unreadable} from another host could not, so their rules were not checked`);
+if (isFallback(brand)) r.add('brand.md has --brand-* values', 'NOTE', brandOrigin(brand));
+r.print();
+if (opts.json) writeJson(opts.json, { url, level, style, ...(brand ? { brandFrom: brand.from } : {}), checks: r.checks, type: { mobile: m.body, desktop: d.body }, fonts: fams, fontKB: kb, sections: { mobile: m.sections, desktop: d.sections } });
+process.exit(r.exitCode);

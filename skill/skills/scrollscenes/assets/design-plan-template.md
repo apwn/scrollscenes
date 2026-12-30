@@ -11,9 +11,15 @@ Four to six values, each with a name and a job. With an existing brand, copy the
 - <name> #000000: <job>
 
 ## Type
-- Display: <family, weight, size on desktop / phone, tracking>
+- Display: <family, weight, h1 and h2 on desktop / phone, line height, tracking>
 - Text: <family, weight, size, line height>
 - Third role, only if needed: <...>
+- Where these come from: <brand.md, or the defaults for this level in design-plan.md>
+
+## Space and shape
+- Section padding, desktop / phone: <...>
+- Spacing scale: <the brand's, or 4 8 12 16 24 32 48 64 96 128 160>
+- Radii, cards / controls: <...>
 
 ## Wireframes
 One small sketch per key scene, for desktop and phone. The phone gets its own arrangement.

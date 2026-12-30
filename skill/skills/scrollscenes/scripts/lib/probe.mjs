@@ -82,7 +82,7 @@ export function collect() {
 }
 
 /** Runs in the page. Finds patterns that make a page look machine-made. Each hit is a hint, not proof. */
-export function tells() {
+export function tells(unchosen = []) {
   const vis = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden'; };
   const txt = el => (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ');
   const all = sel => [...document.querySelectorAll(sel)].filter(vis);
@@ -108,7 +108,7 @@ export function tells() {
   const sectionsCentered = all('main > section, main > div').filter(s => { const h = s.querySelector('h2'); return h && getComputedStyle(h).textAlign === 'center'; });
   hit('everything-centered', sectionsCentered, 5);
   const fam = getComputedStyle(all('h1')[0] || document.body).fontFamily.split(',')[0].replace(/["']/g, '');
-  if (/^(inter|roboto|arial|system-ui|-apple-system|poppins)$/i.test(fam)) out['default-headline-font'] = { count: 1, examples: [fam] };
+  if (unchosen.some(f => f.toLowerCase() === fam.toLowerCase())) out['default-headline-font'] = { count: 1, examples: [fam] };
   hit('stock-phrases', leaf.map(own).filter(t => /\b(seamless(ly)?|supercharge|unlock the power|elevate your|game.?chang|effortless(ly)?|next.level|cutting.edge|in today's|look no further|revolutioni[sz]e)\b/i.test(t)), 1);
   hit('placeholder-copy', leaf.map(own).filter(t => /lorem ipsum|\bTODO\b|\bTBD\b|your (text|headline) here|\[[a-z ]+here\]/i.test(t)), 1);
   return out;

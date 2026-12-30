@@ -1,5 +1,5 @@
 /* SS-03 World. Values measured on thomaskanze.me, one of the demo's source sites. */
-/* Motion and shape for this style. Load after the brand sheet, which defines every --brand-* variable
+/* Type, spacing, motion and shape for this style. Load after the brand sheet, which defines every --brand-* variable
    (see assets/brand-template.md). If the brand has its own easing or radii, those win. */
 :root {
   --ease-camera: cubic-bezier(.22, 1, .36, 1); /* panels and camera arrivals that are not tied to scroll */
@@ -12,4 +12,15 @@
   --depth-back: .15;
   --depth-mid: .4;
   --depth-front: 1;
+
+  /* Craft defaults for L3, desktop / phone in px. Other levels: references/design-plan.md.
+     The brand's own sizes win: write them here instead. */
+  --h1: clamp(2rem, 1.6286rem + 1.524vw, 3rem);  /* 48 / 32 */
+  --h1-line: 1.05;
+  --h1-track: -.02em;
+  --h2: clamp(1.625rem, 1.3rem + 1.333vw, 2.5rem);  /* 40 / 26 */
+  --body: clamp(1rem, .9536rem + .19vw, 1.125rem);  /* 18 / 16, line height 1.5 to 1.65 */
+  --section-y: clamp(3.5rem, 2.2rem + 5.333vw, 7rem);  /* 112 / 56 */
+  --radius-card: var(--brand-radius-card, 8px);
+  --radius-button: var(--brand-radius-button, 8px);
 }

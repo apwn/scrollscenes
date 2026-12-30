@@ -1,0 +1,21 @@
+/* SS-01 Canopy. Defaults from measured reference pages (hotels and places at L4), not from the demo. */
+/* Type, spacing, motion and shape for this style. Load after the brand sheet, which defines every --brand-* variable
+   (see assets/brand-template.md). If the brand has its own easing or radii, those win. */
+:root {
+  --ease-ui: cubic-bezier(.23, 1, .32, 1);     /* 200ms: controls */
+  --ease-scene: cubic-bezier(.19, 1, .22, 1);  /* 800-1600ms, once: a landscape or picture appears */
+  --dur-ui: 200ms;
+  --dur-scene: 1200ms;
+
+  /* Craft defaults for L4, desktop / phone in px. Other levels: references/design-plan.md.
+     The brand's own sizes win: write them here instead. This is the poster size, for a place with a big name.
+     Quiet, when the pictures carry the page: --h1 clamp(2.125rem, 1.6143rem + 2.095vw, 3.5rem), 56 / 34, line height 1.05, tracking 0. */
+  --h1: clamp(2.75rem, 1.1714rem + 6.476vw, 7rem);  /* 112 / 44 */
+  --h1-line: .95;
+  --h1-track: -.02em;
+  --h2: clamp(2rem, 1.2571rem + 3.048vw, 4rem);  /* 64 / 32 */
+  --body: clamp(1rem, .9536rem + .19vw, 1.125rem);  /* 18 / 16, line height 1.5 to 1.65 */
+  --section-y: clamp(5rem, 3.1429rem + 7.619vw, 10rem);  /* 160 / 80 */
+  --radius-card: var(--brand-radius-card, 4px);
+  --radius-button: var(--brand-radius-button, 2px);
+}

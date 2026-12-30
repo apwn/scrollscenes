@@ -51,7 +51,7 @@ This is the only budget table in the skill. `scripts/weight-check.mjs --level L1
 | L5 | 1 MB | 1.5 MB | 3 MB | 3 MB | 6 MB | ≥ 90 |
 
 - **Cap** is a hard fail. **Target** is a warning: explain it or fix it.
-- **Fonts have a soft cap inside the budget** (mobile first load, a warning): **120 KB at L1 and L2, 200 KB at L3 to L5.** Two or three subset files at 15 to 45 KB each fit with room to spare; the higher cap leaves space for one large display face. Fonts are the weight nobody notices: 11 of the 20 measured reference pages load more than 150 KB of them, and 6 more than 300 KB. Over the cap, subset first, then drop a weight or an axis, then a family. If the brand's own font cannot get smaller, keep it and waive the warning with that reason.
+- **Fonts have a soft cap inside the budget** (mobile first load, a warning): **120 KB at L1 and L2, 200 KB at L3 to L5.** Two or three subset files at 15 to 45 KB each fit with room to spare; the higher cap leaves space for one large display face. Fonts are the weight nobody notices: 11 of the 20 measured reference pages load more than 150 KB of them, and 6 more than 300 KB. Aim lower: the budget per level in [build-recipes.md](build-recipes.md) is 60 to 150 KB, and craft-lint warns there. Over the cap, subset first, then drop a weight or an axis, then a family. If the brand's own font cannot get smaller, keep it and waive the warning with that reason.
 - L5 gets no more weight than L4. An art piece earns its effect from craft, not from megabytes.
 - Anything a visitor starts on purpose (sound, a full film) may load after that action. The check does not trigger it, so report its size separately.
 - At every level: LCP under 2.5 s on mobile, CLS under 0.1.

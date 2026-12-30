@@ -52,13 +52,39 @@ SVG and CSS can carry L1 to L4 without a single photo, at 20 to 100 KB. The diff
 
 ## Fonts
 - Use a font whose license allows web embedding. OFL fonts do. Keep the license file next to the font and name the source in `brand.md`.
-- Two families at most: one display, one text. Choose the display font for the brand's world, then test the real headline in it at phone size.
+- **The brand's own font wins, whatever it is.** The table and the lists below are for pages without one.
+- Two families at most, one display and one text, plus one mono if code or figures need it. Choose the display font for the brand's world, then test the real headline in it at phone size.
+
+| Style | Display | Text | One extra role, if needed |
+|---|---|---|---|
+| SS-01 Canopy | Newsreader or Gambetta | Hanken Grotesk or Switzer | Geist Mono for figures |
+| SS-02 Premiere | Bricolage Grotesque, 600 to 800 | The same, or Switzer | Geist Mono |
+| SS-03 World | Newsreader or Source Serif 4 | Switzer or General Sans | None |
+| SS-04 Comic | Shantell Sans | Nunito Sans or Hanken Grotesk | A hand face for bubbles |
+| SS-05 Light SaaS | Switzer or General Sans | The same | Geist Mono for code |
+| SS-06 Fresco | EB Garamond, or Cormorant Garamond 500 | Hanken Grotesk or Geist | Geist Mono for labels |
+
+  These are starting points, not a house look. Used unchanged on every page, they become the next default. Gambetta, Switzer and General Sans come from Fontshare, the others from Google Fonts. Host the files yourself.
+- **Fonts that read as unchosen** (craft-lint warns when the headline uses one that `brand.md` does not name):
+  - never a choice by themselves: Inter, Roboto, Open Sans, Lato, Poppins, Source Sans, Nunito, Montserrat, Raleway, Work Sans, DM Sans, Plus Jakarta Sans, the system font, Arial, Helvetica, and Merriweather, Lora or Georgia for text;
+  - worn out: Playfair Display, Cormorant Garamond, DM Serif Display, Fraunces, Instrument Serif, Space Grotesk, Bebas Neue, Unbounded, and Geist, Instrument Sans or Mona Sans for text. Take one only for a reason that belongs to the brand, and write it down.
 - Subset to the characters you need. With fonttools (`pip install fonttools brotli`):
   ```bash
   pyftsubset Font.ttf --unicodes="U+20-7E,U+A0-FF,U+2013-2014,U+2018-201D,U+2026,U+20AC" --flavor=woff2 --layout-features='*' --output-file=font.woff2
   ```
-  Expect 15 to 45 KB per file. weight-check warns when all fonts together pass 120 KB (L1, L2) or 200 KB (L3 to L5). Two static weights are often lighter than one variable font with several axes. Changed files may need a new name under the license (reserved font names).
-- Preload the headline font, use `font-display: swap`, and set `size-adjust` on the fallback if the headline jumps.
+  Expect 15 to 45 KB per file. Budget for all fonts on the mobile first load:
+
+  | Level | Files | Total | Weights |
+  |---|---|---|---|
+  | L1 | 1 to 2 | 60 KB | 2 |
+  | L2 | 1 to 3 | 90 KB | 2 to 3 |
+  | L3 | 1 to 3 | 120 KB | 2 to 3 |
+  | L4, L5 | 1 to 4 | 150 KB | 2 to 3, plus one display cut |
+
+  craft-lint warns above this. weight-check warns later, at 120 KB (L1, L2) or 200 KB (L3 to L5): that is the outer line. Two static weights are often lighter than one variable font with several axes. Changed files may need a new name under the license (reserved font names).
+- Preload **one** font, the file that draws the hero headline: `<link rel="preload" as="font" type="font/woff2" href="..." crossorigin>`. A second one only if it is on the first screen too. A preload that is not used there delays the headline.
+- Every `@font-face` has `font-display: swap`. Give the fallback `size-adjust`, `ascent-override` and `descent-override` so the headline does not jump.
+- Declare only the weights you use and set `font-synthesis: none`. Do not change the weight on hover, because the text moves. Buttons and inputs need `font: inherit`, or they fall back to Arial.
 
 ## Copy-a-command action
 When the one conversion action is copying an install command:

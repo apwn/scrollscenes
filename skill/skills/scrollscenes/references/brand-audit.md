@@ -22,6 +22,8 @@ The page must feel like a better version of the brand the visitor already knows.
 
 `brand-match.mjs` compares the finished page with this file in Step 8, so a wrong value here becomes a wrong FAIL there.
 
+Keep the CSS block with the `--brand-*` values. Without it the checks still run, but on values taken from the prose and then from the CSS of the built page. The report names the source, `brand-match.mjs` can then only warn, and a match with the page's own CSS proves nothing.
+
 Optional shortcut: MiroMiro's hosted MCP (https://miromiro.app/mcp; keyless demo mode per their FAQ, a free API key unlocks full access) extracts colors, fonts, tokens and assets from a live site. It sends the URL to a third party, so ask first for a private or unreleased site. Check its result against a screenshot too.
 
 ## Core and evolving

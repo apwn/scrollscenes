@@ -1,5 +1,5 @@
 /* SS-06 Fresco. Reference values from the ScrollScenes Ceiling demo are in comments. */
-/* Motion and shape for this style. Load after the brand sheet, which defines every --brand-* variable
+/* Type, spacing, motion and shape for this style. Load after the brand sheet, which defines every --brand-* variable
    (see assets/brand-template.md). If the brand has its own easing or radii, those win. */
 :root {
   --plaster: var(--brand-bg);         /* demo #F4F1EA */
@@ -17,4 +17,15 @@
 
   /* Finished fresco unless JavaScript takes over the brush. */
   --paint: 1;
+
+  /* Craft defaults for L5, desktop / phone in px. Other levels: references/design-plan.md.
+     The brand's own sizes win: write them here instead. */
+  --h1: clamp(2.85rem, 7vw, 6.5rem);  /* 101 / 46 */
+  --h1-line: .96;
+  --h1-track: -.025em;
+  --h2: clamp(2.125rem, 1.4286rem + 2.857vw, 4rem);  /* 64 / 34 */
+  --body: clamp(1rem, .9536rem + .19vw, 1.125rem);  /* 18 / 16, line height 1.5 to 1.65 */
+  --section-y: clamp(5rem, 3.1429rem + 7.619vw, 10rem);  /* 160 / 80 */
+  --radius-card: var(--brand-radius-card, 0px);
+  --radius-button: var(--brand-radius-button, 8px);
 }

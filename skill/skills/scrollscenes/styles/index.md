@@ -31,7 +31,8 @@ Decide by the brand's **voice** first, then by the niche. A dry, precise newslet
 
 ## What a style folder holds
 - `STYLE.md`: level fit, structure, beats, signature touches, references, pitfalls, recipe.
-- `tokens.css` (optional): motion and shape values that suit the style. Colors and fonts always come from the brand sheet through `--brand-*` variables. SS-01 has none yet, because no measured values exist for its demo.
+- `STYLE.md` also has the style's craft defaults: fonts, type, section padding, radii and motion for a brand that has none of its own.
+- `tokens.css`: the same defaults as variables. Colors and fonts always come from the brand sheet through `--brand-*` variables, and the brand's own sizes, radii and easing replace these.
 
 ## Adding a style (SS-07 and later)
 1. Create `styles/ss-07-<name>/STYLE.md` with the same section headings.

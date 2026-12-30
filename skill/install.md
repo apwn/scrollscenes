@@ -54,7 +54,7 @@ The plugin version is called with `/scrollscenes:scrollscenes`.
 ### From the zip
 
 Download it here:
-https://github.com/apwn/scrollscenes/releases/download/v0.2.0/scrollscenes-skill.zip
+https://github.com/apwn/scrollscenes/releases/download/v0.2.1/scrollscenes-skill.zip
 
 It contains one folder, `scrollscenes/`, with `SKILL.md` directly inside. Unpack it into the folder from the table above. If a `scrollscenes/` folder is already there, ask before replacing it.
 

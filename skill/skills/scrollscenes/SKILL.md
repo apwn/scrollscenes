@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Check scripts need Node.js 18+ and Playwright. Recording and media compression need ffmpeg; compression also needs bash and python3."
 metadata:
   author: Thomas Kanze
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # ScrollScenes
@@ -17,7 +17,7 @@ Every page must do three things, in this order: **sell clearly**, **feel like th
 2. **Clear in 3 seconds.** Headline and offer are readable within 3 seconds, and the one CTA stays visible from first paint to the footer.
 3. **Measure, don't guess.** Every reference gets a teardown with real values. Every build gets the checks. Never invent numbers, quotes, customers or results.
 4. **Story in HTML.** All copy is real HTML in the initial response. The page works with JavaScript off and with reduced motion on.
-5. **Magnific for generated visuals.** Use no other generator. Scenes drawn in SVG and CSS are just as welcome.
+5. **Magnific for generated visuals.** Use no other generator. For L3 to L5 pages, and for any product, food or place subject, plan generated imagery by default; use flat SVG illustration only when the brand already uses it. See [asset-pipeline.md](references/asset-pipeline.md), "Imagery default".
 6. **Ask before it leaves the machine.** Never publish, deploy, push, spend money or contact anyone without the user's explicit approval.
 
 ## Step 0. Intake: pick the mode
@@ -103,7 +103,7 @@ Open `qa/hero/hero-sheet.jpg` and review it with the hero checkpoint in [qa-and-
 Then the rest:
 - Use the existing stack, or a lean static or server-rendered one (Vite with plain HTML, Astro, a static export).
 - Build every scene in its final state first. That is also the reduced-motion and no-JS version. Then add motion.
-- Load `--brand-*` variables first, then the style's `tokens.css` if it has one.
+- Load `--brand-*` variables first, then the style's `tokens.css`. Its sizes, spacing, radii and curves are defaults: the brand's own values replace them.
 - Animate `transform`, `opacity` and `clip-path` (plus `stroke-dashoffset` for line drawing). Simple reveals and progress indicators use CSS scroll-driven animations (`animation-timeline: view()` or `scroll()`). Pinned and scrubbed scenes use sticky plus JavaScript or GSAP ScrollTrigger. No scroll-jacking. Read [motion-rules.md](references/motion-rules.md) before adding motion. Product moments worth animating: [animation-patterns.md](references/animation-patterns.md).
 - Hero: poster first, preloaded with `fetchpriority="high"`, then a muted loop. Later media loads near the viewport and pauses offscreen.
 - Forms, pinned scenes, drawn scenes and fonts: [build-recipes.md](references/build-recipes.md).
@@ -142,6 +142,7 @@ Mobile first load, hard cap: **L1 300 KB · L2 500 KB · L3 1 MB · L4 1.5 MB ·
 | 8 | `scripts/weight-check.mjs <url> --level --cta` | Real download weight, LCP, CLS, sound, CTA visible through the scroll |
 | 8 | `scripts/seo-copy-check.mjs <url> --copy <file>` | Copy in raw HTML, headings, metadata, JSON-LD, llms.txt |
 | 8 | `scripts/visual-qa.mjs <url> --cta` | Screenshots at 7 sizes, overflow, contrast, covered or cut-off text, dead links, forms, reduced motion, no JS, scripts that fail to load |
+| 8 | `scripts/craft-lint.mjs <url or folder> --level --brand` | 24 checks on fonts, type, spacing, radii and motion, with the values found |
 | 8 | `scripts/brand-match.mjs <url> --brand scrollscenes/brand.md` | Fonts, colors and radii against the brand sheet; before/after image |
 | 8 | `scripts/kept-check.mjs <url or folder> --before before` | Links, form fields, headings and tracking that the old page had and the new one lost |
 | 6, 8 | `scripts/product-check.mjs <panel@crop...>` | One product shown in several generated pictures: crops side by side, to compare with the fixed details |

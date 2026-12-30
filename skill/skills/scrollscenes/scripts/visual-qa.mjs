@@ -213,7 +213,6 @@ async function main(w, device) {
     smallInput: [...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=range]):not([type=button]):not([type=color]):not([type=file]):not([type=hidden]), select, textarea')].filter(e => e.checkVisibility() && parseFloat(getComputedStyle(e).fontSize) < 16).map(e => e.name || e.type),
     twice: [...new Set([...document.querySelectorAll('[id]')].map(e => e.id).filter((x, i, a) => a.indexOf(x) !== i))],
     dead: [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href').slice(1)).filter(h => h && h !== 'top' && !document.getElementById(decodeURIComponent(h))),
-    transitionAll: [...document.querySelectorAll('body *')].filter(e => { const s = getComputedStyle(e); return s.transitionProperty === 'all' && s.transitionDuration !== '0s'; }).length,
   }));
   await close(); return res;
 }
@@ -365,7 +364,6 @@ if (R.form) r.add('an empty form gives an answer', R.form.error ? 'WARN' : R.for
 r.add('zoom is allowed', !P.zoomOff);
 r.add('images have width and height', P.noSize ? 'WARN' : 'PASS', P.noSize ? P.noSize + ' without' : '');
 if (P.small.length) r.add('tap targets at least 24px', 'WARN', few(P.small));
-if (P.transitionAll) r.add('no "transition: all"', 'WARN', P.transitionAll + ' elements');
 r.print();
 if (hostLoad().busy) console.log(`NOTE: ${hostLoad().text}. Early frames may be late.`);
 console.log('Now look at 390-scroll.jpg and 1440-scroll.jpg in ' + (path.relative(process.cwd(), out) || '.') + '. The checks cannot see taste.');

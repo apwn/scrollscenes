@@ -34,6 +34,17 @@ Ideas to start from. Step 5 still asks for ONE signature move that only this bra
 ## References (look, don't copy)
 illustrated narrative sites such as Santioni "Notturno", and Chartogne-Taillet's hand-drawn maps.
 
+## Craft defaults
+Only for what the brand does not decide. Sizes are desktop / phone in px. Values and fluid sizes are in [tokens.css](tokens.css), other levels in [design-plan.md](../../references/design-plan.md).
+
+| | Default |
+|---|---|
+| Fonts | Shantell Sans for titles and captions. Text: Nunito Sans or Hanken Grotesk. A hand face for bubbles only |
+| h1 | L3, 48 / 32. Captions at body size or one step down, never under 14 px |
+| Section padding | 112 / 56 |
+| Radii | Panels 8 to 16 px, controls 8 to 12 px |
+| Motion | Press 150 ms `--ease-press`. Pop 500 ms `--ease-pop`: the only style that may overshoot. Camera 700 to 900 ms |
+
 ## Pitfalls
 - Lettering baked into images (keep captions as real HTML text over the art).
 - Inconsistent character design between panels.

@@ -38,6 +38,17 @@ The device alone is not a signature move, because every Fresco page has it. Step
 ## References (look, don't copy)
 The source is the craft itself: sinopia underdrawings and buon fresco painting. No live reference site has been measured for this style yet. Run Step 3 for the project and tear down what you find.
 
+## Craft defaults
+Only for what the brand does not decide. Sizes are desktop / phone in px. Values and fluid sizes are in [tokens.css](tokens.css), other levels in [design-plan.md](../../references/design-plan.md).
+
+| | Default |
+|---|---|
+| Fonts | EB Garamond, or Cormorant Garamond 500. Text: Hanken Grotesk or Geist. Geist Mono for labels |
+| h1 | 101 / 46, h2 64 / 34. The table under Typography has the values |
+| Section padding | 160 / 80, or full-screen panels |
+| Radii | Frames 0, controls 8 px |
+| Motion | Controls 160 ms `--ease-ui`. Wash 900 ms `--ease-wash`. Entrances 600 ms `--ease-out` |
+
 ## Pitfalls
 - Choosing it for a brand where nothing goes from raw to finished.
 - Drawing and painting that do not line up, or blur used to hide the drift.
@@ -87,7 +98,7 @@ Recompute contrast after every swap.
 | Role | Reference font | Size | Line height | Tracking |
 |---|---|---|---|---|
 | H1 | Cormorant Garamond 500 | `clamp(2.85rem, 7vw, 6.5rem)` | 0.96 | -0.025em |
-| H2 | Cormorant Garamond 500 | `clamp(2.125rem, 4.5vw, 4rem)` | 1.04 | -0.02em |
+| H2 | Cormorant Garamond 500 | `clamp(2.125rem, 1.4286rem + 2.857vw, 4rem)` | 1.04 | -0.02em |
 | Body | Geist 400 | 17px desktop, 16px mobile | 1.55 | 0 |
 | Label | Geist Mono 500, uppercase | 12px | 1.4 | 0.08em |
 

@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DESKTOP, MOBILE, contrast, launch, paintedColors, parse, parseColor, scrollThrough, toUrl, visit, writeJson } from './lib/common.mjs';
 import { collect, roles, tells } from './lib/probe.mjs';
+import { UNCHOSEN } from './lib/craft.mjs';
 
 const { pos, opts } = parse(import.meta.url, { values: ['--out', '--name'], min: 1 });
 const url = await toUrl(pos[0]), out = path.resolve(opts.out || 'scrollscenes');
@@ -34,7 +35,7 @@ try {
     data[name] = await page.evaluate(collect);
     if (name === 'desktop') {
       brand = await roles(page, data.desktop);
-      found = await page.evaluate(tells);
+      found = await page.evaluate(tells, UNCHOSEN);
       painted = await paintedColors(browser, await page.screenshot({ path: path.join(out, 'desktop-full.png'), fullPage: true }));
       declared = await page.evaluate(() => { const out = []; for (const sh of document.styleSheets) { let rules; try { rules = sh.cssRules; } catch { continue; } for (const r of rules) { if (!r.style) continue; for (const n of r.style) if (n.startsWith('--')) { const v = r.style.getPropertyValue(n).trim(); if (/^#[0-9a-f]{3,8}$/i.test(v) || /^(rgb|hsl)a?\(/i.test(v)) out.push(n + ': ' + v); } } } return [...new Set(out)]; });
       await page.emulateMedia({ colorScheme: 'dark' }); await page.waitForTimeout(300);

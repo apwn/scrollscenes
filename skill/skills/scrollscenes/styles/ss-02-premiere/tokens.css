@@ -1,5 +1,5 @@
 /* SS-02 Premiere. Values measured on bugotter.com, the demo's brand. */
-/* Motion and shape for this style. Load after the brand sheet, which defines every --brand-* variable
+/* Type, spacing, motion and shape for this style. Load after the brand sheet, which defines every --brand-* variable
    (see assets/brand-template.md). If the brand has its own easing or radii, those win. */
 :root {
   /* Ground moves from the brand's dark to its light surface as the story resolves. */
@@ -14,4 +14,15 @@
   --ease-arrive: cubic-bezier(.2, .7, .2, 1);  /* 1200ms: the character arrives */
   --dur-ui: 150ms;
   --dur-stage: 900ms;
+
+  /* Craft defaults for L2, desktop / phone in px. Other levels: references/design-plan.md.
+     The brand's own sizes win: write them here instead. */
+  --h1: clamp(2.25rem, 1.4143rem + 3.429vw, 4.5rem);  /* 72 / 36 */
+  --h1-line: 1;
+  --h1-track: -.04em;
+  --h2: clamp(1.75rem, 1.1929rem + 2.286vw, 3.25rem);  /* 52 / 28 */
+  --body: clamp(1rem, .9536rem + .19vw, 1.125rem);  /* 18 / 16, line height 1.5 to 1.65 */
+  --section-y: clamp(4rem, 2.1429rem + 7.619vw, 9rem);  /* 144 / 64 */
+  --radius-card: var(--brand-radius-card, 16px);
+  --radius-button: var(--brand-radius-button, 12px);
 }

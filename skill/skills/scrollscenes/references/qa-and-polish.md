@@ -31,10 +31,10 @@ Fix what is wrong with exact values and run it again. Go on only when no check f
 ```bash
 node <skill>/scripts/qa.mjs dist --level L3 --cta "Book your stay" --project scrollscenes
 ```
-A run takes 1 to 4 minutes, so start it in the background. `qa.mjs` serves a folder itself, or takes a URL. It runs weight-check, seo-copy-check, visual-qa, brand-match, kept-check and anti-slop-check, and ends with a tier count and one line: `GATE: PASS` or `GATE: FAIL`. Everything lands in `qa/`: `report.md`, one text and JSON file per check, and the screenshots. Useful options:
+A run takes 1 to 4 minutes, so start it in the background. `qa.mjs` serves a folder itself, or takes a URL. It runs weight-check, seo-copy-check, visual-qa, craft-lint, brand-match, kept-check and anti-slop-check, and ends with a tier count and one line: `GATE: PASS` or `GATE: FAIL`. Everything lands in `qa/`: `report.md`, one text and JSON file per check, and the screenshots. Useful options:
 - `--before <old page>` adds a before/after image and runs kept-check, which fails when a link, form field, heading or tracking tag is gone without a reason in `kept.md`. A `before/` folder next to `scrollscenes/` is found by itself when `--mode` is given. In Polish mode it is required, together with `--mode polish`: faults the page already had become warnings, and the added weight is limited.
 - `--demo` for a page that is not public yet: domain-related checks become warnings.
-- `--only visual` (or `weight,seo,visual,brand,kept,slop`) to repeat one check while fixing.
+- `--only visual` (or `weight,seo,visual,craft,brand,kept,slop`) to repeat one check while fixing.
 
 ### Three tiers
 
@@ -57,8 +57,9 @@ What is in each tier:
 | Suite | Must-pass | Warn | Note |
 |---|---|---|---|
 | weight | Hard caps, CLS, sound before a click, autoplay with reduced motion, CTA at the top and through the scroll | Targets, fonts over the soft cap, LCP, page errors in the weight run, budgets looser than the level | LCP on a busy machine |
-| visual | Errors, failed requests, overflow, headline and CTA on the first screen, **first screen complete at 1280x800** (headline, lede, main action, marked focal point), covered or cut-off text, fonts that do not load, contrast, copy hidden with reduced motion, **content hidden at rest that waits for JavaScript**, also when a script file does not load, endless loops with reduced motion, visible focus, dead #links, an empty form that says nothing, **a form that reports success without sending anything**, **two sticky bars on the same line**, **a hero sized in plain vh**, **a canvas without `aria-hidden` or a name**, blocked zoom | Headline after the first frame, text covered during a scene, repeated ids, small form text, small tap targets, images without size, `transition: all`, focus under a bar, an unmarked focal point that seems to be off screen, a form that vanishes or stays silent | A stack of sticky cards, a form the test values could not fill |
+| visual | Errors, failed requests, overflow, headline and CTA on the first screen, **first screen complete at 1280x800** (headline, lede, main action, marked focal point), covered or cut-off text, fonts that do not load, contrast, copy hidden with reduced motion, **content hidden at rest that waits for JavaScript**, also when a script file does not load, endless loops with reduced motion, visible focus, dead #links, an empty form that says nothing, **a form that reports success without sending anything**, **two sticky bars on the same line**, **a hero sized in plain vh**, **a canvas without `aria-hidden` or a name**, blocked zoom | Headline after the first frame, text covered during a scene, repeated ids, small form text, small tap targets, images without size, focus under a bar, an unmarked focal point that seems to be off screen, a form that vanishes or stays silent | A stack of sticky cards, a form the test values could not fill |
 | seo | Copy in the raw HTML, one h1, h2 headings, title, og:title and og:description, canonical, viewport, alt attributes, accidental noindex, video with sound that starts by itself, text only in a canvas | Meta description, og:image, card tags, JSON-LD, `lang`, skipped heading levels, llms.txt, sitemap, robots, video posters, text that only JavaScript adds; canonical with `--demo` | |
+| craft | Four or more font families, `@font-face` without `font-display`, text under 12 px, display line height under 0.90 (1.0 in capitals), `transition: all` in New mode, hover or focus over 500 ms, motion without a `prefers-reduced-motion` rule | The other 18 checks on fonts, type, spacing, radii and motion, listed below | |
 | brand | Display font and accent color that are not the brand's | Body font, other colors, radii, button color, name in the header | |
 | kept | A link, field, form action, heading or tracking tag gone without a reason | No old page given in Polish, Upgrade or Overhaul | What went on purpose |
 | slop | Placeholder copy | Every other tell in [anti-slop.md](anti-slop.md) | |
@@ -71,7 +72,22 @@ How to fix the ones that are easy to misread:
 - **Hero in vh.** On phones `100vh` is taller than the visible screen, so the button drops out. Write `height: 100vh; height: 100svh;`.
 - **Canvas.** Decoration gets `aria-hidden="true"`. A canvas with meaning gets `role="img"` and an `aria-label`.
 
-In Polish mode, a must-pass fault that the old page already had becomes a warning, and an old warning becomes a note.
+### The craft lint
+`craft-lint.mjs` measures the finished page at 390 and 1440 and prints the values it found, so you can see what to change. **The brand wins:** fonts, spacing, radii and easing that stand in `brand.md` with their values are accepted. Everything else is compared with the defaults in [design-plan.md](design-plan.md), [build-recipes.md](build-recipes.md) and [motion-rules.md](motion-rules.md).
+
+| Checks | About |
+|---|---|
+| craft-01 to 05 | Families, `font-display`, font weight for the level, preloads, a display font nobody chose |
+| craft-06 to 10 | Body size, tiny text, line length, display line height and tracking |
+| craft-11 to 14 | Values off the spacing scale, section padding, space around headings, radii |
+| craft-15 to 19 | `transition: all`, linear or slow hover, ease-in entrances, exits longer than entrances |
+| craft-20 to 24 | Stagger, overshoot, animated layout properties, reduced motion, `scale(0)` |
+
+- Waive by number: `waive: craft-11 | <why these values belong to this page>`. A waiver covers the whole check, so read every value in the list first.
+- Not measured: motion made by a script frame by frame, and stylesheets on another host. Fluid spacing (`clamp()`, `vw`) is not held against the scale. Text drawn inside an SVG is not counted as body text.
+- Stagger is counted from the first start to the last start, without the length of each item's own movement.
+
+In Polish mode, a must-pass fault that the old page already had becomes a warning, and an old warning becomes a note. The craft lint compares value by value: if one radius or duration in the list is new, the check counts in full and names it.
 
 Lighthouse is separate:
 ```bash

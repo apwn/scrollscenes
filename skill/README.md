@@ -2,7 +2,7 @@
 
 A free Agent Skill that helps coding agents build **landing pages that tell a story as you scroll**. Pages start from your real brand, have one moment worth screenshotting, and still sell, load fast on phones and stay readable for Google and AI search.
 
-Version 0.2.0 · [scrollscenes.com](https://scrollscenes.com) · [@ThomasKanze on X](https://x.com/ThomasKanze) announces new styles
+Version 0.2.1 · [scrollscenes.com](https://scrollscenes.com) · [@ThomasKanze on X](https://x.com/ThomasKanze) announces new styles
 
 ## Four modes
 
@@ -80,7 +80,7 @@ skills/scrollscenes/
 │   └── styles.md, style-light-saas.md   pointers to the new style folders
 ├── styles/
 │   ├── index.md                  all styles, how to choose, how to add one
-│   └── ss-01-canopy/ ... ss-06-fresco/   STYLE.md, most with tokens.css
+│   └── ss-01-canopy/ ... ss-06-fresco/   STYLE.md and tokens.css
 ├── scripts/                      each one explains itself with --help
 │   ├── brand-audit.mjs           measure a brand, draft brand.md
 │   ├── teardown.mjs              measure reference sites
@@ -88,7 +88,7 @@ skills/scrollscenes/
 │   ├── serve.mjs                 preview a build with gzip
 │   ├── compress-media.sh
 │   ├── qa.mjs                    runs the checks below, one gate line
-│   ├── weight-check.mjs, seo-copy-check.mjs, visual-qa.mjs, brand-match.mjs, kept-check.mjs, anti-slop-check.mjs
+│   ├── weight-check.mjs, seo-copy-check.mjs, visual-qa.mjs, craft-lint.mjs, brand-match.mjs, kept-check.mjs, anti-slop-check.mjs
 │   ├── lock-check.py, product-check.mjs   generated art: alignment, and the same product everywhere
 │   ├── motion-sheet.mjs          dense frames of the scroll, to judge timing
 │   ├── record.mjs                scroll videos

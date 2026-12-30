@@ -11,13 +11,32 @@ For each moving thing, answer in this order. Stop at the first "no".
 
 **The brand's own easing and durations win.** Use these values when the brand has none:
 
-| Use | Duration | Easing |
+| Use | Enter | Exit | Easing |
+|---|---|---|---|
+| Press, colour, tick | 100 to 150 ms | the same | `--ease-out` |
+| Hover, focus, tooltip | 150 to 200 ms | the same or shorter | `--ease-out` or `--ease-ui` |
+| Menu, popover, small state change | 150 to 250 ms | 60 to 75% of the entrance | `--ease-out` |
+| Dialog, drawer, panel | 250 to 400 ms | 60 to 75% of the entrance | `--ease-out`, or `--ease-move` if it crosses the screen |
+| Content that appears in view | 400 to 700 ms, once | none | `--ease-out-strong` |
+| Reveal of a scene or picture, L4 and L5 | 800 to 1600 ms, once | none | `--ease-scene` |
+| Cut from one scene or style to the next | 700 to 1200 ms | none | `--ease-draw`, or the style's own curve |
+| Tied to scroll position | follows the scroll | | `linear` |
+
+| Curve | Value | For |
 |---|---|---|
-| Press, hover, focus | 100 to 180 ms | `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` |
-| Menus, tooltips, small state changes | 150 to 250 ms | `--ease-out` |
-| Panels, dialogs, larger moves on screen | 250 to 500 ms | `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` |
-| Story moments (signature move, reveal of a scene) | 0.6 to 1.6 s, once | `--ease-out` or the brand's curve |
-| Tied to scroll position | follows the scroll | `linear` |
+| `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Press, hover, focus, small entrances |
+| `--ease-out-strong` | `cubic-bezier(0.16, 1, 0.3, 1)` | Content that appears |
+| `--ease-ui` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Controls in SS-02, SS-05 and SS-06 |
+| `--ease-move` | `cubic-bezier(0.77, 0, 0.175, 1)` | Something that crosses the screen or changes place |
+| `--ease-camera` | `cubic-bezier(0.22, 1, 0.36, 1)` | Camera moves in SS-03 and SS-04 |
+| `--ease-scene` | `cubic-bezier(0.19, 1, 0.22, 1)` | Slow reveals at L4 and L5 |
+| `--ease-draw` | `cubic-bezier(0.65, 0, 0.35, 1)` | Lines that draw, wipes, highlights |
+| `--ease-pop` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | One playful pop, SS-04 only |
+| `linear` | | Scroll, marquees, spinners, progress. Never a hover |
+
+Define only the curves you use, two or three per page. `cubic-bezier(0.4, 0, 0.2, 1)` is fine for a change of color, but looks weak on movement.
+
+By level: L1 moves its controls and has at most one kind of reveal. L2 adds content reveals. L3 adds one signature scene. L4 and L5 may use long reveals and scrubbed scenes. Controls stay at 200 ms or less on every level.
 
 ## Rules
 - Animate `transform`, `opacity` and `clip-path`, plus `stroke-dashoffset` for lines. Never width, height, top, margin or blur on large areas.
@@ -25,7 +44,9 @@ For each moving thing, answer in this order. Stop at the first "no".
 - Name the properties. Never `transition: all`.
 - Nothing grows from `scale(0)`. Start at 0.94 or more, together with opacity.
 - Scale from where the thing comes from: set `transform-origin` to its trigger.
-- Exits are shorter than entrances.
+- Exits are shorter than entrances, 60 to 75% of their time.
+- Only SS-04 overshoots. A bounce anywhere else reads as a toy, unless the brand itself bounces.
+- No easing on anything tied to scroll. It makes the picture lag behind the finger.
 - Groups: 30 to 80 ms between items, and the whole group done in under half a second.
 - Hover effects sit inside `@media (hover: hover) and (pointer: fine)`. Give touch a pressed state instead.
 - Interactions can be interrupted: use transitions for states, keyframes for one-off scenes. For an entrance on something the visitor can also control, use a transition with `@starting-style`.
@@ -33,7 +54,7 @@ For each moving thing, answer in this order. Stop at the first "no".
 - Nothing essential loops. Loops pause when offscreen, and anything that moves for more than 5 seconds can be paused.
 
 ## Reduced motion
-Gentler, not empty. Every element shows its final state. Short opacity changes may stay. Movement, parallax, scrubbing and autoplay go. A pinned scene becomes a normal section, without the extra scroll length.
+Gentler, not empty. Every element shows its final state. Short opacity changes, up to 200 ms, may stay. Movement, parallax, scrubbing and autoplay go. A pinned scene becomes a normal section, without the extra scroll length.
 
 ## Build order
 1. The page in its final state, without motion. This is also the no-JS version.

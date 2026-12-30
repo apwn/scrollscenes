@@ -13,8 +13,9 @@
 //                     folder next to --project is found by itself
 //   --mode <polish|upgrade|overhaul|new>   polish reports page-wide problems that already exist in
 //                     --before as WARN, and lists files and text that changed (needs --before)
+//   --style <SS-NN>   for the craft lint. Without it, the style named first in design-plan.md is used
 //   --demo            unpublished page: noindex is allowed, canonical is only a warning
-//   --only <a,b>      run some of: weight, seo, visual, brand, kept, slop
+//   --only <a,b>      run some of: weight, seo, visual, craft, brand, kept, slop
 //
 // A folder is served locally with gzip while the checks run. A full run takes 1 to 4 minutes, longer
 // in polish mode, which also checks the old page. Run it in the background on a slow machine.
@@ -35,9 +36,9 @@ import { fileURLToPath } from 'node:url';
 import { fatal, hostLoad, parse, toUrl, writeJson } from './lib/common.mjs';
 import { serve } from './lib/serve.mjs';
 
-const { pos, opts } = parse(import.meta.url, { values: ['--level', '--cta', '--out', '--project', '--brand', '--copy', '--before', '--mode', '--only'], flags: ['--demo'], min: 1 });
+const { pos, opts } = parse(import.meta.url, { values: ['--level', '--cta', '--out', '--project', '--brand', '--copy', '--before', '--mode', '--style', '--only'], flags: ['--demo'], min: 1 });
 const here = path.dirname(fileURLToPath(import.meta.url)), out = path.resolve(opts.out || 'qa'), project = opts.project || 'scrollscenes';
-const all = ['weight', 'seo', 'visual', 'brand', 'kept', 'slop'], only = opts.only ? opts.only.split(',') : all, mode = (opts.mode || '').toLowerCase(), changes = ['polish', 'upgrade', 'overhaul'].includes(mode);
+const all = ['weight', 'seo', 'visual', 'craft', 'brand', 'kept', 'slop'], only = opts.only ? opts.only.split(',') : all, mode = (opts.mode || '').toLowerCase(), changes = ['polish', 'upgrade', 'overhaul'].includes(mode);
 const hasPage = d => fs.existsSync(d) && fs.readdirSync(d).some(f => /\.html?$/i.test(f)), beside = path.join(path.dirname(path.resolve(project)), 'before');
 if (!opts.before && changes && hasPage(beside)) { opts.before = path.relative(process.cwd(), beside) || '.'; console.log('Old page: ' + opts.before); }
 if (only.some(x => !all.includes(x))) fatal('--only accepts ' + all.join(', '));
@@ -48,6 +49,7 @@ if (!opts.cta) console.log('NOTE: no --cta given, so the call to action is not c
 fs.mkdirSync(out, { recursive: true });
 const pick = (given, name) => given || (fs.existsSync(path.join(project, name)) ? path.join(project, name) : '');
 const brand = pick(opts.brand, 'brand.md') || pick('', 'brand.json'), copy = opts.copy === 'none' ? '' : pick(opts.copy, 'copy.md');
+const plan = pick('', 'design-plan.md'), style = opts.style || (plan && (fs.readFileSync(plan, 'utf8').match(/^[-*\s]*style\W+(SS-\d\d)\b/im) || [])[1]) || '';
 
 const open = [];
 const target = async s => { if (/^https?:/i.test(s)) return s; const p = fs.statSync(s, { throwIfNoEntry: false }); if (!p) fatal('not found: ' + s); const v = await serve(p.isDirectory() ? s : path.dirname(s)); open.push(v); return v.url + (p.isDirectory() ? '' : path.basename(s)); };
@@ -59,19 +61,21 @@ const run = (id, script, args, dir = out) => new Promise(done => {
   p.stdout.on('data', d => (text += d)); p.stderr.on('data', d => (text += d));
   p.on('close', code => {
     fs.writeFileSync(path.join(dir, id + '.txt'), text);
-    let checks = [];
-    try { checks = JSON.parse(fs.readFileSync(json, 'utf8')).checks.map(c => ({ name: c.name, status: c.status || (c.ok ? 'PASS' : c.hard ? 'FAIL' : 'WARN'), detail: c.detail || '' })); } catch {}
+    let checks = [], brandFrom;
+    try { const j = JSON.parse(fs.readFileSync(json, 'utf8')); brandFrom = j.brandFrom || j.brand?.from; checks = j.checks.map(c => ({ name: c.name, status: c.status || (c.ok ? 'PASS' : c.hard ? 'FAIL' : 'WARN'), detail: c.detail || '', ...(c.items ? { items: c.items } : {}) })); } catch {}
     if (code === 2 || !checks.length) checks = [{ name: script + ' did not finish', status: 'FAIL', detail: text.trim().split('\n').slice(-2).join(' ') }];
-    done({ id, checks });
+    done({ id, checks, brandFrom });
   });
 });
 const cta = opts.cta ? ['--cta', opts.cta] : [], start = Date.now(), suites = [];
 const weight = u => ['weight-check.mjs', [u, '--level', (opts.level || 'L4').toUpperCase(), ...cta]];
 // Weight runs alone, because it also times the page. The others do not depend on timing.
 if (only.includes('weight')) suites.push(await run('weight', ...weight(url)));
+const craft = u => ['craft-lint.mjs', [u, ...(opts.level ? ['--level', opts.level] : []), ...(style ? ['--style', style] : []), ...(mode ? ['--mode', mode] : []), ...(brand ? ['--brand', brand] : [])]];
 const rest = [
   only.includes('visual') && (() => run('visual', 'visual-qa.mjs', [url, '--out', out, ...cta])),
   only.includes('seo') && (() => run('seo', 'seo-copy-check.mjs', [url, ...(copy ? ['--copy', copy] : []), ...(opts.demo ? ['--demo'] : [])])),
+  only.includes('craft') && (() => run('craft', ...craft(url))),
   only.includes('brand') && brand && (() => run('brand', 'brand-match.mjs', [url, '--brand', brand, '--out', out, ...(before ? ['--before', before] : [])])),
   only.includes('kept') && opts.before && mode !== 'new' && (() => run('kept', 'kept-check.mjs', [pos[0], '--before', opts.before, ...(fs.existsSync(project) ? ['--reasons', project] : [])])),
   only.includes('slop') && (() => run('slop', 'anti-slop-check.mjs', [url, ...(brand ? ['--brand', brand] : [])])),
@@ -85,9 +89,13 @@ if (mode === 'polish') {
   if (only.includes('weight')) jobs.push(() => run('weight', ...weight(before), dir));
   if (only.includes('visual')) jobs.push(() => run('visual', 'visual-qa.mjs', [before, '--out', dir, ...cta], dir));
   if (only.includes('seo')) jobs.push(() => run('seo', 'seo-copy-check.mjs', [before, ...(opts.demo ? ['--demo'] : [])], dir));
+  if (only.includes('craft')) jobs.push(() => run('craft', ...craft(before), dir));
   for (const j of jobs) old.push(await j());
   for (const s of suites) for (const c of s.checks) {
     const was = old.find(o => o.id === s.id)?.checks.find(o => o.name === c.name);
+    // The craft lint lists the values it found. A value that the old page does not have is new, so the check counts in full.
+    const fresh = was?.items && c.items ? c.items.filter(i => !was.items.includes(i)) : [];
+    if (fresh.length && ['FAIL', 'WARN'].includes(c.status) && ['FAIL', 'WARN'].includes(was.status)) { c.detail = `new in this change: ${fresh.slice(0, 6).join('; ')}. All: ${c.detail}`; continue; }
     if (c.status === 'FAIL' && was?.status === 'FAIL') { c.status = 'WARN'; c.detail = 'already failing before this change; now: ' + c.detail; }
     else if (c.status === 'WARN' && was?.status === 'WARN') { c.status = 'NOTE'; c.detail = 'as before this change. ' + c.detail; }
   }
@@ -108,7 +116,7 @@ open.forEach(s => s.close());
 if (only.includes('kept') && changes && !opts.before) suites.push({ id: 'kept', checks: [{ name: 'kept content', status: 'WARN', detail: 'no old page to compare with. Pass --before' }] });
 if (only.includes('brand') && !brand) suites.push({ id: 'brand', checks: [{ name: 'brand match', status: 'FAIL', detail: `no brand file. Finish Step 2, or pass --brand` }] });
 
-const order = suites.sort((a, b) => (all.indexOf(a.id) + 9) % 9 - (all.indexOf(b.id) + 9) % 9), list = order.flatMap(s => s.checks.map(c => ({ suite: s.id, ...c })));
+const order = suites.sort((a, b) => (all.indexOf(a.id) + 9) % 9 - (all.indexOf(b.id) + 9) % 9), list = order.flatMap(s => s.checks.map(({ items, ...c }) => ({ suite: s.id, ...c })));
 
 // ---------- written waivers and the review record ----------
 const notesFile = path.join(project, 'qa-notes.md'), notes = fs.existsSync(notesFile) ? fs.readFileSync(notesFile, 'utf8').replace(/<!--[\s\S]*?-->/g, '') : '', squash = s => s.toLowerCase().replace(/[`*"]/g, '').replace(/\s+/g, ' ').trim();
@@ -128,7 +136,9 @@ if (all.every(x => only.includes(x))) {
 const n = s => list.filter(c => c.status === s).length, pass = !n('FAIL'), load = hostLoad();
 const partial = all.filter(x => !only.includes(x));
 const gate = `GATE: ${pass ? 'PASS' : 'FAIL'} (${n('FAIL')} fail, ${n('WARN')} warn, ${n('PASS')} pass)${partial.length ? ' - partial run, without ' + partial.join(', ') : ''}`;
-const tiers = `TIERS: must-pass ${n('FAIL')} failed | warn ${n('WARN')} open, ${n('WAIVED')} waived | note ${n('NOTE')}`;
+const craftN = s => list.filter(c => c.suite === 'craft' && c.status === s).length;
+const tiers = `TIERS: must-pass ${n('FAIL')} failed | warn ${n('WARN')} open, ${n('WAIVED')} waived | note ${n('NOTE')}${only.includes('craft') ? ` | craft lint ${craftN('FAIL')} failed, ${craftN('WARN')} warn, ${craftN('WAIVED')} waived, ${craftN('PASS')} pass` : ''}`;
+const brandFrom = suites.find(s => s.brandFrom)?.brandFrom;
 const cell = s => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
 fs.writeFileSync(path.join(out, 'report.md'), `# QA report
 
@@ -137,7 +147,7 @@ ${gate}
 ${tiers}
 
 - Page: ${/^https?:/i.test(pos[0]) ? pos[0] : '`' + pos[0] + '`'}
-- Level: ${opts.level || 'not given'}${mode ? `. Mode: ${mode}` : ''}. Brand: ${brand || 'none'}. Copy: ${copy || 'none'}
+- Level: ${opts.level || 'not given'}${mode ? `. Mode: ${mode}` : ''}. Brand: ${brand || 'none'}${brandFrom ? ` (values from ${brandFrom})` : ''}. Copy: ${copy || 'none'}
 - Date: ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC, ${Math.round((Date.now() - start) / 1000)} s, ${load.text}${load.busy ? '. **Busy machine: LCP is not reliable.**' : ''}
 - Not covered here: Lighthouse, taste, the uniqueness gate, whether the CTA leads somewhere
 

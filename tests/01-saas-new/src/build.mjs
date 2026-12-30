@@ -1,4 +1,4 @@
-// node src/build.mjs  ->  dist/index.html
+// node src/build.mjs  ->  dist/index.html, app.js and style.css
 import fs from 'fs';
 import { phone, pen } from './draw.mjs';
 
@@ -57,3 +57,4 @@ const html = fs.readFileSync(new URL('page.html', import.meta.url), 'utf8')
   .replace('{{FAQ}}', FAQ.map(([q, a]) => `<details${q === FAQ[0][0] ? ' open' : ''}><summary><h3>${q}</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16"/><path class="v" d="M10 2v16"/></svg></summary><p>${a}</p></details>`).join('\n'))
   .replace('{{LD}}', ld);
 fs.writeFileSync(new URL('../dist/index.html', import.meta.url), html);
+for (const f of ['app.js', 'style.css']) fs.copyFileSync(new URL(f, import.meta.url), new URL('../dist/' + f, import.meta.url));

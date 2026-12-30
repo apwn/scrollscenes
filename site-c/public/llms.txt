@@ -32,7 +32,7 @@
 - Cursor: `npx skills add apwn/scrollscenes -a cursor`
 - Codex: `npx skills add apwn/scrollscenes -a codex`
 - Claude Code plugin: `/plugin marketplace add apwn/scrollscenes`, then `/plugin install scrollscenes@scrollscenes`
-- Zip: https://github.com/apwn/scrollscenes/releases/download/v0.2.0/scrollscenes-skill.zip
+- Zip: https://github.com/apwn/scrollscenes/releases/download/v0.2.1/scrollscenes-skill.zip
 
 ## Links
 

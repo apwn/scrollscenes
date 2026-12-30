@@ -35,6 +35,17 @@ Ideas to start from. Step 5 still asks for ONE signature move that only this bra
 ## References (look, don't copy)
 explorable illustrated worlds and room scenes such as The Manor and Paodao.
 
+## Craft defaults
+Only for what the brand does not decide. Sizes are desktop / phone in px. Values and fluid sizes are in [tokens.css](tokens.css), other levels in [design-plan.md](../../references/design-plan.md).
+
+| | Default |
+|---|---|
+| Fonts | Newsreader or Source Serif 4. Text: Switzer or General Sans |
+| h1 | L3, 48 / 32 |
+| Section padding | 112 / 56, or full-screen scenes |
+| Radii | 4 to 8 px for cards and controls |
+| Motion | Controls 180 ms `--ease-ui`. Reveals 350 ms, 80 ms apart, `--ease-camera` |
+
 ## Pitfalls
 - Visitors who don't realize objects are clickable.
 - Content hidden inside interactions and missing from the HTML (keep every chapter's text in the DOM, even if visually inside a panel).

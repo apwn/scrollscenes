@@ -17,6 +17,16 @@ Budgets per level are in [immersion-levels.md](immersion-levels.md).
 - [ ] Fonts: under the soft cap (120 KB at L1 and L2, 200 KB at L3 to L5), woff2, subset, `font-display: swap`, at most 2 families unless the brand itself uses more.
 - [ ] No heavy framework or 3D library unless the story needs it and the budget holds.
 
+## Type, spacing and motion
+craft-lint finds these and prints the values. Look at the page as well: a page can follow every number and still feel wrong.
+- [ ] Two families at most, plus one mono, all with `font-display`. At most two preloads, both used on the first screen.
+- [ ] Body 16 px or more, nothing under 12 px, paragraphs 45 to 75 characters wide.
+- [ ] Display line height 0.90 or more (1.0 in capitals), tracking no tighter than -0.07em.
+- [ ] Spacing comes from one scale, sections breathe, headings sit closer to their own text than to what is above.
+- [ ] One radius system, inner radius smaller than outer.
+- [ ] Hover and focus 200 ms or less with an ease-out, exits shorter than entrances, stagger 80 ms or less.
+- [ ] No `transition: all`, no animated layout properties, no overshoot outside SS-04, nothing from `scale(0)`.
+
 ## Clarity and conversion
 - [ ] The hero was built and reviewed alone, on all four screens of `hero-sheet.jpg`.
 - [ ] At 1280x800 the headline, lede, main action and focal point are on screen together.

@@ -10,16 +10,18 @@
 //
 // FAIL: the headline font differs, or the accent color is missing.
 // WARN: body font, other colors, button color, radii or name differ. Fix them, or note why in brand.md.
+// Without --brand-* values in brand.md, clear values from its prose are used, then the CSS of the built page.
+// Such values are partly guessed, so a miss is a WARN at most, and a match with the page's own CSS is a NOTE.
 // Exit code 0 = no FAIL, 1 = FAIL, 2 = error.
 import fs from 'node:fs';
 import path from 'node:path';
 import { DESKTOP, MOBILE, Report, deltaE, launch, paintedColors, parse, parseColor, scrollThrough, sheet, toUrl, visit, writeJson } from './lib/common.mjs';
 import { collect, roles } from './lib/probe.mjs';
-import { readBrand } from './lib/brand.mjs';
+import { brandOrigin, isFallback, readBrand } from './lib/brand.mjs';
 
 const { pos, opts } = parse(import.meta.url, { values: ['--brand', '--out', '--before', '--json'], min: 1 });
 if (!opts.brand) { console.error('ERROR: --brand is required'); process.exit(2); }
-const url = await toUrl(pos[0]), brand = readBrand(opts.brand), out = path.resolve(opts.out || 'qa');
+const url = await toUrl(pos[0]), brand = await readBrand(opts.brand, url), out = path.resolve(opts.out || 'qa');
 fs.mkdirSync(out, { recursive: true });
 const browser = await launch();
 const shot = async (u, device) => { const p = await (await browser.newContext(device)).newPage(); await visit(p, u, 2500); /* entrances are over by then */ const png = await p.screenshot({ type: 'jpeg', quality: 85 }); await p.context().close(); return png; };
@@ -37,34 +39,40 @@ try {
 } catch (e) { console.error('ERROR: ' + e.message); await browser.close(); process.exit(2); }
 await browser.close();
 
-const r = new Report(`Brand match: ${url} against ${brand.name || opts.brand}`);
+const r = new Report(`Brand match: ${url} against ${brand.name || opts.brand}\n  Brand values: ${brandOrigin(brand)}`);
+/** A brand value that was not a token cannot fail the page, and the page's own CSS cannot prove a match. */
+const add = (key, label, status, detail) => {
+  const own = brand.origin?.[key] === 'built CSS';
+  r.add(label, isFallback(brand) && status === 'FAIL' ? 'WARN' : own && status === 'PASS' ? 'NOTE' : status, detail + (own ? ". The value was read from this page's own CSS" + (status === 'PASS' ? ', so this proves no match' : '') : ''));
+};
+if (isFallback(brand)) r.add('brand.md has --brand-* values', 'WARN', `${brandOrigin(brand)}. Add the CSS block from brand-template.md for the full check`);
 const norm = s => (s || '').toLowerCase().replace(/\b(variable|vf|subset|latin)\b/g, '').replace(/[^a-z0-9]/g, '');
 const same = (a, b) => norm(a) && norm(b) && (norm(a).startsWith(norm(b)) || norm(b).startsWith(norm(a)));
 const generic = f => /^(system-ui|-apple-system|ui-|sans-serif|serif|monospace|blinkmacsystemfont)/i.test(f || '');
-const font = (label, want, wantDrawn, asked, drawn, hard) => {
-  if (!want) return r.add(label, 'WARN', 'the brand sheet names no font');
+const font = (key, label, want, wantDrawn, asked, drawn, hard) => {
+  if (!want) return add(key, label, 'WARN', 'the brand sheet names no font');
   const got = (asked || '').split(',')[0].replace(/["']/g, '').trim();
   const asks = same(got, want);
   const loaded = asks && (d.fontsLoaded || []).some(f => same(f, want));
   const draws = generic(want) || same(drawn, want) || same(drawn, wantDrawn) || (loaded && !!drawn);
-  r.add(label, asks && draws ? 'PASS' : hard ? 'FAIL' : 'WARN', asks && !draws ? `CSS asks for ${want}, but the browser drew ${drawn}: the font file is not loading` : `brand ${want}, page ${got || 'none'}`);
+  add(key, label, asks && draws ? 'PASS' : hard ? 'FAIL' : 'WARN', asks && !draws ? `CSS asks for ${want}, but the browser drew ${drawn}: the font file is not loading` : `brand ${want}, page ${got || 'none'}`);
 };
-font('headline font', brand.display, brand.drawn.h1, d.type.h1?.family, built.fonts.rendered.h1?.family, true);
-font('body font', brand.body, brand.drawn.body, d.type.body?.family, built.fonts.rendered.body?.family, false);
+font('display', 'headline font', brand.display, brand.drawn.h1, d.type.h1?.family, built.fonts.rendered.h1?.family, true);
+font('body', 'body font', brand.body, brand.drawn.body, d.type.body?.family, built.fonts.rendered.body?.family, false);
 
 const seen = [...d.backgrounds, ...d.textColors, ...d.borders].map(x => parseColor(x.value)).filter(c => c && c[3] > 0.5).concat(painted.map(p => parseColor(p.hex)), d.buttons.map(b => parseColor(b.background)).filter(c => c && c[3] > 0.5));
 const color = (key, label, status) => {
   const want = parseColor(brand.colors[key]);
   if (!want) return;
   const best = Math.min(...seen.map(c => deltaE(c, want)));
-  r.add(label, best < 3 ? 'PASS' : status, `${brand.colors[key]}, nearest on the page ${best.toFixed(1)} away` + (best < 3 ? '' : ' (3 or less counts as the same)'));
+  add(key, label, best < 3 ? 'PASS' : status, `${brand.colors[key]}, nearest on the page ${best.toFixed(1)} away` + (best < 3 ? '' : ' (3 or less counts as the same)'));
 };
 color('accent', 'accent color is used', 'FAIL');
 color('bg', 'background color is used', 'WARN'); color('ink', 'ink color is used', 'WARN'); color('dark', 'dark ground is used', 'WARN');
 
 if (brand.colors.accent && d.buttons.length) {
   const a = parseColor(brand.colors.accent), hit = d.buttons.find(b => { const c = parseColor(b.background); return c && c[3] > 0.5 && deltaE(c, a) < 3; });
-  r.add('main button uses the accent', hit ? 'PASS' : 'WARN', hit ? `"${hit.text}"` : `buttons are ${[...new Set(d.buttons.map(b => b.background))].slice(0, 3).join(', ')}`);
+  add('accent', 'main button uses the accent', hit ? 'PASS' : 'WARN', hit ? `"${hit.text}"` : `buttons are ${[...new Set(d.buttons.map(b => b.background))].slice(0, 3).join(', ')}`);
 }
 const radius = (label, want, got) => {
   if (!want || !got || /var|clamp/.test(want)) return;

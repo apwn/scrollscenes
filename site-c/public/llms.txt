@@ -1,0 +1,43 @@
+# ScrollScenes
+
+> ScrollScenes is a free Agent Skill that guides coding agents (Claude Code, Codex, Cursor and others) to build landing pages that tell a story as you scroll, fit the real brand, load fast on phones, and stay readable for Google and AI search. It unlocks by following @ThomasKanze on X.
+
+## How it works
+
+1. Sketch the story: protagonist, stakes, turn, screenshot moment, payoff.
+2. Apply the brand: audit the live site for real colors, fonts, mascot and voice.
+3. Render the style: pick a numbered style and an immersion level that fits the niche.
+4. Ship the polished page: check weight, Lighthouse, SEO copy, reduced motion and no-JS.
+
+## Styles
+
+- SS-01 Canopy (L4 Cinematic): Nature cinematic. Demo: Casa Bruma. Mobile: 0.92 MB. Fits: Hotels, travel and places.
+- SS-02 Premiere (L3 Story): Cinematic product story. Demo: BugOtter Night Watch. Mobile: 0.33 MB. Fits: Products with a hero moment.
+- SS-03 World (L3 Story): Explorable 2.5D world. Demo: Jungle Desk. Mobile: 0.62 MB. Fits: Founders and newsletters.
+- SS-04 Comic (L3 Story): Illustrated comic journey. Demo: jungle.dad. Mobile: 0.41 MB. Fits: Creators and personal stories.
+- SS-05 Light SaaS (L2 Lively): Code-driven product story. Demo: Serpkin. Mobile: 0.45 MB. Fits: SaaS with personality.
+- SS-06 Fresco (L5 Art piece): Scroll-painted ceiling. Demo: ScrollScenes Ceiling. Mobile: 0.38 MB panels. Fits: Luxury, culture and flagship launches.
+
+## Immersion levels
+
+- L1 Clear: SaaS and developer tools.
+- L2 Lively: SaaS with personality.
+- L3 Story: founders, newsletters and creators.
+- L4 Cinematic: hospitality and consumer brands.
+- L5 Art piece: luxury and flagship launches.
+
+## Install
+
+- Claude Code: `npx skills add apwn/scrollscenes -a claude-code`
+- Cursor: `npx skills add apwn/scrollscenes -a cursor`
+- Codex: `npx skills add apwn/scrollscenes -a codex`
+- Claude Code plugin: `/plugin marketplace add apwn/scrollscenes`, then `/plugin install scrollscenes@scrollscenes`
+- Zip: https://github.com/apwn/scrollscenes/releases/download/v0.2.0/scrollscenes-skill.zip
+
+## Links
+
+- [Home](https://scrollscenes.com/): the full page, readable without JavaScript
+- [Unlock](https://scrollscenes.com/#unlock): follow @ThomasKanze on X to unlock the skill
+- [Install guide](https://scrollscenes.com/install.md): plain-text steps for agents
+- [Source on GitHub](https://github.com/apwn/scrollscenes): the skill, the test projects and this site, MIT license
+- [@ThomasKanze on X](https://x.com/ThomasKanze): new styles and updates

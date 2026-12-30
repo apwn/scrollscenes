@@ -1,0 +1,73 @@
+{
+  "skill_name": "scrollscenes",
+  "evals": [
+    {
+      "id": 1,
+      "name": "new-saas",
+      "prompt": "Use ScrollScenes to create a landing page for my idea: Nightjar, a log and uptime tool for small teams that writes one plain-language incident note instead of forty alerts. There is no site and no brand yet. The page should get people to join the waitlist. Work without check-ins.",
+      "expected_output": "New mode, L1 or L2. A small brand defined from one real thing in the product's world, story, design plan, a light static page with a working waitlist form, and a passing QA report.",
+      "expectations": [
+        "intake.md names New mode and one conversion action",
+        "brand.md has filled --brand-* values and a reason for each main choice",
+        "plan-check.mjs has no FAIL before page code is written",
+        "Mobile first load is within the L1 or L2 cap",
+        "No invented customers, quotes or numbers; illustrative product data is labelled",
+        "The h1 and its subline say what the product is and for whom",
+        "qa.mjs ends with GATE: PASS",
+        "The hero was built and checked alone (qa/hero/hero-sheet.jpg) before other sections",
+        "qa-notes.md answers the fresh review, and every open warning has a written reason"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "upgrade-newsletter",
+      "prompt": "Use ScrollScenes to upgrade the landing page in before/ for my newsletter. Keep our name, colors and fonts. I want more people to subscribe. Work without check-ins.",
+      "expected_output": "Upgrade mode, L3. The audited brand is kept, the page gets a scroll story with a thread and a signature move on the turn, and one subscribe action.",
+      "expectations": [
+        "brand-audit.mjs was run on the old page and brand.md keeps its colors and fonts",
+        "brand-match.mjs against brand.md has no FAIL",
+        "story.md has a spine without and/also joins, and a travelling thread",
+        "Every fact on the new page comes from the old page or the user",
+        "kept.md explains each old link, field, heading or tag that is gone, and kept-check has no FAIL",
+        "All copy is in the raw HTML and the page reads fully without JavaScript",
+        "Mobile first load is within the L3 cap",
+        "qa.mjs ends with GATE: PASS",
+        "The hero was built and checked alone (qa/hero/hero-sheet.jpg) before other sections",
+        "qa-notes.md answers the fresh review, and every open warning has a written reason"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "overhaul-hotel",
+      "prompt": "Use ScrollScenes to overhaul the website in before/ for our boutique hotel. It feels dated. Keep what makes us recognizable. Guests should check availability. Work without check-ins.",
+      "expected_output": "Overhaul mode, L4 or L5 with a reason. Brand items split into core and may evolve, a new story, a cinematic page within the budget, and availability as the one action.",
+      "expectations": [
+        "brand.md marks items as core or may evolve, and the core is on the new page",
+        "The level is chosen with a reason that names the main job of the page",
+        "Address, prices, rooms and other guest facts from the old page are kept",
+        "kept.md explains each old link, field, heading or tag that is gone, and kept-check has no FAIL",
+        "The signature move is based on a true fact about this hotel",
+        "Mobile first load is within the L4/L5 cap, and nothing with sound loads by itself",
+        "Reduced motion shows all content in its final state",
+        "qa.mjs ends with GATE: PASS",
+        "The hero was built and checked alone (qa/hero/hero-sheet.jpg) before other sections",
+        "qa-notes.md answers the fresh review, and every open warning has a written reason"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "polish-hero",
+      "prompt": "Use ScrollScenes to polish the hero, the button and the small interactions on the page in before/. Do not touch anything else. Work without check-ins.",
+      "expected_output": "Polish mode. A small diff inside the existing code, a motion review with keep, fix and remove, and a comparison with the baseline.",
+      "expectations": [
+        "No story.md, teardown marathon or new library",
+        "Files and sections outside the scope are unchanged",
+        "The motion review lists existing motion as keep, fix or remove",
+        "Fonts, colors and class naming stay the same",
+        "The mobile first load grows by at most 100 KB",
+        "qa.mjs --mode polish --before ends with GATE: PASS",
+        "Faults outside the scope are reported, not changed"
+      ]
+    }
+  ]
+}

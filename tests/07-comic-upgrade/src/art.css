@@ -1,0 +1,17 @@
+.art{display:block;overflow:hidden;--l:#1d1b2e;--lw:4;--pa:#fff8ec;--wh:#fff;--co:#ff6b4a;--te:#1f8a8a;--ye:#ffd23f;--yp:#fff3c4;--tp:#e4f4f3;--sk:#b9785a;--so:#1d1b2e;--wd:#e9b878;--gr:#d9d6dc;--sh:.16;--tone:.1;--hl:.35;--txt:#1d1b2e;--sun:#ffd23f}
+.l{stroke:var(--l);stroke-width:var(--lw);stroke-linecap:round;stroke-linejoin:round}
+.ns{stroke:none}.n{fill:none}.thin{stroke-width:3}.fat{stroke-width:18}.fatw{stroke-width:10;stroke:var(--wh)}.fatg{stroke-width:10;stroke:var(--gr)}
+.lo{fill:none;stroke:var(--l);stroke-linecap:round;stroke-linejoin:round}
+.s-te,.s-sk,.s-ye,.s-co{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s-te{stroke:var(--te)}.s-sk{stroke:var(--sk)}.s-ye{stroke:var(--ye)}.s-co{stroke:var(--co)}
+.pa{fill:var(--pa)}.wh{fill:var(--wh)}.co{fill:var(--co)}.te{fill:var(--te)}.ye{fill:var(--ye)}.yp{fill:var(--yp)}.tp{fill:var(--tp)}.sk{fill:var(--sk)}.so{fill:var(--so)}.wd{fill:var(--wd)}.gr{fill:var(--gr)}
+.wdf{fill:var(--wdf,#f3d3a4)}.cof{fill:var(--cof,#ffb39f)}.gr0{fill:var(--gr0,#eceaee)}.co0{fill:var(--co0,#ffc9ba)}
+.wall{fill:var(--wall,#fff3c4)}.cab{fill:var(--cab,#bfe0de)}.flo{fill:var(--flo,#f3d3a4)}.sky{fill:var(--sky,#cfeceb)}.sun{fill:var(--sun)}.roof{fill:var(--roof,#ff9a82)}.wd2{fill:var(--wd2,#fff3c4)}
+.dt{fill:var(--l)}.shade,.shd{fill:var(--l);opacity:var(--sh)}.shl,.gl{fill:#fff;opacity:var(--hl)}
+.tone{opacity:var(--tone)}.wl{stroke:var(--wh);stroke-width:6}.sp{stroke:var(--sk)}
+.ck{fill:var(--ck,#ffd23f);font:800 15px "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.sayt{fill:var(--txt);font-family:Nunito,sans-serif;font-weight:800}
+.tail{transform:translateY(-4px)}
+.art.pencil{--l:#4f9ea3;--lw:2.2;--pa:#fff;--co:#fff;--te:#fff;--ye:#fff;--yp:#fff;--tp:#fff;--sk:#fff;--so:#fff;--wd:#fff;--gr:#fff;--sh:0;--tone:0;--hl:0;--wdf:#fff;--cof:#fff;--gr0:#fff;--co0:#fff}
+.art.ink{--pa:#fff;--co:#fff;--te:#fff;--ye:#fff;--yp:#fff;--tp:#fff;--sk:#fff;--wd:#fff;--gr:#fff;--sh:0;--tone:0;--hl:0;--wdf:#fff;--cof:#fff;--gr0:#fff;--co0:#fff}
+.art.night{--l:#0f0e1a;--wall:#34324d;--cab:#2b2942;--flo:#25233a;--sky:#ffd9a0;--roof:#6b4a58;--wd2:#ffd23f;--wd:#6b5668;--wh:#6d6a86;--te:#235d68;--co:#9a4a48;--ye:#8a7440;--so:#17152a;--tp:#4a4866;--sh:.35;--tone:.12;--hl:.08;--ck:#ffd23f}

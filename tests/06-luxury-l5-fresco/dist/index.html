@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Verel Emerald · Maison Verel</title>
+<meta name="description" content="The Verel Emerald is the first emerald ring by Maison Verel, cut and set by hand in our workshop and made to order. Request a private viewing.">
+<link rel="canonical" href="https://maisonverel.example/">
+<meta name="theme-color" content="#E9E1D1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maison Verel">
+<meta property="og:title" content="The Verel Emerald · Maison Verel">
+<meta property="og:description" content="The colour was in the stone all along. Our first emerald ring, from rough stone to finished.">
+<meta property="og:url" content="https://maisonverel.example/">
+<meta property="og:image" content="https://maisonverel.example/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Painting of an emerald ring in an open box, framed by the facets of an emerald cut">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/verel-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/art/panel-1-sketch-720.webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/art/panel-1-sketch-1200.webp" media="(min-width: 769px)" fetchpriority="high">
+<style>@font-face{font-family:"Verel Roman";src:url(/fonts/verel-roman.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(/fonts/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(/fonts/alegreya-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Verel Fallback";src:local("Times New Roman"),local("Liberation Serif");size-adjust:112%;ascent-override:87%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:"Alegreya Fallback";src:local("Arial"),local("Liberation Sans");size-adjust:87%;ascent-override:103%;descent-override:34%;line-gap-override:0%}
+:root {
+--brand-bg: #E9E1D1;
+--brand-bg-alt: #DED4C0;
+--brand-ink: #17221D;
+--brand-muted: #594B3D;
+--brand-line: #BFB29B;
+--brand-accent: #0F5C45;
+--brand-on-accent: #F3EDE0;
+--brand-gold: #C29A4B;
+--brand-dark: #0A2B21;
+--brand-on-dark: #F3EDE0;
+--brand-font-display: "Verel Roman", "Verel Fallback", Georgia, serif;
+--brand-font-body: "Alegreya Sans", "Alegreya Fallback", "Segoe UI", sans-serif;
+--brand-radius-card: 0px;
+--brand-radius-button: 0px;
+--brand-ease: cubic-bezier(.2, .8, .2, 1);
+--brand-duration: 160ms;
+}
+:root {
+--plaster: var(--brand-bg);
+--plaster-2: var(--brand-bg-alt);
+--charcoal: var(--brand-ink);
+--umber: var(--brand-muted);
+--line: var(--brand-line);
+--lapis: var(--brand-accent);
+--vault: var(--brand-dark);
+--vault-text: var(--brand-on-dark);
+--ease-wash: cubic-bezier(.76, 0, .24, 1);
+--ease-out: cubic-bezier(.16, 1, .3, 1);
+--ease-ui: cubic-bezier(.2, .8, .2, 1);
+--paint: 1;
+}
+:root{--bar:72px;--gut:clamp(20px,5.5vw,80px);--dark-muted:#B7C4B8;--press:#0B4735;--field:#EDE6D7;--cut:12px;
+--oct:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 64px);-webkit-text-size-adjust:100%;background:var(--plaster)}
+body{margin:0;background:var(--plaster);color:var(--charcoal);font:400 20px/1.5 var(--brand-font-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3,dt{font-family:var(--brand-font-display);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(2.75rem,5.3vw,4.75rem);line-height:.99;letter-spacing:-.02em}
+h2{font-size:clamp(2.25rem,4.2vw,3.75rem);line-height:1.03;letter-spacing:-.015em}
+h3{font-size:1.5rem;line-height:1.2}
+p{text-wrap:pretty}
+a{color:inherit}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--lapis);outline-offset:3px}
+.skip{position:fixed;left:16px;top:-80px;z-index:30;background:var(--charcoal);color:var(--vault-text);padding:12px 18px}
+.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;background:var(--lapis);color:var(--brand-on-accent);font:500 18px/1 var(--brand-font-body);letter-spacing:.01em;text-decoration:none;white-space:nowrap;cursor:pointer;clip-path:var(--oct);transition:background-color var(--brand-duration) var(--brand-ease),color var(--brand-duration) var(--brand-ease),transform var(--brand-duration) var(--brand-ease)}
+.btn:active{background:var(--press);transform:translateY(1px)}
+.btn:focus-visible{outline-offset:-6px;outline-color:var(--vault-text);outline-width:2px}
+.btn--light{background:var(--vault-text);color:var(--vault)}
+.btn--light:active{background:#D9D0BC}
+.btn--light:focus-visible{outline-color:var(--lapis)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--press)}.btn--light:hover{background:#D9D0BC}}
+.bar{position:sticky;top:0;z-index:10;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);background:var(--plaster);transition:background-color .2s linear,color .2s linear}
+.name{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:400 24px/1 var(--brand-font-display);text-decoration:none;white-space:nowrap}
+.mark{width:20px;height:26px;background:var(--lapis);clip-path:polygon(22% 0,78% 0,100% 17%,100% 83%,78% 100%,22% 100%,0 83%,0 17%);transition:background-color .5s var(--ease-wash)}
+.bar__cta{min-height:44px;padding:0 20px;font-size:17px}
+.cta-seen .bar__cta{background:var(--plaster-2);color:var(--lapis)}
+.on-velvet .bar{background:var(--vault);color:var(--vault-text)}
+.on-velvet .mark{background:var(--vault-text)}
+.on-velvet .bar__cta{background:var(--vault-text);color:var(--vault)}
+.on-velvet.cta-seen .bar__cta{background:#17614A;color:var(--vault-text)}
+.dock{display:none}
+.scene{position:relative}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);overflow:clip}
+.copy{position:relative;z-index:2}
+.copy p{margin-top:20px;max-width:27em;text-wrap:balance}
+h1 span{display:block}
+.copy .btn{margin-top:32px}
+.art{position:relative;aspect-ratio:4/3;touch-action:pan-y;--f:14%;
+-webkit-mask:linear-gradient(90deg,#0000,#000 var(--fl,var(--f)),#000 calc(100% - var(--fr,var(--f))),#0000),linear-gradient(#0000,#000 12%,#000 88%,#0000);-webkit-mask-composite:source-in;
+mask:linear-gradient(90deg,#0000,#000 var(--fl,var(--f)),#000 calc(100% - var(--fr,var(--f))),#0000),linear-gradient(#0000,#000 12%,#000 88%,#0000);mask-composite:intersect}
+.art picture{position:absolute;inset:0}
+.art img{width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.js .art{cursor:ew-resize}
+.wash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:0;z-index:1}
+.wash polygon,.wash path{fill:none;vector-effect:non-scaling-stroke}
+.wash .edge{stroke:var(--lapis);stroke-width:2}
+.wash .step{stroke:var(--brand-gold);stroke-width:1.25}
+.brush{display:none;position:relative;z-index:2;align-items:center;gap:16px;font-size:18px;color:var(--charcoal)}
+.js .brush{display:flex}
+.brush span{white-space:nowrap}
+.brush input{-webkit-appearance:none;appearance:none;width:100%;max-width:220px;height:44px;margin:0;background:none;font-size:18px;cursor:ew-resize}
+.brush input::-webkit-slider-runnable-track{height:1px;background:var(--charcoal)}
+.brush input::-moz-range-track{height:1px;background:var(--charcoal)}
+.brush input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:28px;margin-top:-14px;background:var(--lapis);clip-path:polygon(22% 0,78% 0,100% 17%,100% 83%,78% 100%,22% 100%,0 83%,0 17%)}
+.brush input::-moz-range-thumb{width:22px;height:28px;border:0;border-radius:0;background:var(--lapis);clip-path:polygon(22% 0,78% 0,100% 17%,100% 83%,78% 100%,22% 100%,0 83%,0 17%)}
+.s4 .stage{--px:16px;--py:48px;--pc:22px;padding:var(--py) var(--px)}
+.room{position:absolute;inset:0;background:var(--vault)}
+.room i{position:absolute;inset:0}
+.s4 .stage>.wash{z-index:0}
+.panel{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);background:#EAE3D2;clip-path:polygon(var(--pc) 0,calc(100% - var(--pc)) 0,100% var(--pc),100% calc(100% - var(--pc)),calc(100% - var(--pc)) 100%,var(--pc) 100%,0 calc(100% - var(--pc)),0 var(--pc))}
+.facts{display:grid;gap:48px;max-width:calc(1280px + 2*var(--gut));margin:auto;padding:88px var(--gut)}
+.facts dl>div{display:grid;grid-template-columns:7.5rem 1fr;gap:20px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line)}
+.facts dl>div:last-child{border-bottom:1px solid var(--line)}
+.facts dt{font-size:1.75rem;line-height:1.1}
+.ask{background:var(--plaster-2);padding:88px var(--gut)}
+.ask>*{max-width:1280px;margin-inline:auto}
+.ask__list{margin-top:48px;display:grid;gap:36px}
+.ask__list p{margin-top:8px;color:var(--umber);max-width:34em}
+.end{scroll-margin-top:-64px;min-height:calc(100svh - var(--bar));background:var(--vault);color:var(--vault-text);--lapis:var(--vault-text)}
+.end__in{max-width:calc(1280px + 2*var(--gut));margin:auto;padding:72px var(--gut);display:grid;gap:48px;align-items:center}
+.origin{position:relative;width:200px;margin:auto}
+.origin__stone{position:relative;aspect-ratio:273.5/303.5;overflow:hidden;clip-path:polygon(60.7% 2.5%,68.5% 4.8%,79.8% 11.9%,84.1% 21.3%,85.0% 27.5%,94.5% 35.4%,97.5% 43.2%,95.4% 54.9%,95.1% 64.3%,89.3% 76.8%,85.0% 86.2%,74.6% 92.5%,62.4% 97.2%,50.3% 94.8%,34.6% 97.5%,25.9% 94.1%,15.5% 88.6%,9.4% 82.3%,6.0% 72.1%,2.5% 62.0%,5.1% 53.4%,9.4% 42.4%,15.5% 29.9%,20.7% 19.7%,33.8% 14.6%,43.3% 10.3%)}
+.origin__stone img{position:absolute;max-width:none;width:438.76%;height:auto;left:-258.7%;top:-119.4%}
+.origin__cut{position:absolute;left:29%;top:20%;width:44%;overflow:visible}
+.origin__cut path{fill:none;stroke:var(--brand-gold);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.origin__cut .fill{fill:#1C8A67;stroke:none;opacity:0;transition:opacity .9s var(--ease-wash)}
+.sent .origin__cut .fill{opacity:.94}
+.lead{margin-top:18px;color:var(--dark-muted)}
+form{margin-top:32px;display:grid;gap:22px;max-width:520px}
+.field label{display:block;font-weight:500;margin-bottom:8px}
+.field label span{font-weight:400;color:var(--dark-muted)}
+input:not([type=range]),textarea{width:100%;min-height:54px;padding:12px 16px;border:1px solid var(--dark-muted);border-radius:0;background:transparent;color:var(--vault-text);font:400 18px/1.5 var(--brand-font-body)}
+textarea{resize:vertical;display:block}
+[aria-invalid=true]{border-color:#F0A58F!important;border-width:2px!important}
+.err,.fail{color:#F5B7A5;font-size:18px}
+.err{margin-top:8px}
+[hidden]{display:none!important}
+form .btn{width:100%}
+form .btn[disabled]{cursor:progress;background:var(--dark-muted)}
+.after{font-size:18px;color:var(--dark-muted)}
+.after a{color:var(--vault-text);text-underline-offset:3px}
+#done{outline:0}
+.done{margin-top:32px;max-width:30em}
+.done h3{font-size:2rem;margin-bottom:12px}
+.sent form,.sent .lead{display:none}
+.end footer{display:grid;gap:12px;max-width:calc(1280px + 2*var(--gut));margin:auto;padding:28px var(--gut) 40px;color:var(--dark-muted);font-size:18px}
+.end footer p{max-width:34em}
+.foot__name{font:400 24px/1 var(--brand-font-display);color:var(--vault-text)}
+@media (max-width:899px),(max-height:599px){
+:root{--bar:60px}
+body{font-size:18px}
+h1{font-size:clamp(2.25rem,11.2vw,2.75rem)}
+.bar__cta,.hero__cta,.climax__cta{display:none}
+.dock{display:block;position:fixed;inset:auto 0 0;z-index:9;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--plaster);transition:background-color .5s var(--ease-wash),transform .3s var(--brand-ease),visibility .3s}
+.dock .btn{display:flex;width:100%;max-width:520px;margin:auto;min-height:52px}
+.dock-velvet .dock{background:var(--vault)}
+.dock-velvet .dock .btn{background:var(--vault-text);color:var(--vault)}
+.form-seen .dock{transform:translateY(100%);visibility:hidden}
+.stage{padding:56px 0 24px}
+.s1 .stage{padding-top:24px}
+.copy,.brush{padding-inline:var(--gut)}
+.copy p{margin-top:14px}
+.art{margin-top:12px;--f:5%}
+.s1 .art{width:146%;margin-left:-46%;margin-top:-36px;--fl:44%;--fr:4%}
+.s2 .art{width:118%;--fr:30%}
+.s3 .art{margin-top:-20px}
+.s4 .stage{--px:max(16px,calc(50% - 280px))}
+.panel{max-width:560px;width:100%;margin:auto;padding:36px 0 14px}
+.panel .copy,.panel .brush{padding-inline:20px}
+.s4 .art{aspect-ratio:600/676;--f:0.1%;margin-top:0;-webkit-mask:linear-gradient(#0000,#000 12%,#000 90%,#0000);mask:linear-gradient(#0000,#000 12%,#000 90%,#0000)}
+.end{padding-bottom:0}
+.end footer{padding-bottom:104px}
+}
+@media (max-width:599px){.s1 .stage{min-height:calc(100svh - var(--bar));align-content:start}}
+@media (min-width:600px) and (max-width:899px){.s1 .art{width:120%;margin-left:-20%;--fl:26%}.end__in{max-width:640px}}
+@media (min-width:900px) and (min-height:600px){
+:root{--gut:max(clamp(20px,5.5vw,80px),calc((100vw - 1280px)/2))}
+.stage{min-height:calc(100svh - var(--bar));grid-template:auto auto 1fr/minmax(0,1fr);padding:clamp(40px,8.5svh,84px) var(--gut) 40px}
+.copy{grid-area:1/1;max-width:min(42rem,48vw)}
+.brush{grid-area:2/1;margin-top:28px;width:min(400px,40vw)}
+.stage>.art{position:absolute;top:0;height:100%;right:0}
+.s1 .art{--fr:7%}
+.s2 .art{right:auto;left:0;--fr:42%}
+.s2 .copy,.s2 .brush{justify-self:end;width:min(27rem,36vw)}
+.s2 .copy{padding-top:6svh}
+.s3 .copy{max-width:min(40rem,60vw)}
+.s4 .stage{--pw:min(1240px,calc(100vw - 200px),calc((100svh - var(--bar) - 150px)*1.775));--px:calc(50% - var(--pw)/2);--py:calc(50% - var(--pw)/3.55);--pc:44px;padding:0;place-items:center;grid-template:1fr/1fr}
+.panel{width:var(--pw);aspect-ratio:1200/676;grid-template:auto auto 1fr/1fr;padding:clamp(32px,8.5%,96px) 7%}
+.panel .art{position:absolute;inset:0;aspect-ratio:auto;height:100%;-webkit-mask:none;mask:none}
+.panel .copy{max-width:45%}
+.panel>.wash{-webkit-mask:linear-gradient(90deg,#0000 44%,#000 58%);mask:linear-gradient(90deg,#0000 44%,#000 58%)}
+.panel h2{font-size:min(3.75rem,calc(var(--pw)*.047))}
+.facts{grid-template-columns:5fr 7fr;padding-block:144px}
+.ask{padding-block:144px}
+.ask__list{grid-template-columns:1fr 1fr;gap:48px 80px}
+.end__in{grid-template-columns:5fr 6fr;gap:80px;padding-block:120px 96px}
+.origin{width:min(330px,30vw)}
+.end footer{grid-template-columns:5fr 6fr;gap:80px;align-items:baseline}
+.live .scene{height:calc(100svh + 110svh)}
+.live .s4{height:calc(100svh + 150svh)}
+.live .stage{position:sticky;top:var(--bar);height:calc(100svh - var(--bar))}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}</style>
+<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('live')})(document.documentElement)</script>
+<script src="/page.js" defer onerror="document.documentElement.className=''"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://maisonverel.example/#house","name":"Maison Verel","url":"https://maisonverel.example/","description":"A small jewellery house."},{"@type":"WebSite","name":"Maison Verel","url":"https://maisonverel.example/","publisher":{"@id":"https://maisonverel.example/#house"}},{"@type":"Product","name":"The Verel Emerald","category":"Emerald ring","description":"An emerald ring, cut and set by hand in the workshop of Maison Verel and made to order.","brand":{"@type":"Brand","name":"Maison Verel"},"image":"https://maisonverel.example/og.jpg"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is The Verel Emerald?","acceptedAnswer":{"@type":"Answer","text":"The Verel Emerald is the first emerald ring by Maison Verel, a small jewellery house. The stone is cut and set by hand in our workshop."}},{"@type":"Question","name":"Is it really made by hand?","acceptedAnswer":{"@type":"Answer","text":"Yes. The stone is cut by hand and set by hand, both in our own workshop."}},{"@type":"Question","name":"Can I buy the ring online?","acceptedAnswer":{"@type":"Answer","text":"No. Each ring is made to order, and it begins with a private viewing."}},{"@type":"Question","name":"Why is there no price here?","acceptedAnswer":{"@type":"Answer","text":"We do not list prices on this page. Please ask us when you request a viewing."}},{"@type":"Question","name":"What happens when I request a viewing?","acceptedAnswer":{"@type":"Answer","text":"You send your name and email, and we arrange an appointment with you. A request is not an order."}},{"@type":"Question","name":"Are these photographs of the ring?","acceptedAnswer":{"@type":"Answer","text":"No. They are illustrations of how it is made, created with AI. The ring itself is what you see at a viewing."}}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#viewing">Skip to the viewing request</a>
+<header class="bar">
+  <a class="name" href="#top"><i class="mark" aria-hidden="true"></i>Maison Verel</a>
+  <a class="btn btn--quiet bar__cta" href="#viewing">Request a private viewing</a>
+</header>
+<main>
+
+<section class="scene s1" data-scene="1" aria-labelledby="h-1">
+  <div class="stage">
+    <div class="copy">
+      <h1 id="h-1"><span>The Verel Emerald </span>starts as a rough stone.</h1>
+      <p>Our first emerald ring, cut and set by hand in our workshop and made to order.</p>
+      <a class="btn hero__cta" href="#viewing">Request a private viewing</a>
+    </div>
+    <div class="art"><picture class="sketch"><source media="(max-width: 768px)" srcset="/art/panel-1-sketch-720.webp"><img src="/art/panel-1-sketch-1200.webp" width="1200" height="900" alt="" fetchpriority="high" decoding="async" draggable="false"></picture><picture class="color"><source media="(max-width: 768px)" srcset="/art/panel-1-color-720.webp"><img src="/art/panel-1-color-1200.webp" width="1200" height="900" alt="A rough emerald crystal on a wooden workbench, with a brass loupe and a file beside it" decoding="async" draggable="false"></picture></div>
+    <label class="brush"><span>Paint it yourself</span><input type="range" min="0" max="100" value="100" aria-label="Paint it yourself: the rough stone"></label>
+  </div>
+</section>
+
+<section class="scene s2" data-scene="2" aria-labelledby="h-2">
+  <div class="stage">
+    <div class="copy">
+      <h2 id="h-2">We cut it by hand, face by face.</h2>
+      <p>The cutting happens in our own workshop, with the stone held in the fingers.</p>
+    </div>
+    <div class="art"><picture class="sketch"><source media="(max-width: 768px)" srcset="/art/panel-2-sketch-720.webp"><img src="/art/panel-2-sketch-1200.webp" width="1200" height="900" alt="" loading="lazy" decoding="async" draggable="false"></picture><picture class="color"><source media="(max-width: 768px)" srcset="/art/panel-2-color-720.webp"><img src="/art/panel-2-color-1200.webp" width="1200" height="900" alt="Two hands hold the half-cut emerald against a cutting wheel, above a bench with small tools" loading="lazy" decoding="async" draggable="false"></picture></div>
+    <label class="brush"><span>Paint it yourself</span><input type="range" min="0" max="100" value="100" aria-label="Paint it yourself: the cutting"></label>
+  </div>
+</section>
+
+<section class="scene s3" data-scene="3" aria-labelledby="h-3">
+  <div class="stage">
+    <div class="copy">
+      <h2 id="h-3">Gold is made to hold it.</h2>
+      <p>Then the stone is set by hand, in the same workshop where it was cut.</p>
+    </div>
+    <div class="art"><picture class="sketch"><source media="(max-width: 768px)" srcset="/art/panel-3-sketch-720.webp"><img src="/art/panel-3-sketch-1200.webp" width="1200" height="900" alt="" loading="lazy" decoding="async" draggable="false"></picture><picture class="color"><source media="(max-width: 768px)" srcset="/art/panel-3-color-720.webp"><img src="/art/panel-3-color-1200.webp" width="1200" height="900" alt="One hand holds an open gold ring, the other lowers the cut emerald towards it with tweezers" loading="lazy" decoding="async" draggable="false"></picture></div>
+    <label class="brush"><span>Paint it yourself</span><input type="range" min="0" max="100" value="100" aria-label="Paint it yourself: the setting"></label>
+  </div>
+</section>
+
+<section class="scene s4" data-scene="4" aria-labelledby="h-4">
+  <div class="stage">
+    <div class="room" aria-hidden="true"><i style="background:#17614A;clip-path:polygon(calc(0px + var(--pc)*2.2) 0px,calc(100% - 0px - var(--pc)*2.2) 0px,calc(100% - var(--px)*.5 - var(--pc)*1.6) calc(var(--py)*.5),calc(var(--px)*.5 + var(--pc)*1.6) calc(var(--py)*.5))"></i><i style="background:#0F4A38;clip-path:polygon(calc(100% - 0px - var(--pc)*2.2) 0px,calc(100% - 0px) calc(0px + var(--pc)*2.2),calc(100% - var(--px)*.5) calc(var(--py)*.5 + var(--pc)*1.6),calc(100% - var(--px)*.5 - var(--pc)*1.6) calc(var(--py)*.5))"></i><i style="background:#0A3327;clip-path:polygon(calc(100% - 0px) calc(0px + var(--pc)*2.2),calc(100% - 0px) calc(100% - 0px - var(--pc)*2.2),calc(100% - var(--px)*.5) calc(100% - var(--py)*.5 - var(--pc)*1.6),calc(100% - var(--px)*.5) calc(var(--py)*.5 + var(--pc)*1.6))"></i><i style="background:#0B3A2C;clip-path:polygon(calc(100% - 0px) calc(100% - 0px - var(--pc)*2.2),calc(100% - 0px - var(--pc)*2.2) calc(100% - 0px),calc(100% - var(--px)*.5 - var(--pc)*1.6) calc(100% - var(--py)*.5),calc(100% - var(--px)*.5) calc(100% - var(--py)*.5 - var(--pc)*1.6))"></i><i style="background:#072219;clip-path:polygon(calc(100% - 0px - var(--pc)*2.2) calc(100% - 0px),calc(0px + var(--pc)*2.2) calc(100% - 0px),calc(var(--px)*.5 + var(--pc)*1.6) calc(100% - var(--py)*.5),calc(100% - var(--px)*.5 - var(--pc)*1.6) calc(100% - var(--py)*.5))"></i><i style="background:#0A3126;clip-path:polygon(calc(0px + var(--pc)*2.2) calc(100% - 0px),0px calc(100% - 0px - var(--pc)*2.2),calc(var(--px)*.5) calc(100% - var(--py)*.5 - var(--pc)*1.6),calc(var(--px)*.5 + var(--pc)*1.6) calc(100% - var(--py)*.5))"></i><i style="background:#10503D;clip-path:polygon(0px calc(100% - 0px - var(--pc)*2.2),0px calc(0px + var(--pc)*2.2),calc(var(--px)*.5) calc(var(--py)*.5 + var(--pc)*1.6),calc(var(--px)*.5) calc(100% - var(--py)*.5 - var(--pc)*1.6))"></i><i style="background:#1B6D54;clip-path:polygon(0px calc(0px + var(--pc)*2.2),calc(0px + var(--pc)*2.2) 0px,calc(var(--px)*.5 + var(--pc)*1.6) calc(var(--py)*.5),calc(var(--px)*.5) calc(var(--py)*.5 + var(--pc)*1.6))"></i><i style="background:#0F4C3A;clip-path:polygon(calc(var(--px)*.5 + var(--pc)*1.6) calc(var(--py)*.5),calc(100% - var(--px)*.5 - var(--pc)*1.6) calc(var(--py)*.5),calc(100% - var(--px) - var(--pc)) calc(var(--py)),calc(var(--px) + var(--pc)) calc(var(--py)))"></i><i style="background:#0A3A2C;clip-path:polygon(calc(100% - var(--px)*.5 - var(--pc)*1.6) calc(var(--py)*.5),calc(100% - var(--px)*.5) calc(var(--py)*.5 + var(--pc)*1.6),calc(100% - var(--px)) calc(var(--py) + var(--pc)),calc(100% - var(--px) - var(--pc)) calc(var(--py)))"></i><i style="background:#08291F;clip-path:polygon(calc(100% - var(--px)*.5) calc(var(--py)*.5 + var(--pc)*1.6),calc(100% - var(--px)*.5) calc(100% - var(--py)*.5 - var(--pc)*1.6),calc(100% - var(--px)) calc(100% - var(--py) - var(--pc)),calc(100% - var(--px)) calc(var(--py) + var(--pc)))"></i><i style="background:#092E23;clip-path:polygon(calc(100% - var(--px)*.5) calc(100% - var(--py)*.5 - var(--pc)*1.6),calc(100% - var(--px)*.5 - var(--pc)*1.6) calc(100% - var(--py)*.5),calc(100% - var(--px) - var(--pc)) calc(100% - var(--py)),calc(100% - var(--px)) calc(100% - var(--py) - var(--pc)))"></i><i style="background:#061C15;clip-path:polygon(calc(100% - var(--px)*.5 - var(--pc)*1.6) calc(100% - var(--py)*.5),calc(var(--px)*.5 + var(--pc)*1.6) calc(100% - var(--py)*.5),calc(var(--px) + var(--pc)) calc(100% - var(--py)),calc(100% - var(--px) - var(--pc)) calc(100% - var(--py)))"></i><i style="background:#08281E;clip-path:polygon(calc(var(--px)*.5 + var(--pc)*1.6) calc(100% - var(--py)*.5),calc(var(--px)*.5) calc(100% - var(--py)*.5 - var(--pc)*1.6),calc(var(--px)) calc(100% - var(--py) - var(--pc)),calc(var(--px) + var(--pc)) calc(100% - var(--py)))"></i><i style="background:#0C4030;clip-path:polygon(calc(var(--px)*.5) calc(100% - var(--py)*.5 - var(--pc)*1.6),calc(var(--px)*.5) calc(var(--py)*.5 + var(--pc)*1.6),calc(var(--px)) calc(var(--py) + var(--pc)),calc(var(--px)) calc(100% - var(--py) - var(--pc)))"></i><i style="background:#125643;clip-path:polygon(calc(var(--px)*.5) calc(var(--py)*.5 + var(--pc)*1.6),calc(var(--px)*.5 + var(--pc)*1.6) calc(var(--py)*.5),calc(var(--px) + var(--pc)) calc(var(--py)),calc(var(--px)) calc(var(--py) + var(--pc)))"></i></div>
+    <div class="panel">
+      <div class="copy">
+        <h2 id="h-4">The colour was in the stone all along.</h2>
+        <p>The Verel Emerald, finished.</p>
+        <a class="btn climax__cta" href="#viewing">Request a private viewing</a>
+      </div>
+      <div class="art"><picture class="sketch"><source media="(max-width: 899px), (max-height: 599px)" srcset="/art/panel-4-sketch-phone.webp" width="600" height="676"><img src="/art/panel-4-sketch-1200.webp" width="1200" height="676" alt="" loading="lazy" decoding="async" draggable="false"></picture><picture class="color"><source media="(max-width: 899px), (max-height: 599px)" srcset="/art/panel-4-color-phone.webp" width="600" height="676"><img src="/art/panel-4-color-1200.webp" width="1200" height="676" alt="The finished emerald ring in an open wooden box lined with deep green velvet" loading="lazy" decoding="async" draggable="false"></picture></div>
+      <label class="brush"><span>Paint it yourself</span><input type="range" min="0" max="100" value="100" aria-label="Paint it yourself: the finished ring"></label>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-labelledby="h-5">
+  <h2 id="h-5">Each ring is made to order.</h2>
+  <dl>
+    <div><dt>Cut</dt><dd>By hand, in our workshop.</dd></div>
+    <div><dt>Set</dt><dd>By hand, in the same workshop.</dd></div>
+    <div><dt>Made</dt><dd>To order, for the person who asks for it.</dd></div>
+    <div><dt>Seen</dt><dd>In a private viewing, by appointment.</dd></div>
+  </dl>
+</section>
+
+<section class="ask" aria-labelledby="h-6">
+  <h2 id="h-6">Before you ask</h2>
+  <div class="ask__list"><div><h3>What is The Verel Emerald?</h3><p>The Verel Emerald is the first emerald ring by Maison Verel, a small jewellery house. The stone is cut and set by hand in our workshop.</p></div>
+<div><h3>Is it really made by hand?</h3><p>Yes. The stone is cut by hand and set by hand, both in our own workshop.</p></div>
+<div><h3>Can I buy the ring online?</h3><p>No. Each ring is made to order, and it begins with a private viewing.</p></div>
+<div><h3>Why is there no price here?</h3><p>We do not list prices on this page. Please ask us when you request a viewing.</p></div>
+<div><h3>What happens when I request a viewing?</h3><p>You send your name and email, and we arrange an appointment with you. A request is not an order.</p></div>
+<div><h3>Are these photographs of the ring?</h3><p>No. They are illustrations of how it is made, created with AI. The ring itself is what you see at a viewing.</p></div></div>
+</section>
+
+<section class="end" id="viewing" aria-labelledby="h-7">
+  <div class="end__in">
+    <div class="origin" aria-hidden="true">
+      <div class="origin__stone"><picture><source media="(max-width: 768px)" srcset="/art/panel-1-color-720.webp"><img src="/art/panel-1-color-1200.webp" width="1200" height="900" alt="" loading="lazy" decoding="async"></picture></div>
+      <svg class="origin__cut" viewBox="0 0 100 130"><path class="fill" d="M22 0H78L100 22V108L78 130H22L0 108V22Z"/><path d="M22 0H78L100 22V108L78 130H22L0 108V22ZM30 16H70L84 30V100L70 114H30L16 100V30ZM38 32H62L68 38V92L62 98H38L32 92V38ZM22 0L38 32M78 0L62 32M100 22L68 38M100 108L68 92M78 130L62 98M22 130L38 98M0 108L32 92M0 22L32 38"/></svg>
+    </div>
+    <div class="end__form">
+      <h2 id="h-7">Come and see it in private.</h2>
+      <p class="lead">Leave your name and email. We will arrange the appointment with you.</p>
+      <form id="form" action="mailto:viewings@maisonverel.example?subject=Private%20viewing" method="post" enctype="text/plain">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required><p class="err" id="e-name" hidden>Please enter your name.</p></div>
+        <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required><p class="err" id="e-email" hidden>Please enter an email address, for example name@example.com.</p></div>
+        <div class="field"><label for="f-note">Anything we should know <span>(optional)</span></label><textarea id="f-note" name="note" rows="3"></textarea></div>
+        <button class="btn btn--light" type="submit"><span>Request a private viewing</span><span hidden>Sending your request</span></button>
+        <p class="after">A request is not an order. You can also write to <a href="mailto:viewings@maisonverel.example?subject=Private%20viewing">viewings@maisonverel.example</a>.</p>
+        <div role="alert"><p class="fail" hidden>That did not go through. Your details are still here. Please try again, or write to viewings@maisonverel.example.</p></div>
+      </form>
+      <div id="done" role="status" tabindex="-1"><div class="done" hidden>
+        <h3>Thank you<span id="who"></span>.</h3>
+        <p>This page is a preview, so nothing was sent. On the live page, your request would now be with us.</p>
+      </div></div>
+    </div>
+  </div>
+  <footer>
+    <p class="foot__name">Maison Verel</p>
+    <p>The paintings on this page are illustrations made with AI. They are not photographs of the ring.</p>
+  </footer>
+</section>
+</main>
+<div class="dock"><a class="btn" href="#viewing">Request a private viewing</a></div>
+</body>
+</html>

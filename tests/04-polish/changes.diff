@@ -1,0 +1,384 @@
+diff -ru before/index.html dist/index.html
+--- before/index.html
++++ dist/index.html
+@@ -45,15 +45,87 @@
+           <p class="pw-note">From £128, with every screw you need.</p>
+         </div>
+         <div class="pw-hero__art">
+-          <svg viewBox="0 0 480 400" width="480" height="400" role="img" aria-label="The Pullwick airer with four pine rails, hanging from two cords">
+-            <path d="M120 0v150M360 0v150" stroke="#163632" stroke-width="3"/>
+-            <rect x="60" y="150" width="360" height="10" fill="#e3b06d"/>
+-            <rect x="60" y="174" width="360" height="10" fill="#e3b06d"/>
+-            <rect x="60" y="198" width="360" height="10" fill="#e3b06d"/>
+-            <rect x="60" y="222" width="360" height="10" fill="#e3b06d"/>
+-            <rect x="112" y="142" width="16" height="98" fill="#163632"/>
+-            <rect x="352" y="142" width="16" height="98" fill="#163632"/>
++          <svg viewBox="0 0 640 620" width="640" height="620" role="img" aria-label="A Pullwick airer full of washing, pulled up to the ceiling. Below it, an armchair and a cat asleep on a rug.">
++            <clipPath id="pw-under"><path d="M0 26h640v594H0z"/></clipPath>
++
++            <!-- The room -->
++            <path d="M96 60h150v300H96zM262 60h150v300H262z" fill="#eaf1ef" transform="skewX(-14) translate(118 60)"/>
++            <ellipse cx="412" cy="592" rx="116" ry="15" fill="#7fa8a2"/>
++            <g class="pw-chair">
++              <path d="M118 556h12l-6 40h-9zM250 556h12l3 40h-9z" fill="#c98f45"/>
++              <path d="M112 420q0-46 46-46h64q46 0 46 46v100H112z" fill="#163632"/>
++              <path d="M128 492q0-10 10-10h104q10 0 10 10v34H128z" fill="#3f5e59"/>
++              <path d="M88 466q0-20 20-20t20 20v58h124v-58q0-20 20-20t20 20v80q0 18-18 18H106q-18 0-18-18z" fill="#163632" stroke="#3f5e59" stroke-width="2"/>
++            </g>
++            <g class="pw-cat" stroke-linecap="round" stroke-linejoin="round">
++              <path d="M346 594c-10-30 16-62 62-62 44 0 66 28 64 52-1 8-8 10-16 10z" fill="#fff"/>
++              <path d="M404 532q9 10 5 22M424 534q10 10 6 23M443 542q9 9 5 21" fill="none" stroke="#c98f45" stroke-width="7"/>
++              <path d="M428 588q-8-18 8-30" fill="none" stroke="#a9c1bd" stroke-width="2.5"/>
++              <path d="M466 576q4 18-18 18h-38" fill="none" stroke="#c98f45" stroke-width="11"/>
++              <path d="M358 591h30" stroke="#a9c1bd" stroke-width="12"/><path d="M358 590h30" stroke="#fff" stroke-width="10"/>
++              <g class="pw-cat__head">
++                <path d="M344 562l-3-23 15 9q9-3 18 0l15-9-3 23q3 24-21 25-24-1-21-25z" fill="#fff" stroke="#a9c1bd" stroke-width="2"/>
++                <path d="M356 548q9-3 18 0l-9 10z" fill="#c98f45"/>
++                <path class="pw-cat__shut" d="M350 567q4 4 8 0M372 567q4 4 8 0" fill="none" stroke="#163632" stroke-width="2.2"/>
++                <path class="pw-cat__open" d="M354 566v2M376 566v2" fill="none" stroke="#163632" stroke-width="5"/>
++                <path d="M362 573h6l-3 3z" fill="#b23a22"/>
++              </g>
++            </g>
++
++            <!-- The airer, drawn where it ends up: raised -->
++            <g clip-path="url(#pw-under)">
++              <g class="pw-airer">
++                <path d="M110-230V66M470-230V66" stroke="#b23a22" stroke-width="4"/>
++                <path d="M62 82h456v8H62zM56 96h468v8H56z" fill="#c98f45"/>
++                <g class="pw-wash pw-wash--late">
++                  <path d="M226 94h122l5 222q-20 9-38 1-16-8-32 1-16 9-31 1-14-7-32 0z" fill="#7fa8a2"/>
++                  <path d="M258 98l-6 221q-14-7-32 0l6-216zM316 98l-1 219q-16-8-32 1l8-190z" fill="#163632" opacity=".12"/>
++                </g>
++                <path d="M50 110h480v8H50zM46 124h488v9H46z" fill="#e3b06d"/>
++                <path d="M50 116h480v2H50zM46 130h488v3H46z" fill="#c98f45"/>
++                <path d="M104 74h12v66h-12zM464 74h12v66h-12z" fill="#163632"/>
++                <circle cx="110" cy="70" r="7" fill="none" stroke="#163632" stroke-width="4"/>
++                <circle cx="470" cy="70" r="7" fill="none" stroke="#163632" stroke-width="4"/>
++                <g class="pw-wash">
++                  <path d="M56 122h42v84H56z" fill="#fff"/>
++                  <path d="M56 150h42M56 178h42M70 122v84M84 122v84" stroke="#e3b06d" stroke-width="4"/>
++                </g>
++                <g class="pw-wash pw-wash--late">
++                  <path d="M183 140v-14q-1-9 7-8 6 2 3 8" fill="none" stroke="#163632" stroke-width="3"/>
++                  <path d="M168 146l-24 10q-10 5-12 20l-11 74 21 5 9-58-3 104q35 11 70 0l-3-104 9 58 21-5-11-74q-2-15-12-20l-24-10q-15 13-30 0z" fill="#fff"/>
++                  <path d="M168 146q15 13 30 0l5 10-14 12-6-6-6 6-14-12zM183 164v142M151 197l3-22M215 197l-3-22" fill="none" stroke="#a9c1bd" stroke-width="2"/>
++                  <path d="M188 188h.1M188 216h.1M188 244h.1M188 272h.1" stroke="#163632" stroke-width="4" stroke-linecap="round"/>
++                </g>
++                <g class="pw-wash">
++                  <path d="M324 122h66l2 142h-69z" fill="#fff"/>
++                  <path d="M323 222h68.5M323 234h68.5" stroke="#b23a22" stroke-width="6"/>
++                  <path d="M323 246h68.5" stroke="#b23a22" stroke-width="2"/>
++                  <path d="M327 264v8M335 264v8M343 264v8M351 264v8M359 264v8M367 264v8M375 264v8M383 264v8M389 264v8" stroke="#fff" stroke-width="2"/>
++                  <path d="M372 124l3 96" stroke="#d5e2e0" stroke-width="3"/>
++                </g>
++                <g class="pw-wash pw-wash--late">
++                  <path d="M401 122h58l5 208h-27l-7-140-6 140h-27z" fill="#163632"/>
++                  <path d="M430 128v62M401 136h58" stroke="#3f5e59" stroke-width="2"/>
++                </g>
++                <g class="pw-wash">
++                  <path d="M482 122h14v40l12 9q7 6 1 12-5 4-12 0l-12-8q-4-3-4-9z" fill="#b23a22"/>
++                  <path d="M508 122h14v34l12 9q7 6 1 12-5 4-12 0l-12-8q-4-3-4-9z" fill="#7fa8a2"/>
++                </g>
++              </g>
++              <path d="M558 392h40v7h-40zM572 386h12v19h-12z" fill="#163632"/>
++              <g class="pw-tail">
++                <path d="M578-230V420" stroke="#b23a22" stroke-width="4"/>
++                <path d="M570 416h16l4 34q-12 7-24 0z" fill="#e3b06d"/>
++                <path d="M567 440l-1 10q12 7 24 0l-1-10q-11 6-22 0z" fill="#c98f45"/>
++              </g>
++            </g>
++
++            <!-- Pulleys on the ceiling -->
++            <path d="M110 12h468M470 19h108" stroke="#b23a22" stroke-width="3"/>
++            <path d="M107-300h6V0h9v5H98V0h9zM467-300h6V0h9v5h-24V0h9zM575-300h6V0h9v5h-24V0h9z" fill="#163632"/>
++            <g fill="#e3b06d" stroke="#163632" stroke-width="5"><circle cx="110" cy="22" r="10"/><circle cx="470" cy="22" r="10"/><circle cx="578" cy="22" r="10"/></g>
+           </svg>
++          <button class="pw-cord" type="button" hidden><span>Lower it</span></button>
+         </div>
+       </div>
+     </section>
+@@ -61,19 +133,19 @@
+     <!-- How it works -->
+     <section class="pw-how" id="how">
+       <div class="pw-wrap">
+-        <h2 class="pw-rise">Down to load, up to dry</h2>
++        <h2>Down to load, up to dry</h2>
+         <div class="pw-how__steps">
+-          <article class="pw-step pw-rise">
++          <article class="pw-step">
+             <svg viewBox="0 0 160 110" width="160" height="110" aria-hidden="true"><path d="M50 0v62M110 0v62" stroke="#163632" stroke-width="2"/><path d="M24 64h112M24 74h112" stroke="#c98f45" stroke-width="6"/><path d="M80 14v30m-9-9 9 9 9-9" fill="none" stroke="#b23a22" stroke-width="3"/></svg>
+             <h3>Lower it</h3>
+             <p>Unhook the cord and let the rails come down to your waist. No stretching and no steps.</p>
+           </article>
+-          <article class="pw-step pw-rise">
++          <article class="pw-step">
+             <svg viewBox="0 0 160 110" width="160" height="110" aria-hidden="true"><path d="M50 0v34M110 0v34" stroke="#163632" stroke-width="2"/><path d="M36 40h34l-2 44H38zM80 40h22v52H80z" fill="#fff" stroke="#163632" stroke-width="2"/><path d="M108 40h16v30h-16z" fill="#7fa8a2" stroke="#163632" stroke-width="2"/><path d="M24 38h112" stroke="#c98f45" stroke-width="6"/></svg>
+             <h3>Load it</h3>
+             <p>Four rails hold a full machine load. Shirts go on hangers, sheets go over two rails.</p>
+           </article>
+-          <article class="pw-step pw-rise">
++          <article class="pw-step">
+             <svg viewBox="0 0 160 110" width="160" height="110" aria-hidden="true"><path d="M50 0v16M110 0v16" stroke="#163632" stroke-width="2"/><path d="M24 20h112M24 30h112" stroke="#c98f45" stroke-width="6"/><path d="M80 90V56m-9 9 9-9 9 9" fill="none" stroke="#b23a22" stroke-width="3"/></svg>
+             <h3>Pull it up</h3>
+             <p>Two pulleys share the weight. Wind the cord round the wall cleat and it stays put.</p>
+@@ -85,8 +157,8 @@
+     <!-- Why -->
+     <section class="pw-why">
+       <div class="pw-wrap pw-why__grid">
+-        <h2 class="pw-rise">The warm air is up there anyway</h2>
+-        <div class="pw-rise">
++        <h2>The warm air is up there anyway</h2>
++        <div>
+           <p>Heat rises, so the driest part of most rooms is the bit nobody uses. A floor airer stands in the cold air and in your way. Pullwick puts the washing where the warmth already is.</p>
+           <p>It needs no plug and has no motor. There is a cord, two pulleys and some good pine.</p>
+         </div>
+@@ -96,9 +168,9 @@
+     <!-- Sizes -->
+     <section class="pw-sizes" id="sizes">
+       <div class="pw-wrap">
+-        <h2 class="pw-rise">Two sizes, one job</h2>
++        <h2>Two sizes, one job</h2>
+         <div class="pw-sizes__grid">
+-          <article class="pw-card pw-rise">
++          <article class="pw-card">
+             <h4>Pullwick 120</h4>
+             <p class="pw-card__price">£128</p>
+             <p>For flats, kitchens and the space above the stairs.</p>
+@@ -108,7 +180,7 @@
+               <div><dt>Holds</dt><dd>12 kg wet</dd></div>
+             </dl>
+           </article>
+-          <article class="pw-card pw-rise">
++          <article class="pw-card">
+             <h4>Pullwick 180</h4>
+             <p class="pw-card__price">£156</p>
+             <p>For utility rooms, families and people who own a lot of sheets.</p>
+@@ -125,11 +197,11 @@
+     <!-- Fitting -->
+     <section class="pw-fit" id="fitting">
+       <div class="pw-wrap pw-fit__grid">
+-        <div class="pw-rise">
++        <div>
+           <h2>Two hooks, one cleat, one afternoon</h2>
+           <p>Find a joist, screw in the hooks, thread the cord. The booklet has pictures and the box has everything apart from the drill.</p>
+         </div>
+-        <ul class="pw-fit__list pw-rise">
++        <ul class="pw-fit__list">
+           <li>4 pine rails, sanded and oiled</li>
+           <li>2 steel rail ends, powder coated</li>
+           <li>2 pulleys with ceiling hooks</li>
+@@ -142,20 +214,20 @@
+     <!-- Questions -->
+     <section class="pw-faq" id="questions">
+       <div class="pw-wrap pw-faq__wrap">
+-        <h2 class="pw-rise">Fair questions</h2>
+-        <details class="pw-q pw-rise">
++        <h2>Fair questions</h2>
++        <details class="pw-q">
+           <summary>Will it drip on me?</summary>
+           <p>Not after a normal spin. If you wash by hand, wring things out first or leave a towel underneath for an hour.</p>
+         </details>
+-        <details class="pw-q pw-rise">
++        <details class="pw-q">
+           <summary>My ceiling is plasterboard. Is that a problem?</summary>
+           <p>The hooks must go into a timber joist, not into the board alone. The joist finder in the box shows you where to drill.</p>
+         </details>
+-        <details class="pw-q pw-rise">
++        <details class="pw-q">
+           <summary>How high does my ceiling need to be?</summary>
+           <p>2.3 metres or more. The loaded airer hangs about 25 cm below the ceiling, plus the length of whatever is on it.</p>
+         </details>
+-        <details class="pw-q pw-rise">
++        <details class="pw-q">
+           <summary>Can I send it back?</summary>
+           <p>Yes, within 60 days, even if you have already drilled the holes.</p>
+         </details>
+diff -ru before/main.js dist/main.js
+--- before/main.js
++++ dist/main.js
+@@ -1,12 +1,10 @@
+-// Fade sections in on scroll
+-var rises = document.querySelectorAll('.pw-rise');
++// The cord in the hero lowers and raises the washing
++var room = document.querySelector('.pw-hero__art');
++var cord = room.querySelector('.pw-cord');
+ 
+-var watcher = new IntersectionObserver(function (entries) {
+-  entries.forEach(function (entry) {
+-    if (entry.isIntersecting) {
+-      entry.target.classList.add('is-in');
+-    }
+-  });
+-}, { threshold: 0.2 });
+-
+-rises.forEach(function (el) { watcher.observe(el); });
++cord.hidden = false;
++cord.addEventListener('click', function () {
++  var down = room.classList.toggle('is-down');
++  room.classList.add('is-used');
++  cord.firstElementChild.textContent = down ? 'Pull it up' : 'Lower it';
++});
+diff -ru before/styles.css dist/styles.css
+--- before/styles.css
++++ dist/styles.css
+@@ -21,8 +21,11 @@
+   --pine: #e3b06d;
+   --pine-dark: #c98f45;
+   --cord: #b23a22;
++  --cord-dark: #8f2c18;
+   --cotton: #ffffff;
+   --edge: 4px;
++  --quick: 0.15s cubic-bezier(0.23, 1, 0.32, 1);
++  --hoist: 1.2s cubic-bezier(0.5, 0, 0.2, 1);
+   --head: "Epilogue", "Arial Black", sans-serif;
+   --text: "Figtree", "Segoe UI", sans-serif;
+ }
+@@ -48,8 +51,7 @@
+ .pw-logo { display: flex; align-items: center; gap: 10px; font: 800 1.35rem/1 var(--head); letter-spacing: -0.03em; text-decoration: none; }
+ .pw-logo span { padding-top: 0.2em; }
+ .pw-nav { display: none; gap: 28px; margin-left: auto; }
+-.pw-nav a { text-decoration: none; font-weight: 500; transition: all 0.4s; }
+-.pw-nav a:hover { color: var(--cord); }
++.pw-nav a { text-decoration: none; font-weight: 500; transition: color var(--quick); }
+ .pw-head .pw-btn { margin-left: auto; }
+ 
+ /* Button */
+@@ -63,28 +65,74 @@
+   border: 0;
+   border-radius: var(--edge);
+   cursor: pointer;
+-  transition: all 0.5s ease;
++  box-shadow: inset 0 -3px 0 var(--cord-dark);
++  transition: background-color var(--quick), transform var(--quick);
+ }
+-.pw-btn:hover { opacity: 0.85; }
++.pw-btn:active { background: var(--cord-dark); transform: translateY(2px); }
++.pw-btn:focus-visible { outline: 3px solid var(--bottle); outline-offset: 3px; }
+ .pw-btn--small { padding: 12px 18px; font-size: 1rem; }
+ 
+-/* Hero */
+-.pw-hero { background: var(--wall); padding: 56px 0 72px; }
+-.pw-hero__grid { display: grid; gap: 40px; align-items: center; }
+-.pw-hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 800; margin-bottom: 20px; }
+-.pw-lede { font-size: 1.2rem; max-width: 34em; margin-bottom: 28px; }
++/* Hero: a room. The header is the ceiling, the pine strip is the floor. */
++.pw-hero { --drop: 200px; --floor: 44px; position: relative; background: var(--wall); padding-top: 24px; overflow: clip; }
++.pw-hero::after {
++  content: "";
++  position: absolute;
++  inset: auto 0 0;
++  height: var(--floor);
++  background: var(--pine);
++  border-top: 8px solid var(--cotton);
++}
++.pw-hero__grid { display: grid; gap: 20px; }
++.pw-hero h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); font-weight: 800; margin-bottom: 20px; text-wrap: balance; }
++.pw-lede { font-size: 1.2rem; max-width: 34em; margin-bottom: 28px; text-wrap: pretty; }
+ .pw-note { margin: 16px 0 0; color: var(--bottle-soft); font-size: 1rem; }
+-.pw-hero__art { background: var(--wall-lit); border-radius: var(--edge); }
++.pw-hero__art { position: relative; z-index: 1; margin-inline: -20px; border-top: 8px solid var(--cotton); }
+ .pw-hero__art svg { display: block; width: 100%; height: auto; }
+-.pw-hero__copy, .pw-hero__art { animation: pw-in 1.6s ease both; }
+-.pw-hero__art { animation-delay: 0.6s; }
+-@keyframes pw-in {
+-  from { opacity: 0; transform: translateY(40px); }
+-}
+ 
+-/* Reveal */
+-.pw-rise { opacity: 0; transform: translateY(40px); transition: all 1s ease; }
+-.pw-rise.is-in { opacity: 1; transform: none; }
++/* Hero: the cord. The washing goes up when the handle comes down. */
++.pw-airer, .pw-tail { transition: transform var(--hoist), translate var(--quick); }
++.is-down .pw-airer { transform: translateY(var(--drop)); }
++.is-down .pw-tail { transform: translateY(calc(var(--drop) * -1)); }
++.pw-wash { transform-box: fill-box; transform-origin: 50% 0; }
++.pw-cat__head { transition: transform var(--quick); }
++.pw-cat__open, .is-down .pw-cat__shut { opacity: 0; }
++.is-down .pw-cat__open { opacity: 1; }
++.is-down .pw-cat__head { transform: translateY(-13px); }
++
++.pw-cord {
++  position: absolute;
++  top: 32%;
++  right: 0;
++  width: 19.4%;
++  height: 50%;
++  padding: 0;
++  background: none;
++  border: 0;
++  border-radius: var(--edge);
++  color: var(--bottle);
++  font: 650 1rem/1.2 var(--text);
++  white-space: nowrap;
++  cursor: pointer;
++  touch-action: manipulation;
++}
++.pw-cord span { position: absolute; inset: auto 0 10px; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--cord); }
++.pw-cord:focus-visible { outline: 3px solid var(--bottle); outline-offset: -3px; }
++.pw-hero__art:has(.pw-cord:active) .pw-tail { translate: 0 8px; }
++.pw-hero__art:has(.pw-cord:active) .pw-airer { translate: 0 -8px; }
++
++@media (prefers-reduced-motion: no-preference) {
++  /* First hoist on arrival. A transition, so the cord can interrupt it. */
++  @starting-style {
++    .pw-airer { transform: translateY(var(--drop)); }
++    .pw-tail { transform: translateY(calc(var(--drop) * -1)); }
++  }
++  .pw-wash { animation: pw-sway 1.7s ease-out; }
++  .pw-wash--late { animation-delay: 0.07s; }
++  .is-used .pw-wash { animation: pw-sway-back 1.7s ease-out; }
++  .is-used.is-down .pw-wash { animation-name: pw-sway; }
++}
++@keyframes pw-sway { 30% { transform: rotate(2.5deg); } 65% { transform: rotate(-1.8deg); } 85% { transform: rotate(0.7deg); } }
++@keyframes pw-sway-back { 30% { transform: rotate(-2.5deg); } 65% { transform: rotate(1.8deg); } 85% { transform: rotate(-0.7deg); } }
+ 
+ /* How it works */
+ .pw-how { padding: 88px 0; }
+@@ -103,7 +151,6 @@
+ .pw-sizes { padding: 88px 0; }
+ .pw-sizes__grid { display: grid; gap: 20px; margin-top: 44px; }
+ .pw-card { background: var(--cotton); padding: 28px; border-radius: var(--edge); }
+-.pw-card:hover { transform: scale(1.04); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); }
+ .pw-card h4 { font-size: 1.6rem; font-weight: 750; }
+ .pw-card__price { font: 800 2.6rem/1 var(--head); margin: 18px 0 14px; letter-spacing: -0.04em; }
+ .pw-card dl { margin: 24px 0 0; }
+@@ -122,8 +169,7 @@
+ .pw-faq__wrap { max-width: 760px; }
+ .pw-faq h2 { margin-bottom: 32px; }
+ .pw-q { border-top: 2px solid var(--wall); }
+-.pw-q summary { padding: 20px 0; font-weight: 650; font-size: 1.15rem; cursor: pointer; transition: all 0.4s; }
+-.pw-q summary:hover { padding-left: 12px; color: var(--cord); }
++.pw-q summary { padding: 20px 0; font-weight: 650; font-size: 1.15rem; cursor: pointer; transition: color var(--quick); }
+ .pw-q p { max-width: 38em; padding-bottom: 8px; }
+ 
+ /* Order */
+@@ -152,10 +198,27 @@
+ @media (min-width: 800px) {
+   .pw-nav { display: flex; }
+   .pw-head .pw-btn { margin-left: 0; }
+-  .pw-hero { padding: 80px 0 104px; }
+-  .pw-hero__grid { grid-template-columns: 1fr 1fr; gap: 64px; }
++  .pw-hero { --floor: 72px; padding-top: 0; border-top: 10px solid var(--cotton); }
++  .pw-hero__grid { grid-template-columns: 5fr 6fr; gap: 40px; }
++  .pw-hero__copy { align-self: center; padding: 48px 0 120px; }
++  .pw-hero__art { align-self: end; margin: 0 calc(max(20px, min(50vw - 560px, 80px)) * -1) 0 0; border: 0; }
++  .pw-hero__art svg { overflow: visible; }
+   .pw-how__steps { grid-template-columns: repeat(3, 1fr); }
+   .pw-why__grid, .pw-fit__grid, .pw-order__grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+   .pw-sizes__grid { grid-template-columns: 1fr 1fr; }
+   .pw-foot__row { display: flex; justify-content: space-between; gap: 32px; }
+ }
++
++/* Hover only where there is a real pointer, so nothing sticks after a tap */
++@media (hover: hover) and (pointer: fine) {
++  .pw-nav a:hover, .pw-q summary:hover { color: var(--cord); }
++  .pw-btn:hover { background: var(--cord-dark); }
++  .pw-hero__art:has(.pw-cord:hover) .pw-tail { translate: 0 5px; }
++  .pw-hero__art:has(.pw-cord:hover) .pw-airer { translate: 0 -5px; }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  html { scroll-behavior: auto; }
++  .pw-airer, .pw-tail, .pw-cat__head, .pw-btn { transition: none; }
++  .pw-btn:active { transform: none; }
++}

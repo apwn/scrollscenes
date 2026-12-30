@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Outnote: one plain incident note instead of forty alerts</title>
+<meta name="description" content="Outnote watches the uptime and logs of small dev teams. When something breaks, it writes one plain note: what broke, why, and whether to get up. Join the waitlist.">
+<link rel="canonical" href="https://outnote.example/">
+<meta name="theme-color" content="#CBD8CB">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://outnote.example/">
+<meta property="og:title" content="Forty alerts went off. You get one note.">
+<meta property="og:description" content="Uptime and logs for small dev teams, written down once in plain language.">
+<meta property="og:image" content="https://outnote.example/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pink message slip with a finished incident note, on a dark green desk blotter">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/recursive-hand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="app.js" defer></script>
+<script type="application/ld+json">{{LD}}</script>
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true">{{SPRITE}}</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Outnote, to the top"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M2 3h24v26H2z" fill="#F9C3CD" stroke="#14211B" stroke-width="2"/><path d="M7 16c3 2 4 4 5.500 7C15 15 19 10 25 5" fill="none" stroke="#2B36C2" stroke-width="3.500" stroke-linecap="round"/></svg>Outnote</a>
+  <a class="quiet" href="#questions">Questions</a>
+  <a class="btn" href="#join">Join the waitlist</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1><span>Forty alerts went off.</span> <span>You get one note.</span></h1>
+    <p class="lead">Outnote watches the uptime and logs of small dev teams. When something breaks, it writes one note in plain language: what broke, why, and whether to get up.</p>
+    <p class="act"><a class="btn" href="#join">Join the waitlist</a> <span>Not open yet. You get one email when it is.</span></p>
+  </div>
+  <div class="desk">
+    <svg class="phone ringing" aria-hidden="true"><use href="#phone"/></svg>
+    {{HERO_SLIP}}
+    <svg class="pen" aria-hidden="true"><use href="#pen"/></svg>
+  </div>
+</section>
+
+<section class="turn" id="turn">
+  <div class="stage">
+    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+    <div class="turn-copy a">
+      <h2>At 3:07, a phone can only ring</h2>
+      <p>One fault, forty alerts, and none of them says what broke.</p>
+    </div>
+    <ul class="strips" aria-label="The forty alerts">{{STRIPS}}</ul>
+    <div class="turn-copy b">
+      <h2>Outnote takes all forty calls and writes it down once</h2>
+      <p>Eight alerts about the same thing become one sentence you can read half asleep.</p>
+    </div>
+    <p class="count" aria-hidden="true"><b>0</b> <span>alerts waiting</span></p>
+    {{TURN_SLIP}}
+  </div>
+</section>
+
+<section class="carbon" id="carbon">
+  <div class="wrap">
+    <div class="head">
+      <h2>The carbon keeps every log line</h2>
+      <p>Each sentence sits next to the lines it was written from. If the logs don't show a cause, the note says so.</p>
+    </div>
+    <ol class="trace">
+{{TRACE}}
+    </ol>
+    <p class="small">The same example as above, with the log shortened.</p>
+  </div>
+</section>
+
+<section class="ticks" id="ticks">
+  <div class="wrap">
+    <h2>One tick tells you whether to get up</h2>
+    <ul class="levels">
+      <li>{{OPEN}}<div><h3>Needs you now</h3><p>Your phone rings, once. The note is already written when you pick it up.</p></div><p class="eg">Sign-in is down and nothing has fixed it. Start with the expired certificate.</p></li>
+      <li>{{TICK}}<div><h3>Can wait till morning<span class="sr"> (ticked in the example)</span></h3><p>Nobody is woken. The note is waiting when you sit down.</p></div><p class="eg">Checkout broke and recovered. Raise the limit before you deploy again.</p></li>
+      <li>{{OPEN}}<div><h3>Fixed itself</h3><p>It goes in the book, in case it happens again.</p></div><p class="eg">Search was slow for two minutes while the index rebuilt.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="faq" id="questions">
+  <div class="wrap">
+    <h2>Fair questions before you sign up</h2>
+    <div class="list">
+{{FAQ}}
+    </div>
+  </div>
+</section>
+
+<section class="end" id="join">
+  <div class="end-copy">
+    <h2>Next time it breaks, be out</h2>
+    <p>Put your email on the slip. We'll leave you one note when Outnote opens.</p>
+  </div>
+  <div class="desk">
+    <svg class="phone" aria-hidden="true"><use href="#phone"/></svg>
+    <div class="pad form-pad"><form class="slip" id="waitlist" action="mailto:waitlist@outnote.example?subject=Join%20the%20waitlist" method="post" enctype="text/plain">
+      <p class="slip-title">While you were out</p>
+      <div class="to"><label for="email">To</label><input id="email" name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@yourteam.com" aria-describedby="email-error"></div>
+      <p class="error" id="email-error" role="alert"></p>
+      <p class="boxes one">{{BOX_OPEN}}Write to me when it opens</p>
+      <div class="msg" id="reply" role="status" tabindex="-1"></div>
+      <button class="btn" type="submit">Join the waitlist</button>
+      <p class="fine">One email, when it opens. Free to join.</p>
+      <noscript><p class="fine">JavaScript is off, so this button opens your mail app with your address filled in. Send that email and you are on the list.</p></noscript>
+    </form></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Outnote. Uptime and logs for small dev teams, written down once.</p>
+  <p><a href="mailto:hello@outnote.example">hello@outnote.example</a> <a href="llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+# Build recipes (Step 7)
+
+Read the part you need: forms, pinned scenes, drawn scenes, fonts.
+
+## Forms
+Most pages end in a form, and a form nobody tried is the most expensive bug on the page.
+- **Without JavaScript** it still does something: a real `action`, or a `mailto:` link beside it. Never a dead button.
+- **No backend yet?** Keep the front end complete, mark the place with one `TODO`, tell the user, and do not claim that something was sent or stored. visual-qa fills the form in and fails when the page says "Thank you" without a request.
+- Real `<label>`s, `type` and `autocomplete` set, 16 px text or more, no placeholder as the label.
+- Five states, all designed:
+
+  | State | What the visitor sees |
+  |---|---|
+  | Empty | Which field is missing, next to it. Focus moves there |
+  | Invalid | What is wrong and how to fix it. The input is kept |
+  | Sending | The button says so and cannot be pressed twice |
+  | Failed | The input is kept, and there is another way to reach you |
+  | Success | What happens next and when. Focus or `role="status"` announces it |
+
+- Errors use text and `aria-invalid`, not only color. Check on submit first, then while the visitor corrects.
+- The success state is a small stage for the story's ending. Use it.
+
+## Pinned scenes
+```html
+<section class="scene" style="--steps: 3"><div class="stage">...</div></section>
+```
+```css
+.stage { min-height: 100svh; }                       /* final state: a normal section */
+.live .scene { height: calc(100svh + var(--steps) * 80svh); }
+.live .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+```
+- **Length:** count the scroll distance per step, not the whole section. A step takes 60 to 100% of a screen, with about 60% change and 40% rest. Up to three steps on a phone. More steps need a second scene.
+- **Progress:** `p = clamp((scrollY - top) / (height - innerHeight), 0, 1)`, computed on every frame while the scene is visible. Each step gets a slice of `p`. This makes scrolling back, jumping and reloading work for free.
+- **The still version** (reduced motion, no JS) is a design of its own: a normal section with the final picture and all texts below each other. Add the `live` class only when motion is allowed, **in the same file that drives the scene**, so a file that does not load leaves the still version. If the class must be set early to avoid a flash, reset it with `onerror` on the script tag. Grid columns need `minmax(0, 1fr)`, or a wide drawing pushes the text off a phone.
+- **Swapping texts** share one grid cell. Fade the old one out completely before the next one comes in, and give both the same alignment.
+- **Short phones:** with browser bars, a 390 px phone shows about 664 px. Let the drawing take the space under the text (`grid-template-rows: auto minmax(0, 1fr)`) instead of a fixed height.
+- **Header:** a see-through header needs a check over every scene, also while one scene leaves and the next arrives.
+
+## Drawn scenes
+SVG and CSS can carry L1 to L4 without a single photo, at 20 to 100 KB. The difference between charming and cheap is care:
+- **One geometry, several states.** Draw the place once as groups and change its light through CSS variables or stacked palettes. Day, dusk and night then match by themselves.
+- **Decide five things first:** line weight (one or two), corner style, light direction, level of detail, four to six tints mixed from the brand's colors.
+- **Three depths:** a pale simple background, the subject with the most detail and contrast, a dark simple foreground.
+- **Detail where people look:** a door, a sign, a cat on a wall. Two or three true things from the brand's world beat fifty generic shapes.
+- **Avoid even repetition.** Vary height, spacing and state in rows of windows, trees or people.
+- **Two compositions:** a wide one, and a tall one for phones with the subject large. Build both from the same `<symbol>`s. Never shrink the wide one.
+- **Shadows and contact:** everything stands on something. A missing ground shadow makes objects float.
+- Generate repeated parts with a small script, round coordinates to one decimal, reuse with `<use>`.
+- Prefix ids inside SVG (`art-house`). An SVG id that equals a section id breaks the menu link.
+- Keep the text zone empty, and look at the crop at 360, 390x664, 768, 1024 and 1440.
+- The storyboard frames become the page's art. Draw them properly once.
+
+## Fonts
+- Use a font whose license allows web embedding. OFL fonts do. Keep the license file next to the font and name the source in `brand.md`.
+- Two families at most: one display, one text. Choose the display font for the brand's world, then test the real headline in it at phone size.
+- Subset to the characters you need. With fonttools (`pip install fonttools brotli`):
+  ```bash
+  pyftsubset Font.ttf --unicodes="U+20-7E,U+A0-FF,U+2013-2014,U+2018-201D,U+2026,U+20AC" --flavor=woff2 --layout-features='*' --output-file=font.woff2
+  ```
+  Expect 15 to 45 KB per file. weight-check warns when all fonts together pass 120 KB (L1, L2) or 200 KB (L3 to L5). Two static weights are often lighter than one variable font with several axes. Changed files may need a new name under the license (reserved font names).
+- Preload the headline font, use `font-display: swap`, and set `size-adjust` on the fallback if the headline jumps.
+
+## Copy-a-command action
+When the one conversion action is copying an install command:
+- Show the command as real text that can be selected, with a button beside it. Without JavaScript the text is still there to copy by hand.
+- After a click, the button says "Copied" for about 2 seconds and a `role="status"` line announces it. If the clipboard is refused, select the command and say "Press Ctrl+C to copy".
+- If the same button appears in the header and in the hero, rank them: the hero one is filled, the header one is an outline.
+- Try it: click, check the clipboard text, and check the no-JS view.
+
+## Reused SVG and CSS
+A shape reused with `<use>` does not see the ancestors around the `<use>`. A descendant selector such as `.art .fill { ... }` does not reach inside it, and every copy can turn black. Style the copies with plain class selectors (`.fill { ... }`) or CSS variables, which do inherit into `<use>` copies. Check the first render of every reused figure.
+
+## When the brief gives no domain, form provider or contact address
+- Domain unknown: put the site address in one build variable, use `https://example.com` behind it, and add a TODO. Do not invent a domain.
+- No form provider: the form is a front-end stub with a TODO. The success text says what will happen once it is connected, and never that something was sent.
+- No contact address: do not invent one. Leave the "another way to reach you" line out and list it as an open question for the client.

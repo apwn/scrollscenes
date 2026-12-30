@@ -1,0 +1,17 @@
+/* SS-02 Premiere. Values measured on bugotter.com, the demo's brand. */
+/* Motion and shape for this style. Load after the brand sheet, which defines every --brand-* variable
+   (see assets/brand-template.md). If the brand has its own easing or radii, those win. */
+:root {
+  /* Ground moves from the brand's dark to its light surface as the story resolves. */
+  --stage-dark: var(--brand-dark);
+  --stage-dark-text: var(--brand-on-dark);
+  --stage-light: var(--brand-bg);
+  --stage-light-text: var(--brand-ink);
+
+  --ease-ui: cubic-bezier(.2, .8, .2, 1);      /* 150-200ms: buttons, tiles, chevrons */
+  --ease-stage: cubic-bezier(.6, 0, .2, 1);    /* 900ms: water, sky and other large layers */
+  --ease-leave: cubic-bezier(.6, 0, .8, .4);   /* 700ms: the character leaves the scene */
+  --ease-arrive: cubic-bezier(.2, .7, .2, 1);  /* 1200ms: the character arrives */
+  --dur-ui: 150ms;
+  --dur-stage: 900ms;
+}

@@ -1,0 +1,12 @@
+# <Site name>
+
+> <One or two sentences: what this is, who it is for, and the key facts.>
+
+<Optional details in plain Markdown.>
+
+## Pages
+- [Home](https://example.com/): <what is there>
+- [<Key page>](https://example.com/<page>): <what is there>
+
+## Optional
+- [About](https://example.com/about): <who is behind it>

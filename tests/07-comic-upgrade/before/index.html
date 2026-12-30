@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lunchbox Post: a weekly letter from Bram Okafor</title>
+<meta name="description" content="The Lunchbox Post is a free weekly letter by Bram Okafor about drawing comics in the twenty minutes before the school run. Every Tuesday.">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Nunito";src:url(fonts/nunito-latin-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{--ink:#1d1b2e;--paper:#fff8ec;--coral:#ff6b4a;--teal:#1f8a8a;--yellow:#ffd23f;--line:#e6dccb;--radius:10px}
+*{box-sizing:border-box}
+body{margin:0;font:400 17px/1.6 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+header{border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{font-size:24px;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--coral)}
+nav a{margin-left:22px;text-decoration:none;color:var(--ink);font-weight:700;font-size:16px}
+.hero{text-align:center;padding:80px 0 72px}
+.hero h1{font-size:46px;max-width:700px;margin:0 auto 18px}
+.hero p{max-width:560px;margin:0 auto 30px;font-size:19px}
+.btn,button{display:inline-block;background:var(--coral);color:#fff;font:800 17px "Bricolage Grotesque",sans-serif;border:2px solid var(--ink);border-radius:var(--radius);padding:14px 26px;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.btn:hover,button:hover{background:#e85a3b}
+.inside{padding:64px 0;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border:2px solid var(--ink);border-radius:var(--radius);padding:24px;background:var(--paper)}
+.card:nth-child(2){background:#e4f4f3}
+.card:nth-child(3){background:#fff3c4}
+.card h3{font-size:21px;margin-bottom:8px}.card p{margin:0}
+h2{font-size:32px;margin-bottom:26px}
+.issues{padding:64px 0}
+.issues ul{list-style:none;margin:0;padding:0}
+.issues li{display:flex;gap:20px;padding:14px 0;border-bottom:2px dashed var(--line)}
+.issues li span{flex:none;width:70px;font-weight:800;color:var(--coral)}
+.about{padding:64px 0;background:#fff}.about p{max-width:640px}
+.signup{text-align:center;background:var(--ink);color:var(--paper);padding:64px 0}
+.signup form{display:flex;gap:12px;justify-content:center;max-width:480px;margin:22px auto 10px}
+.signup input{flex:1;min-width:0;font:400 17px Nunito,sans-serif;padding:13px 16px;border:2px solid var(--ink);border-radius:var(--radius)}
+.signup small{opacity:.8}
+footer{padding:28px 0;text-align:center;font-size:15px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}.hero h1{font-size:36px}.signup form{flex-direction:column}nav a{margin-left:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">The Lunchbox <span>Post</span></a><nav><a href="#inside">What's inside</a><a href="#issues">Past issues</a><a href="#about">About</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>Comics drawn in the twenty minutes before the school run</h1>
+<p>The Lunchbox Post is a free weekly letter from Bram Okafor. One short comic, one drawing tip, and the small disasters of a weekday morning. Every Tuesday.</p>
+<a class="btn" href="#signup">Get the Tuesday letter</a>
+</div></section>
+<section class="inside" id="inside"><div class="wrap">
+<h2>What's inside</h2>
+<div class="grid">
+<div class="card"><h3>One short comic</h3><p>Four to six panels about breakfast, lost shoes, and the dog who eats homework.</p></div>
+<div class="card"><h3>One drawing tip</h3><p>A small trick Bram uses to draw faster: hands, faces, speed lines, panel borders.</p></div>
+<div class="card"><h3>The kitchen timer</h3><p>How long each comic took, timed on the microwave clock, so you can see it fits in twenty minutes.</p></div>
+</div>
+</div></section>
+<section class="issues" id="issues"><div class="wrap">
+<h2>Past issues</h2>
+<ul>
+<li><span>#14</span><div>The toast incident, and how to draw smoke</div></li>
+<li><span>#13</span><div>Two left shoes: drawing feet without crying</div></li>
+<li><span>#12</span><div>The dog ate the permission slip</div></li>
+<li><span>#11</span><div>Speed lines for slow mornings</div></li>
+</ul>
+</div></section>
+<section class="about" id="about"><div class="wrap">
+<h2>About Bram</h2>
+<p>Bram Okafor is a dad of two in Leeds who draws comics at the kitchen table while the porridge cools. He started The Lunchbox Post to prove that a comic does not need a free weekend, only a kitchen timer and a pen that works. The letter is free and comes every Tuesday.</p>
+</div></section>
+<section class="signup" id="signup"><div class="wrap">
+<h2>Get the Tuesday letter</h2>
+<form action="#" method="post">
+<label for="email" style="position:absolute;left:-9999px">Email address</label>
+<input id="email" name="email" type="email" placeholder="you@example.com" required>
+<button type="submit">Get the Tuesday letter</button>
+</form>
+<small>Free. One letter a week. Unsubscribe any time.</small>
+</div></section>
+</main>
+<footer><div class="wrap">The Lunchbox Post by Bram Okafor. Made in Leeds.</div></footer>
+</body>
+</html>

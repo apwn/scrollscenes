@@ -1,0 +1,16 @@
+/* SS-04 Comic. Values from the jungle.dad brand audit and its comic build. */
+/* Motion and shape for this style. Load after the brand sheet, which defines every --brand-* variable
+   (see assets/brand-template.md). If the brand has its own easing or radii, those win. */
+:root {
+  --caption-font: var(--brand-font-body);      /* use the brand's hand font if it has one */
+  --panel-ink: var(--brand-ink);
+  --panel-paper: var(--brand-bg);
+
+  --ease-press: cubic-bezier(.23, 1, .32, 1);  /* 150ms: buttons, 200ms: cards */
+  --ease-pop: cubic-bezier(.34, 1.56, .64, 1); /* 500ms: bubbles and stamps, a small overshoot */
+  --ease-draw: cubic-bezier(.65, 0, .35, 1);   /* stroke-dashoffset doodles and trails */
+  --ease-camera: cubic-bezier(.22, 1, .36, 1); /* 700-900ms: push-ins and pans inside a panel */
+  --dur-press: 150ms;
+  --dur-pop: 500ms;
+  --dur-camera: 800ms;
+}

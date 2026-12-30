@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halyard: check your deploy config for rollback problems in CI</title>
+<meta name="description" content="Halyard is a command-line tool for small engineering teams. It reads your deploy config in CI, finds the settings that would break a rollback and prints the fix for each.">
+<link rel="canonical" href="https://halyard.dev/">
+<meta name="theme-color" content="#EDF1F2">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://halyard.dev/">
+<meta property="og:title" content="Catch the deploy you can’t roll back">
+<meta property="og:description" content="Run halyard check in CI. It prints the settings that would break a rollback, with the fix for each.">
+<meta property="og:image" content="https://halyard.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red and white signal flag stuck on a knot beside line 2 of a deploy file. Headline: v42 would go up, but not come down.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/halyard-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/halyard-text.woff2" as="font" type="font/woff2" crossorigin>
+<style>/*CSS*/</style>
+<script type="application/ld+json">/*LD*/</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<!--ART-->
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><path d="M3 1V27" stroke="#8C6839" stroke-width="3" stroke-linecap="round"/><path d="M6 4H23V17H6Z" fill="#1746A2"/><path d="M6 8.3H23V12.7H6Z" fill="#fff"/></svg>halyard</a>
+  <!--COPYLINE-->
+</div></header>
+<main id="main">
+<section class="hero scene"><div class="wrap two">
+  <div>
+    <h1>Catch the deploy you can’t roll back</h1>
+    <p class="lead">Halyard is a command-line tool for small engineering teams. Run it in CI: it reads your deploy config, finds the settings that would break a rollback and prints the fix for each.</p>
+    <div class="install" id="install"><!--CMD--><div class="row"><!--COPY--><p class="note">Runs in any CI. Never changes your files.</p></div></div>
+  </div>
+  <div class="hoist"><span class="rope"></span>
+    <svg class="flag" aria-hidden="true"><use href="#art-u"/></svg>
+    <p>This is signal flag U. It means “You are running into danger.” Halyard says it before you ship.</p>
+  </div>
+</div></section>
+
+<section class="rig scene" id="check"><div class="wrap two">
+  <div class="head">
+    <h2>v42 would go up, but not come down</h2>
+    <p class="lead">Say checkout fails at 16:40 and you need v41 back. Three settings in this file would stop you.</p>
+  </div>
+  <div class="rigging"><p class="name">compose.yaml, an illustrative example</p><div class="hull">
+    <span class="rig-rope"></span>
+    <!--FILE-->
+    <svg class="cleat" aria-hidden="true"><use href="#art-cleat"/></svg>
+    <!--KNOTS-->
+    <div class="flyer" aria-hidden="true"><svg class="u"><use href="#art-u"/></svg><svg class="c"><use href="#art-c"/></svg></div>
+    <div class="verdict"><p role="status">Stuck at line 2. Nothing tells the rollback that v41 is up.</p><button class="btn line" type="button" hidden>Make the first edit</button></div>
+  </div></div>
+  <div class="out">
+    <p>$ halyard check</p>
+    <p class="sum">3 settings would break a rollback</p>
+    <ol>
+      <li><span class="ln">line 2</span><span><span class="what">web has no health check</span> Add a healthcheck, so the rollback knows when v41 is up.</span></li>
+      <li><span class="ln">line 7</span><span><span class="what">migration 0042 can’t be reversed</span> Keep the column in v42. Drop it in a later release.</span></li>
+      <li><span class="ln">line 10</span><span><span class="what">worker pins an image that no longer exists</span> Pin a tag that is still in your registry.</span></li>
+    </ol>
+    <p>No files changed.</p>
+    <p class="ex">Illustrative example.</p>
+  </div>
+</div></section>
+
+<section class="ci"><div class="wrap two">
+  <div>
+    <h2>Run the check in the CI you already have</h2>
+    <p class="lead">Add two lines to the pipeline, ahead of the deploy step.</p>
+    <pre class="step" tabindex="0" aria-label="Pipeline step">curl -fsSL https://halyard.dev/install.sh | sh
+halyard check</pre>
+  </div>
+  <dl class="facts">
+    <div><dt>Runs in</dt><dd>Any CI</dd></div>
+    <div><dt>Reads</dt><dd>Docker Compose, Kubernetes manifests, plain shell deploy scripts</dd></div>
+    <div><dt>Prints</dt><dd>A plain list, with the fix for each setting</dd></div>
+    <div><dt>Changes</dt><dd>Nothing. You make the edits.</dd></div>
+  </dl>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2>Before you install</h2>
+  <div class="qa"><!--FAQ--></div>
+</div></section>
+
+<section class="end scene"><div class="wrap two">
+  <div>
+    <h2>Ship when the way down is clear</h2>
+    <p class="lead">Install Halyard, run <code>halyard check</code> on the config you have today, and read the list.</p>
+    <div class="install"><!--CMD--><div class="row"><!--COPY--><p class="note">Runs in any CI. Never changes your files.</p></div></div>
+  </div>
+  <div class="hoist"><span class="rope"></span>
+    <svg class="flag" aria-hidden="true"><use href="#art-c"/></svg>
+    <svg class="cleat" aria-hidden="true"><use href="#art-cleat"/></svg>
+    <p>Signal flag C. It means “Yes.”</p>
+  </div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><p>A halyard is the line that hoists a flag, and brings it down again.</p></div></footer>
+<p class="sr" role="status" id="say"></p>
+<script>/*JS*/</script>
+</body>
+</html>

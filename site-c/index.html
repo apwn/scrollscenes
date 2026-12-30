@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    document.documentElement.classList.add('js');
+    // Fresh visits render the first screen first (see .is-early in style.css). Reloads and #links need exact positions at once.
+    if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate') document.documentElement.classList.add('is-early');
+    // If the page script fails to load, fall back to the finished no-JS page.
+    addEventListener('error', (e) => {
+      if (e.target.tagName !== 'SCRIPT') return;
+      document.documentElement.classList.remove('js', 'is-early');
+      document.querySelector('.booth').dataset.step = 5;
+    }, true);
+  </script>
+  <title>ScrollScenes: landing pages painted as you scroll</title>
+  <meta name="description" content="A free Agent Skill that turns Claude, Codex and Cursor into landing-page directors. Brand first, story-driven, fast on phones.">
+  <link rel="canonical" href="https://scrollscenes.com/">
+  <meta name="theme-color" content="#F4F1EA">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ScrollScenes">
+  <meta property="og:url" content="https://scrollscenes.com/">
+  <meta property="og:title" content="One story. Painted as you scroll.">
+  <meta property="og:description" content="A free Agent Skill for landing pages that tell a story, fit your brand and stay fast on phones.">
+  <meta property="og:image" content="https://scrollscenes.com/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A human hand and a mechanical hand about to touch, half charcoal sketch and half finished fresco">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ThomasKanze">
+  <meta name="twitter:creator" content="@ThomasKanze">
+  <meta name="twitter:title" content="One story. Painted as you scroll.">
+  <meta name="twitter:description" content="A free Agent Skill for landing pages that tell a story, fit your brand and stay fast on phones.">
+  <meta name="twitter:image" content="https://scrollscenes.com/og.jpg">
+
+  <!-- The faces used above the fold. Geist Mono only sets small labels, so it can arrive later. -->
+  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/style.css">
+  <noscript><style>:root,.panel{--paint:1!important}.js-only{display:none!important}</style></noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ScrollScenes",
+        "url": "https://scrollscenes.com/",
+        "description": "A free Agent Skill that guides coding agents to build landing pages that tell a story as you scroll, fit the real brand, load fast on phones and stay readable for search and AI agents.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "image": "https://scrollscenes.com/og.jpg",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Thomas Kanze", "url": "https://x.com/ThomasKanze" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What is ScrollScenes?", "acceptedAnswer": { "@type": "Answer", "text": "A free Agent Skill: a folder of instructions, references and check scripts that your coding agent reads before it builds a landing page. It covers the story, the brand audit, the style, the motion and the final checks." } },
+          { "@type": "Question", "name": "Is it really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. There is no paid tier. You follow @ThomasKanze on X to unlock it, and that is where new styles are announced." } },
+          { "@type": "Question", "name": "Which agents does it work with?", "acceptedAnswer": { "@type": "Answer", "text": "Claude Code, Codex, Cursor and other agents that read SKILL.md folders." } },
+          { "@type": "Question", "name": "Will a page like this hurt my conversions or SEO?", "acceptedAnswer": { "@type": "Answer", "text": "The skill puts clarity first. At every level the headline and the call to action are readable within three seconds, all copy is in the HTML, and the page works with reduced motion and without JavaScript." } },
+          { "@type": "Question", "name": "Do I have to use the Fresco style?", "acceptedAnswer": { "@type": "Answer", "text": "No. Fresco is the most immersive style, at level five. Most products fit level two or three. The skill recommends a level from your niche and adapts any style to your own brand." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Shared line art. Strokes inherit --draw from wherever they are used. -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="compass" viewBox="0 0 160 100">
+      <g class="ink">
+        <circle pathLength="1" cx="80" cy="50" r="44"/><circle pathLength="1" cx="80" cy="50" r="27.2"/><circle pathLength="1" cx="80" cy="50" r="16.8"/>
+        <path pathLength="1" d="M0 50h160"/><path pathLength="1" d="M80 0v100"/><path pathLength="1" d="M30 0l100 100"/><path pathLength="1" d="M130 0L30 100"/>
+      </g>
+    </symbol>
+    <symbol id="cornice" viewBox="0 0 1080 54">
+      <g class="ink">
+        <path pathLength="1" d="M0 53H1080"/><path pathLength="1" d="M12 45H1068"/><path pathLength="1" d="M24 29H1056"/><path pathLength="1" d="M0 53V45H12V29H24V21H1056V29H1068V45H1080V53"/>
+      </g>
+      <path class="dentils" d="M40 37H1040"/>
+    </symbol>
+    <symbol id="boat" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12l12 5 9-14 9 14 12-5-8 17H11z"/><path d="M24 3v19M15 17l9 5 9-5M11 29l13-7 13 7" stroke-width="1.3"/></g></symbol>
+    <symbol id="corner" viewBox="0 0 24 24"><path d="M0 12h24M12 0v24" /><circle cx="12" cy="12" r="5"/></symbol>
+  </svg>
+
+  <header class="header">
+    <div class="header__in">
+      <a class="wordmark" href="#top" aria-label="ScrollScenes, back to top">ScrollScenes</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#ceiling">Ceiling</a>
+        <a class="nav__wide" href="#compare">Before/after</a>
+        <a href="#styles">Styles</a>
+        <a href="#dial">Dial</a>
+        <a class="nav__soon" href="#directory">Directory · Soon</a>
+      </nav>
+      <a class="btn btn--primary header__cta" href="#unlock">Follow @ThomasKanze to unlock</a>
+    </div>
+    <div class="scrollline js-only" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: bare plaster -->
+    <section class="hero" id="top">
+      <svg class="hero__lines" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 100"><use href="#compass"/></svg>
+      <div class="hero__in">
+        <div class="hero__copy">
+          <p class="label eyebrow">SS-06 Fresco · L5 Art piece · Free Agent Skill</p>
+          <h1>One story. <em>Painted as you scroll.</em></h1>
+        </div>
+        <div class="hero__act">
+          <p class="lead">A free Agent Skill that turns Claude, Codex, and Cursor into landing-page directors. Say what you sell, and your agent paints the page.</p>
+          <a class="btn btn--primary btn--lg" href="#unlock">Follow @ThomasKanze on X to unlock</a>
+        </div>
+
+        <!-- The booth: a short agent chat beside the page it paints. The markup is the finished build; main.ts replays it. -->
+        <div class="booth" data-step="5">
+          <div class="booth__cornice" aria-hidden="true"></div>
+          <div class="frame booth__frame">
+            <svg class="tick tick--tl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--tr" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--bl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--br" aria-hidden="true"><use href="#corner"/></svg>
+            <div class="chat">
+              <div class="chat__bar label"><h2>Your agent builds this</h2><button type="button" class="chat__replay js-only">Replay</button></div>
+              <p class="chat__prompt"><span class="sr">You asked: </span>Make a landing page for my coffee roaster, Paper Boat Coffee.</p>
+              <ol class="chips" aria-label="What the agent did">
+                <li><button type="button" class="chip" data-step="1"><i class="chip__mark" aria-hidden="true"></i><code>brand_audit</code><span class="chip__pigments"><i style="background:#1D2A1E"></i><i style="background:#A8322A"></i><i style="background:#2B4BFF"></i><i style="background:#FBF6E9"></i></span></button></li>
+                <li><button type="button" class="chip" data-step="2"><i class="chip__mark" aria-hidden="true"></i><code>story_beats</code><span>5 beats</span></button></li>
+                <li><button type="button" class="chip" data-step="3"><i class="chip__mark" aria-hidden="true"></i><code>style_pick</code><span>SS-01 · L4</span></button></li>
+                <li><button type="button" class="chip" data-step="4"><i class="chip__mark" aria-hidden="true"></i><code>build_scene</code><span>1 hero</span></button></li>
+                <li><button type="button" class="chip" data-step="5"><i class="chip__mark" aria-hidden="true"></i><code>weight_check</code><span>%HERO_KB% KB art</span></button></li>
+              </ol>
+              <p class="chat__reply"><span class="sr">Your agent: </span>Your page is painted. Nothing goes live without your OK.</p>
+            </div>
+            <div class="paint paint--canopy booth__art" role="img" aria-label="The page your agent paints: Paper Boat Coffee, from charcoal drawing to finished fresco, with coffee hills, a steaming cup and a paper boat">
+              <picture><source media="(max-width: 599px)" type="image/avif" srcset="/fresco/hero-sketch-xs.avif"><source media="(max-width: 599px)" srcset="/fresco/hero-sketch-xs.webp"><source media="(max-width: 768px)" srcset="/fresco/pbc-1-canopy-sketch-sm.webp 720w"><img src="/fresco/pbc-1-canopy-sketch.webp" alt="" width="1200" height="900" fetchpriority="high"></picture>
+              <picture class="paint__color"><source media="(max-width: 599px)" type="image/avif" srcset="/fresco/hero-color-xs.avif"><source media="(max-width: 599px)" srcset="/fresco/hero-color-xs.webp"><source media="(max-width: 768px)" srcset="/fresco/pbc-1-canopy-color-sm.webp 720w"><img src="/fresco/pbc-1-canopy-color.webp" alt="" width="1200" height="900" fetchpriority="low"></picture>
+              <div class="site site--canopy" aria-hidden="true">
+                <div class="site__bar"><i class="site__bg"></i><span class="site__logo reveal" style="--at:.45"><svg viewBox="0 0 48 32"><use href="#boat"/></svg>Paper Boat Coffee</span><span class="site__nav reveal" style="--at:.45"><span>Lots</span><span>Roastery</span><span>Visit</span></span></div>
+                <i class="site__scrim"></i>
+                <div class="s-top"><p class="s-h wire"><span class="reveal" style="--at:.52">Roasted above the clouds.</span></p></div>
+                <div class="s-bottom"><p class="s-cta wire"><span class="reveal" style="--at:.75">Taste the harvest</span></p></div>
+              </div>
+              <span class="paint__edge" aria-hidden="true"></span>
+            </div>
+          </div>
+          <script>
+            // Start from the drawing before the first paint, so the finished page never flashes.
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.booth').dataset.step = 0;
+          </script>
+          <p class="booth__note">Below, one fictional brand, Paper Boat Coffee, is painted in five styles. The last panel is yours. <a href="#ceiling">Scroll the ceiling</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The painted ceiling -->
+    <div class="nave" id="ceiling">
+      <nav class="spine js-only" aria-label="Ceiling panels">
+        <div class="spine__in">
+          <span class="spine__fill" aria-hidden="true"></span>
+          <a href="#panel-1" aria-label="I, Canopy">I</a>
+          <a href="#panel-2" aria-label="II, Premiere">II</a>
+          <a href="#panel-3" aria-label="III, World">III</a>
+          <a href="#panel-4" aria-label="IV, Comic">IV</a>
+          <a href="#panel-5" aria-label="V, Light SaaS">V</a>
+          <a href="#panel-6" aria-label="VI, the spark">VI</a>
+        </div>
+      </nav>
+
+      <section class="panel is-near" id="panel-1" aria-labelledby="p1h">
+        <div class="stage">
+          <header class="panel__head">
+            <p class="label">Panel I · SS-01 Canopy <span class="label__ref">L4 Cinematic</span></p>
+            <h2 id="p1h">First, draw the story in charcoal.</h2>
+          </header>
+          <figure class="fresco">
+            <svg class="cornice" viewBox="0 0 1080 54" aria-hidden="true"><use href="#cornice"/></svg>
+            <div class="frame">
+              <svg class="tick tick--tl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--tr" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--bl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--br" aria-hidden="true"><use href="#corner"/></svg>
+              <div class="paint paint--canopy">
+                <picture><source media="(max-width: 768px)" srcset="/fresco/pbc-1-canopy-sketch-sm.webp 720w"><img src="/fresco/pbc-1-canopy-sketch.webp" srcset="/fresco/pbc-1-canopy-sketch-sm.webp 720w, /fresco/pbc-1-canopy-sketch.webp 1200w" sizes="1080px" width="1200" height="900" alt="Charcoal underdrawing of terraced coffee hills seen through a stone arch, with a steaming cup and a folded paper boat on the balustrade" loading="lazy" decoding="async"></picture>
+                <picture class="paint__color"><source media="(max-width: 768px)" srcset="/fresco/pbc-1-canopy-color-sm.webp 720w"><img src="/fresco/pbc-1-canopy-color.webp" srcset="/fresco/pbc-1-canopy-color-sm.webp 720w, /fresco/pbc-1-canopy-color.webp 1200w" sizes="1080px" width="1200" height="900" alt="The same scene as a finished fresco, with red coffee cherries, a dawn sky and the paper boat beside a blue water basin" loading="lazy" decoding="async"></picture>
+                <div class="site site--canopy" role="group" aria-label="Paper Boat Coffee mini-site, Canopy style">
+                  <div class="site__bar"><i class="site__bg"></i><span class="site__logo reveal" style="--at:.45"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#boat"/></svg>Paper Boat Coffee</span><span class="site__nav reveal" style="--at:.45"><span>Lots</span><span>Roastery</span><span>Visit</span></span></div>
+                  <i class="site__scrim"></i>
+                  <div class="s-top"><p class="s-h wire"><span class="reveal" style="--at:.52">Roasted above the clouds.</span></p><p class="s-p wire"><span class="reveal" style="--at:.62">Small-batch highland lots, shipped the morning they cool.</span></p></div>
+                  <div class="s-bottom"><p class="s-cta wire"><span class="reveal" style="--at:.75">Taste the harvest</span></p></div>
+                </div>
+                <span class="paint__edge" aria-hidden="true"></span>
+              </div>
+            </div>
+            <figcaption class="scrub label">
+              <span class="stagepill"><span>Sinopia</span> <span aria-hidden="true">→</span> <span>Buon fresco</span></span>
+              <input class="js-only" type="range" min="0" max="100" value="0" aria-label="Panel 1: compare the sketch with the finished Canopy page">
+            </figcaption>
+          </figure>
+          <div class="panel__notes">
+            <p>Meet Paper Boat Coffee, a fictional roaster. Before writing a component, the skill maps five beats, so visitors have a reason to keep scrolling.</p>
+            <div class="ui">
+              <h3 class="label">Paper Boat’s story index</h3>
+              <ol class="beats">
+                <li style="--at:.12"><b>Protagonist</b><span>One small paper boat</span></li>
+                <li style="--at:.3"><b>Stakes</b><span>Beans that go stale in a warehouse</span></li>
+                <li style="--at:.48"><b>Turn</b><span>First crack at 4:12 AM</span></li>
+                <li style="--at:.66"><b>Screenshot moment</b><span>The boat on your saucer</span></li>
+                <li style="--at:.84"><b>Payoff</b><span>A fresh cup, and one action</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel--flip" id="panel-2" aria-labelledby="p2h">
+        <div class="stage">
+          <header class="panel__head">
+            <p class="label">Panel II · SS-02 Premiere <span class="label__ref">L3 Story</span></p>
+            <h2 id="p2h">Grind the pigment from your real brand.</h2>
+          </header>
+          <figure class="fresco">
+            <svg class="cornice" viewBox="0 0 1080 54" aria-hidden="true"><use href="#cornice"/></svg>
+            <div class="frame">
+              <svg class="tick tick--tl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--tr" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--bl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--br" aria-hidden="true"><use href="#corner"/></svg>
+              <div class="paint paint--premiere">
+                <picture><source media="(max-width: 768px)" srcset="/fresco/pbc-2-premiere-sketch-sm.webp 720w"><img src="/fresco/pbc-2-premiere-sketch.webp" srcset="/fresco/pbc-2-premiere-sketch-sm.webp 720w, /fresco/pbc-2-premiere-sketch.webp 1200w" sizes="1080px" width="1200" height="900" alt="Underdrawing of a copper drum roaster under brick vaults, with a paper boat on the workbench" loading="lazy" decoding="async"></picture>
+                <picture class="paint__color"><source media="(max-width: 768px)" srcset="/fresco/pbc-2-premiere-color-sm.webp 720w"><img src="/fresco/pbc-2-premiere-color.webp" srcset="/fresco/pbc-2-premiere-color-sm.webp 720w, /fresco/pbc-2-premiere-color.webp 1200w" sizes="1080px" width="1200" height="900" alt="The finished fresco of the roastery at night, lit by a lantern, with fresh beans pouring from the copper drum" loading="lazy" decoding="async"></picture>
+                <div class="site site--premiere" role="group" aria-label="Paper Boat Coffee mini-site, Premiere style">
+                  <div class="site__bar"><i class="site__bg"></i><span class="site__logo reveal" style="--at:.45"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#boat"/></svg>Paper Boat Coffee</span><span class="site__nav reveal" style="--at:.45"><span>Batches</span><span>The drum</span><span>Reserve</span></span></div>
+                  <div class="s-card s-main"><i class="site__bg"></i><p class="s-h wire"><span class="reveal" style="--at:.52">4:12 AM. First crack.</span></p><p class="s-p wire"><span class="reveal" style="--at:.62">One copper drum. Twelve-minute roasts. Zero warehouse dust.</span></p><p class="s-cta wire"><span class="reveal" style="--at:.75">Reserve the 6 AM batch</span></p></div>
+                </div>
+                <span class="paint__edge" aria-hidden="true"></span>
+              </div>
+            </div>
+            <figcaption class="scrub label">
+              <span class="stagepill"><span>Sinopia</span> <span aria-hidden="true">→</span> <span>Buon fresco</span></span>
+              <input class="js-only" type="range" min="0" max="100" value="0" aria-label="Panel 2: compare the sketch with the finished Premiere page">
+            </figcaption>
+          </figure>
+          <div class="panel__notes">
+            <p>The name, the boat and the coffee stay put in every panel. Only the style changes. ScrollScenes audits your live site first, so it knows what must not move.</p>
+            <div class="ui">
+              <h3 class="label">Mineral pigment audit <span class="ui__note">This page, contrast on plaster</span></h3>
+              <ul class="pigments">
+                <li style="--at:.1;--c:var(--plaster)" data-token="--plaster"><i></i><b>Lime plaster</b><code>#F4F1EA</code><span>Ground</span></li>
+                <li style="--at:.28;--c:var(--charcoal)" data-token="--charcoal"><i></i><b>Soot charcoal</b><code>#171512</code><span>16.2:1</span></li>
+                <li style="--at:.46;--c:var(--lapis)" data-token="--lapis"><i></i><b>Lapis lazuli</b><code>#2B4BFF</code><span>5.2:1</span></li>
+                <li style="--at:.64;--c:var(--ochre)" data-token="--ochre"><i></i><b>Venetian ochre</b><code>#9E3B2B</code><span>6.0:1</span></li>
+                <li style="--at:.82;--c:var(--gold)" data-token="--gold"><i></i><b>Gold leaf</b><code>#B88A2E</code><span>Lines only</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-3" aria-labelledby="p3h">
+        <div class="stage">
+          <header class="panel__head">
+            <p class="label">Panel III · SS-03 World <span class="label__ref">L3 Story</span></p>
+            <h2 id="p3h">Draft with discipline. Ship under 1 MB.</h2>
+          </header>
+          <figure class="fresco">
+            <svg class="cornice" viewBox="0 0 1080 54" aria-hidden="true"><use href="#cornice"/></svg>
+            <div class="frame">
+              <svg class="tick tick--tl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--tr" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--bl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--br" aria-hidden="true"><use href="#corner"/></svg>
+              <div class="paint paint--world">
+                <picture><source media="(max-width: 768px)" srcset="/fresco/pbc-3-world-sketch-sm.webp 720w"><img src="/fresco/pbc-3-world-sketch.webp" srcset="/fresco/pbc-3-world-sketch-sm.webp 720w, /fresco/pbc-3-world-sketch.webp 1200w" sizes="1080px" width="1200" height="900" alt="Underdrawing of a trade-route map unrolled on a table beside a harbor window, with a paper boat sailing the route" loading="lazy" decoding="async"></picture>
+                <picture class="paint__color"><source media="(max-width: 768px)" srcset="/fresco/pbc-3-world-color-sm.webp 720w"><img src="/fresco/pbc-3-world-color.webp" srcset="/fresco/pbc-3-world-color-sm.webp 720w, /fresco/pbc-3-world-color.webp 1200w" sizes="1080px" width="1200" height="900" alt="The finished fresco of the map room, with a lapis harbor, a smoking volcano and the paper boat crossing a painted sea" loading="lazy" decoding="async"></picture>
+                <div class="site site--world" role="group" aria-label="Paper Boat Coffee mini-site, World style">
+                  <div class="site__bar"><i class="site__bg"></i><span class="site__logo reveal" style="--at:.45"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#boat"/></svg>Paper Boat Coffee</span><span class="site__nav reveal" style="--at:.45"><span>Origins</span><span>Route</span><span>Harbor café</span></span></div>
+                  <div class="s-card s-main"><i class="site__bg"></i><p class="s-tag wire"><span class="reveal" style="--at:.48"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 3l2.4 7L10 17l-2.4-7z"/></svg>9.66° N · Tarrazú</span></p><p class="s-h wire"><span class="reveal" style="--at:.52">Follow the boat from volcano to cup.</span></p></div>
+                  <div class="s-card s-foot"><i class="site__bg"></i><p class="s-p wire"><span class="reveal" style="--at:.62">Trace every bag from highland slopes to our harbor café.</span></p><p class="s-cta wire"><span class="reveal" style="--at:.75">Open the origin map</span></p></div>
+                </div>
+                <span class="paint__edge" aria-hidden="true"></span>
+              </div>
+            </div>
+            <figcaption class="scrub label">
+              <span class="stagepill"><span>Sinopia</span> <span aria-hidden="true">→</span> <span>Buon fresco</span></span>
+              <input class="js-only" type="range" min="0" max="100" value="0" aria-label="Panel 3: compare the sketch with the finished World page">
+            </figcaption>
+          </figure>
+          <div class="panel__notes">
+            <p>Every style comes with measured typography, easing curves and a strict mobile weight budget. Even an L5 art piece stays fast on phones and fully readable by Google and AI agents.</p>
+            <div class="ui">
+              <h3 class="label">Architectural spec</h3>
+              <dl class="spec">
+                <div style="--at:.15"><dt>Type</dt><dd>Cormorant + Geist</dd></div>
+                <div style="--at:.35"><dt>All six panels, mobile</dt><dd>0.38 MB</dd></div>
+                <div style="--at:.55"><dt>Frame radius</dt><dd>0px</dd></div>
+                <div style="--at:.75"><dt>Lighthouse, BugOtter and Serpkin demos</dt><dd>98–100</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel--flip" id="panel-4" aria-labelledby="p4h">
+        <div class="stage">
+          <header class="panel__head">
+            <p class="label">Panel IV · SS-04 Comic <span class="label__ref">L3 Story</span></p>
+            <h2 id="p4h">Give the same coffee a punchline.</h2>
+          </header>
+          <figure class="fresco">
+            <svg class="cornice" viewBox="0 0 1080 54" aria-hidden="true"><use href="#cornice"/></svg>
+            <div class="frame">
+              <svg class="tick tick--tl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--tr" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--bl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--br" aria-hidden="true"><use href="#corner"/></svg>
+              <div class="paint paint--comic">
+                <picture><source media="(max-width: 768px)" srcset="/fresco/pbc-4-comic-sketch-sm.webp 720w"><img src="/fresco/pbc-4-comic-sketch.webp" srcset="/fresco/pbc-4-comic-sketch-sm.webp 720w, /fresco/pbc-4-comic-sketch.webp 1200w" sizes="1080px" width="1200" height="900" alt="Underdrawing of a barista serving coffee to a sleepy founder, with a tiny paper boat on the saucer" loading="lazy" decoding="async"></picture>
+                <picture class="paint__color"><source media="(max-width: 768px)" srcset="/fresco/pbc-4-comic-color-sm.webp 720w"><img src="/fresco/pbc-4-comic-color.webp" srcset="/fresco/pbc-4-comic-color-sm.webp 720w, /fresco/pbc-4-comic-color.webp 1200w" sizes="1080px" width="1200" height="900" alt="The finished fresco of the sunlit café, with the barista smiling and the founder waking up over coffee and a croissant" loading="lazy" decoding="async"></picture>
+                <div class="site site--comic" role="group" aria-label="Paper Boat Coffee mini-site, Comic style">
+                  <div class="site__bar"><i class="site__bg"></i><span class="site__logo reveal" style="--at:.45"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#boat"/></svg>Paper Boat Coffee</span><span class="site__nav reveal" style="--at:.45"><span>Menu</span><span>Hours</span><span>Pickup</span></span></div>
+                  <div class="s-card s-main"><i class="site__bg"></i><p class="s-h wire"><span class="reveal" style="--at:.52">You look like you need a <mark>second cup.</mark></span></p></div>
+                  <div class="s-card s-foot"><i class="site__bg"></i><p class="s-p wire"><span class="reveal" style="--at:.62">Fresh pour-overs and flaky croissants from 6 AM. No lectures.</span></p><p class="s-cta wire"><span class="reveal" style="--at:.75">Order ahead for pickup</span></p></div>
+                </div>
+                <span class="paint__edge" aria-hidden="true"></span>
+              </div>
+            </div>
+            <figcaption class="scrub label">
+              <span class="stagepill"><span>Sinopia</span> <span aria-hidden="true">→</span> <span>Buon fresco</span></span>
+              <input class="js-only" type="range" min="0" max="100" value="0" aria-label="Panel 4: compare the sketch with the finished Comic page">
+            </figcaption>
+          </figure>
+          <div class="panel__notes">
+            <p>Now the boat rides on a saucer and the brand talks like a friend. A style sets the type, the framing and the tone together.</p>
+            <div class="ui">
+              <h3 class="label">What the style changed</h3>
+              <dl class="spec">
+                <div style="--at:.2"><dt>Type</dt><dd>Rounded comic bold</dd></div>
+                <div style="--at:.4"><dt>Framing</dt><dd>2px ink caption boxes</dd></div>
+                <div style="--at:.6"><dt>Tone</dt><dd>Dry and friendly</dd></div>
+                <div style="--at:.8"><dt>Still the same</dt><dd>The name and the boat</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-5" aria-labelledby="p5h">
+        <div class="stage">
+          <header class="panel__head">
+            <p class="label">Panel V · SS-05 Light SaaS <span class="label__ref">L2 Lively</span></p>
+            <h2 id="p5h">Turn the drama down. Keep the story.</h2>
+          </header>
+          <figure class="fresco">
+            <svg class="cornice" viewBox="0 0 1080 54" aria-hidden="true"><use href="#cornice"/></svg>
+            <div class="frame">
+              <svg class="tick tick--tl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--tr" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--bl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--br" aria-hidden="true"><use href="#corner"/></svg>
+              <div class="paint paint--saas">
+                <picture><source media="(max-width: 768px)" srcset="/fresco/pbc-5-light-saas-sketch-sm.webp 720w"><img src="/fresco/pbc-5-light-saas-sketch.webp" srcset="/fresco/pbc-5-light-saas-sketch-sm.webp 720w, /fresco/pbc-5-light-saas-sketch.webp 1200w" sizes="1080px" width="1200" height="900" alt="Underdrawing of three coffee bags stamped with a paper boat, beside a kettle, a scale and a cup" loading="lazy" decoding="async"></picture>
+                <picture class="paint__color"><source media="(max-width: 768px)" srcset="/fresco/pbc-5-light-saas-color-sm.webp 720w"><img src="/fresco/pbc-5-light-saas-color.webp" srcset="/fresco/pbc-5-light-saas-color-sm.webp 720w, /fresco/pbc-5-light-saas-color.webp 1200w" sizes="1080px" width="1200" height="900" alt="The finished fresco of the bags in lapis, green and red, each with a gold paper boat, beside a brass kettle" loading="lazy" decoding="async"></picture>
+                <div class="site site--saas" role="group" aria-label="Paper Boat Coffee mini-site, Light SaaS style">
+                  <div class="site__bar"><i class="site__bg"></i><span class="site__logo reveal" style="--at:.45"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#boat"/></svg>Paper Boat Coffee</span><span class="site__nav reveal" style="--at:.45"><span>Roasts</span><span>Pricing</span><span>Sign in</span></span></div>
+                  <div class="s-main"><p class="s-tag wire"><span class="reveal" style="--at:.48">Roasted Tuesdays · Free shipping</span></p><p class="s-h wire"><span class="reveal" style="--at:.52">Fresh beans on your counter every two weeks.</span></p><p class="s-p wire"><span class="reveal" style="--at:.62">Pick your roast, pause in one click, free shipping on every bag.</span></p><p class="s-cta wire"><span class="reveal" style="--at:.75">Start a $16/mo roast</span></p></div>
+                </div>
+                <span class="paint__edge" aria-hidden="true"></span>
+              </div>
+            </div>
+            <figcaption class="scrub label">
+              <span class="stagepill"><span>Sinopia</span> <span aria-hidden="true">→</span> <span>Buon fresco</span></span>
+              <input class="js-only" type="range" min="0" max="100" value="0" aria-label="Panel 5: compare the sketch with the finished Light SaaS page">
+            </figcaption>
+          </figure>
+          <div class="panel__notes">
+            <p>Some pages need a price and a button, not a cathedral. At L2 the art steps back and the offer leads.</p>
+            <div class="ui">
+              <h3 class="label">What a buyer sees first</h3>
+              <dl class="spec">
+                <div style="--at:.2"><dt>The promise</dt><dd>Fresh beans, on repeat</dd></div>
+                <div style="--at:.4"><dt>The reassurance</dt><dd>Pause in one click</dd></div>
+                <div style="--at:.6"><dt>The price</dt><dd>$16 a month</dd></div>
+                <div style="--at:.8"><dt>The action</dt><dd>One button</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Panel VI: the screenshot moment -->
+    <section class="panel panel--vault" id="panel-6" aria-labelledby="p6h">
+      <div class="stage">
+        <header class="panel__head">
+          <p class="label">Panel VI · The spark</p>
+          <h2 id="p6h">You bring the story. Your agent paints the ceiling.</h2>
+        </header>
+        <figure class="fresco">
+          <svg class="cornice" viewBox="0 0 1080 54" aria-hidden="true"><use href="#cornice"/></svg>
+          <div class="frame">
+            <svg class="tick tick--tl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--tr" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--bl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--br" aria-hidden="true"><use href="#corner"/></svg>
+            <div class="paint">
+              <picture><source media="(max-width: 768px)" srcset="/fresco/panel-4-sketch-sm.webp 720w"><img src="/fresco/panel-4-sketch.webp" srcset="/fresco/panel-4-sketch-sm.webp 720w, /fresco/panel-4-sketch.webp 1200w" sizes="1080px" width="1200" height="675" alt="Underdrawing of a human hand and an articulated mechanical hand reaching toward each other across cracked plaster" loading="lazy" decoding="async"></picture>
+              <picture class="paint__color"><source media="(max-width: 768px)" srcset="/fresco/panel-4-color-sm.webp 720w"><img src="/fresco/panel-4-color.webp" srcset="/fresco/panel-4-color-sm.webp 720w, /fresco/panel-4-color.webp 1200w" sizes="1080px" width="1200" height="675" alt="The finished fresco: both hands against a lapis sky, a gold spark between their fingertips" loading="lazy" decoding="async"></picture>
+              <svg class="halo" viewBox="0 0 1200 675" aria-hidden="true"><circle cx="968" cy="272" r="184"/><circle cx="968" cy="272" r="200" stroke-dasharray="2 12"/><path d="M600 258v-46M600 422v-46M518 340h46M636 340h46"/></svg>
+              <span class="paint__edge" aria-hidden="true"></span>
+            </div>
+            <a class="medallion" href="#unlock">Follow @ThomasKanze on X to unlock</a>
+          </div>
+          <figcaption class="scrub label">
+            <span class="stagepill"><span>Sinopia</span> <span aria-hidden="true">→</span> <span>Buon fresco</span></span>
+            <input class="js-only" type="range" min="0" max="100" value="0" aria-label="Panel 6: compare the sketch with the finished fresco">
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Before/after slider -->
+    <section class="section compare" id="compare" aria-labelledby="cmph">
+      <div class="section__head">
+        <h2 id="cmph">Drag a plain page into a painted one.</h2>
+        <p class="lead">One coffee roaster, two pages. The first could belong to anyone. The second has a story, painted in a style from the skill.</p>
+      </div>
+      <div class="compare__grid">
+        <div class="compare__main">
+          <p class="compare__sides label"><span class="js-only">Before</span><span id="after">After · SS-01 Canopy</span></p>
+          <div class="frame">
+            <svg class="tick tick--tl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--tr" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--bl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--br" aria-hidden="true"><use href="#corner"/></svg>
+            <div class="compare__stage">
+              <div class="compare__layer compare__before">
+                <div class="plain" role="img" aria-label="A plain page for Paper Boat Coffee: system font, grey boxes and the headline Welcome to Paper Boat Coffee"><div class="plain__in" aria-hidden="true">
+                  <p class="plain__bar"><b>Paper Boat Coffee</b><span>Home</span><span>About</span><span>Products</span><span>Contact</span></p>
+                  <div class="plain__hero"><div><p class="plain__h">Welcome to Paper Boat Coffee</p><p>High quality coffee for all of your needs.</p><p class="plain__btn">Learn More</p></div><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M16 8.5h.01"/></svg></div>
+                  <div class="plain__row"><div><i></i><b>Quality</b><p>Our products are made with quality in mind.</p></div><div><i></i><b>Service</b><p>Our friendly team is here to help you.</p></div><div><i></i><b>Value</b><p>Great coffee at a great price.</p></div></div>
+                </div></div>
+              </div>
+              <div class="compare__layer compare__after"><div class="paint paint--canopy"><!-- COMPARE_AFTER --></div></div>
+              <span class="compare__edge js-only" aria-hidden="true"></span>
+              <button class="compare__knob js-only" type="button" role="slider" aria-label="Before and after divider" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% before, 0% after"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="compare__side">
+          <div class="compare__tabs js-only" role="group" aria-label="Paper Boat Coffee in five styles">
+            <p class="label">One brand, five styles</p>
+            <div class="chipset">
+            <button type="button" data-panel="panel-1" data-after="SS-01 Canopy" aria-pressed="true"><span class="label">SS-01</span> Canopy</button>
+            <button type="button" data-panel="panel-2" data-after="SS-02 Premiere" aria-pressed="false"><span class="label">SS-02</span> Premiere</button>
+            <button type="button" data-panel="panel-3" data-after="SS-03 World" aria-pressed="false"><span class="label">SS-03</span> World</button>
+            <button type="button" data-panel="panel-4" data-after="SS-04 Comic" aria-pressed="false"><span class="label">SS-04</span> Comic</button>
+            <button type="button" data-panel="panel-5" data-after="SS-05 Light SaaS" aria-pressed="false"><span class="label">SS-05</span> Light SaaS</button>
+            </div>
+          </div>
+          <div class="compare__tabs compare__tabs--three js-only" role="group" aria-label="Test projects built by the skill">
+            <p class="label">Three test projects</p>
+            <div class="chipset">
+            <!-- COMPARE_TABS -->
+            </div>
+          </div>
+          <p class="compare__note" id="cmpnote" aria-live="polite">Paper Boat Coffee is a fictional brand. Both pages were made for this site.</p>
+          <noscript><p class="compare__note">JavaScript is off, so the slider shows the finished page only.</p></noscript>
+        </div>
+      </div>
+      <div class="pairs">
+        <!-- COMPARE_PAIRS -->
+      </div>
+    </section>
+
+    <!-- Immersion dial -->
+    <section class="section dial" id="dial" aria-labelledby="dialh" data-level="5">
+      <div class="section__head">
+        <h2 id="dialh">Pick how immersive it should be.</h2>
+        <p class="lead">The spectacle changes with your niche. The headline and the button never move.</p>
+      </div>
+      <div class="dial__grid">
+        <div class="dial__controls">
+          <input class="dial__range js-only" type="range" min="1" max="5" step="1" value="5" aria-label="Immersion level" aria-valuetext="L5 Art piece">
+          <div class="dial__tabs js-only" role="group" aria-label="Immersion level">
+            <button type="button" data-set="1" aria-pressed="false"><span class="label">L1</span> Clear</button>
+            <button type="button" data-set="2" aria-pressed="false"><span class="label">L2</span> Lively</button>
+            <button type="button" data-set="3" aria-pressed="false"><span class="label">L3</span> Story</button>
+            <button type="button" data-set="4" aria-pressed="false"><span class="label">L4</span> Cinematic</button>
+            <button type="button" data-set="5" aria-pressed="true"><span class="label">L5</span> Art piece</button>
+          </div>
+          <div class="levels" aria-live="polite">
+            <article data-level="1"><h3>L1 Clear</h3><dl><div><dt>Fits</dt><dd>SaaS and developer tools</dd></div><div><dt>Motion</dt><dd>Small interface animations only</dd></div><div><dt>Mobile budget</dt><dd>0.3 MB</dd></div></dl></article>
+            <article data-level="2"><h3>L2 Lively</h3><dl><div><dt>Fits</dt><dd>SaaS with personality, like Serpkin</dd></div><div><dt>Motion</dt><dd>Product workflow plus scroll reveals</dd></div><div><dt>Mobile budget</dt><dd>0.5 MB</dd></div></dl></article>
+            <article data-level="3"><h3>L3 Story</h3><dl><div><dt>Fits</dt><dd>Founders, newsletters and creators</dd></div><div><dt>Motion</dt><dd>Illustrated scenes led by the scroll</dd></div><div><dt>Mobile budget</dt><dd>1.5 MB</dd></div></dl></article>
+            <article data-level="4"><h3>L4 Cinematic</h3><dl><div><dt>Fits</dt><dd>Hospitality and consumer brands</dd></div><div><dt>Motion</dt><dd>Full-bleed scenes and camera travel</dd></div><div><dt>Mobile budget</dt><dd>1.5 MB</dd></div></dl></article>
+            <article data-level="5"><h3>L5 Art piece</h3><dl><div><dt>Fits</dt><dd>Luxury and flagship launches</dd></div><div><dt>Motion</dt><dd>One signature idea carries the page</dd></div><div><dt>Mobile budget</dt><dd>2.0 MB</dd></div></dl></article>
+          </div>
+        </div>
+        <div class="preview">
+          <div class="preview__art" aria-hidden="true">
+            <picture><source media="(max-width: 768px)" srcset="/fresco/pbc-1-canopy-sketch-sm.webp 720w"><img src="/fresco/pbc-1-canopy-sketch.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></picture>
+            <picture class="preview__color"><source media="(max-width: 768px)" srcset="/fresco/pbc-1-canopy-color-sm.webp 720w"><img src="/fresco/pbc-1-canopy-color.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></picture>
+          </div>
+          <svg class="preview__lines" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#compass"/></svg>
+          <div class="preview__copy">
+            <p class="preview__logo"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#boat"/></svg>Paper Boat Coffee</p>
+            <p class="preview__h">Roasted above the clouds.</p>
+            <p>Small-batch highland lots, shipped the morning they cool.</p>
+            <span class="preview__btn">Taste the harvest</span>
+          </div>
+          <span class="preview__tag label">Fictional brand</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Measured receipts -->
+    <section class="section receipts" id="receipts" aria-labelledby="rech">
+      <div class="section__head">
+        <h2 id="rech">Heavy look. Light page.</h2>
+        <p class="lead">Mobile weight of real ScrollScenes work, drawn to scale against the lightest award page we measured.</p>
+      </div>
+      <table class="bars">
+        <caption class="sr">Measured page weight</caption>
+        <thead class="sr"><tr><th scope="col">Page</th><th scope="col">Weight</th></tr></thead>
+        <tbody>
+          <tr style="--w:.0688"><th scope="row">BugOtter v2 <span>SS-02</span></th><td><i></i><b>0.33 MB</b></td></tr>
+          <tr style="--w:.0792"><th scope="row">Fresco, all mobile panels <span>SS-06</span></th><td><i></i><b>0.38 MB</b></td></tr>
+          <tr style="--w:.0854"><th scope="row">jungle.dad v2 <span>SS-04</span></th><td><i></i><b>0.41 MB</b></td></tr>
+          <tr style="--w:.1292"><th scope="row">Jungle Desk v2 <span>SS-03</span></th><td><i></i><b>0.62 MB</b></td></tr>
+          <tr class="bars__award" style="--w:1"><th scope="row">Lightest award page</th><td><i></i><b>4.8 MB</b></td></tr>
+        </tbody>
+      </table>
+      <p class="receipts__foot">The heaviest award page weighed <strong>406 MB</strong> and would need a bar about 85 times as wide as that one. Award pages were measured on desktop. Lighthouse mobile performance: <strong>98</strong> for BugOtter v2 and <strong>100</strong> for Serpkin.</p>
+    </section>
+
+    <!-- Style library -->
+    <section class="section library" id="styles" aria-labelledby="libh">
+      <div class="section__head">
+        <h2 id="libh">%STYLE_COUNT% styles. Each one a finished look.</h2>
+        <p class="lead">Pick one and your agent adapts it to your brand. Hover or tap a card to see its second frame.</p>
+      </div>
+      <ul class="cards">
+      <!-- STYLE_CARDS -->
+      </ul>
+      <p class="directory" id="directory"><span class="label">Directory · Soon</span> A searchable collection of great landing pages, sorted by niche, style and immersion level.</p>
+    </section>
+
+    <!-- X-follow unlock gate -->
+    <section class="gate" id="unlock" aria-labelledby="gateh">
+      <div class="gate__frame">
+        <svg class="tick tick--tl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--tr" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--bl" aria-hidden="true"><use href="#corner"/></svg><svg class="tick tick--br" aria-hidden="true"><use href="#corner"/></svg>
+        <div class="gate__sealed">
+          <h2 id="gateh">Follow @ThomasKanze on X to unlock the skill.</h2>
+          <p class="lead">It is free. New styles are announced there every one to two weeks.</p>
+          <ol class="steps">
+            <li><a class="btn btn--primary btn--lg" id="follow" href="https://x.com/intent/follow?screen_name=ThomasKanze" target="_blank" rel="noopener noreferrer">Follow @ThomasKanze on X</a></li>
+            <li class="js-only"><button class="btn btn--outline btn--lg" id="confirm" type="button">I followed — unlock ScrollScenes</button></li>
+          </ol>
+          <noscript><p>JavaScript is off, so the install steps are already open below.</p></noscript>
+        </div>
+        <div class="gate__open" id="unlocked">
+          <div class="gate__intro">
+            <h2 class="gate__title" tabindex="-1">Unlocked. Install it in one line.</h2>
+            <p class="lead">Pick your agent and paste two things. Then it takes over.</p>
+          </div>
+          <div class="agents">
+            <div class="agents__tabs js-only" aria-label="Your coding agent"><!-- AGENT_TABS --></div>
+            <!-- AGENT_PANELS -->
+          </div>
+          <div class="agent__step">
+            <h3>Rather have the zip?</h3>
+            <div class="gate__more">
+              <a class="btn btn--outline" id="zip" href="%ZIP_URL%">Download scrollscenes-skill.zip</a>
+              <p class="agent__note">One folder, <code>scrollscenes</code>, with everything inside. Unpack it into the skills folder named in step 1. No terminal needed.</p>
+            </div>
+          </div>
+          <div class="next">
+            <h3>What happens next</h3>
+            <ol>
+              <li><b>It asks first.</b> Which mode fits (Polish, Upgrade, Overhaul or New), and the one action visitors should take.</li>
+              <li><b>It audits your brand.</b> Real colors, fonts, spacing and voice, measured on your site.</li>
+              <li><b>You approve the plan.</b> Story, copy, design plan and key frames come before any page code.</li>
+              <li><b>It builds and checks.</b> Weight, search copy, contrast, reduced motion and no JavaScript. Nothing is published without your yes.</li>
+            </ol>
+          </div>
+          <div class="gate__more">
+            <a href="/install.md">All install steps as plain text</a>
+            <a href="https://x.com/intent/post?text=I%20built%20this%20page%20with%20ScrollScenes%20by%20%40ThomasKanze%20" target="_blank" rel="noopener noreferrer">Built something worth scrolling? Quote @ThomasKanze on X</a>
+          </div>
+        </div>
+        <p class="gate__status" id="status" role="status"></p>
+        <span class="gate__wash" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq" aria-labelledby="faqh">
+      <h2 id="faqh">Questions</h2>
+      <div class="faq__list">
+        <details open><summary>What is ScrollScenes?</summary><p>A free Agent Skill: a folder of instructions, references and check scripts that your coding agent reads before it builds a landing page. It covers the story, the brand audit, the style, the motion and the final checks.</p></details>
+        <details><summary>Is it really free?</summary><p>Yes, and MIT licensed. There is no paid tier. You follow @ThomasKanze on X to unlock it, and that is where new styles are announced.</p></details>
+        <details><summary>Which agents does it work with?</summary><p>Claude Code, Codex, Cursor and other agents that read SKILL.md folders.</p></details>
+        <details><summary>Will a page like this hurt my conversions or SEO?</summary><p>The skill puts clarity first. At every level the headline and the call to action are readable within three seconds, all copy is in the HTML, and the page works with reduced motion and without JavaScript.</p></details>
+        <details><summary>Do I have to use the Fresco style?</summary><p>No. Fresco is the most immersive style, at level five. Most products fit level two or three. The skill recommends a level from your niche and adapts any style to your own brand.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__in">
+      <a class="wordmark" href="#top" aria-label="ScrollScenes, back to top">ScrollScenes</a>
+      <nav aria-label="Footer">
+        <a href="#ceiling">Ceiling</a>
+        <a href="#compare">Before/after</a>
+        <a href="#styles">Styles</a>
+        <a href="#dial">Dial</a>
+        <a href="#fresco">SS-06 Fresco</a>
+        <a href="#directory">Directory (Soon)</a>
+        <a href="/install.md">/install.md</a>
+        <a href="/llms.txt">/llms.txt</a>
+      </nav>
+      <p>Built with ScrollScenes · Free Agent Skill by <a href="https://x.com/ThomasKanze" target="_blank" rel="noopener noreferrer">@ThomasKanze</a></p>
+    </div>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

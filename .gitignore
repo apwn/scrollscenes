@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# Two test projects ship their built page
+!tests/05-devtools-l1-premiere/dist/
+!tests/06-luxury-l5-fresco/dist/
+tests/*/qa/
+.DS_Store
+__pycache__/

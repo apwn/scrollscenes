@@ -1,0 +1,11 @@
+# Halyard
+
+> A command-line tool for small engineering teams. `halyard check` reads your deploy config in CI, finds the settings that would break a rollback, and prints a plain list with the fix for each. It never changes files.
+
+- Install: `curl -fsSL https://halyard.dev/install.sh | sh`
+- Finds: missing health checks, migrations that can't be reversed, pinned images that no longer exist
+- Reads: Docker Compose, Kubernetes manifests, plain shell deploy scripts
+- Runs in: any CI
+
+## Pages
+- [Home](https://halyard.dev/): what it checks, an example, how to add it to CI, common questions

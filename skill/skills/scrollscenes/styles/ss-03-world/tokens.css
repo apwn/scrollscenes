@@ -1,0 +1,15 @@
+/* SS-03 World. Values measured on thomaskanze.me, one of the demo's source sites. */
+/* Motion and shape for this style. Load after the brand sheet, which defines every --brand-* variable
+   (see assets/brand-template.md). If the brand has its own easing or radii, those win. */
+:root {
+  --ease-camera: cubic-bezier(.22, 1, .36, 1); /* panels and camera arrivals that are not tied to scroll */
+  --ease-ui: cubic-bezier(.4, 0, .2, 1);
+  --dur-ui: 180ms;
+  --dur-reveal: 350ms;
+  --stagger: 80ms;
+
+  /* Parallax depth per layer: multiply by scroll progress inside transform. Starting points, tune by eye. */
+  --depth-back: .15;
+  --depth-mid: .4;
+  --depth-front: 1;
+}

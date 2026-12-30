@@ -1,0 +1,18 @@
+{
+  "name": "scrollscenes",
+  "owner": {
+    "name": "Thomas Kanze",
+    "url": "https://x.com/ThomasKanze"
+  },
+  "metadata": {
+    "description": "Landing pages that tell a story as you scroll, start from the real brand, and stay fast on phones"
+  },
+  "plugins": [
+    {
+      "name": "scrollscenes",
+      "source": "./skill",
+      "description": "Polish, upgrade, overhaul or create a landing page: brand audit, story, immersion level L1 to L5, numbered styles SS-01 to SS-06, and measured checks for weight, SEO and AI agents.",
+      "category": "design"
+    }
+  ]
+}

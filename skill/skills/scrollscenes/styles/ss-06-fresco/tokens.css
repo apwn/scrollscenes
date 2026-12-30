@@ -1,0 +1,20 @@
+/* SS-06 Fresco. Reference values from the ScrollScenes Ceiling demo are in comments. */
+/* Motion and shape for this style. Load after the brand sheet, which defines every --brand-* variable
+   (see assets/brand-template.md). If the brand has its own easing or radii, those win. */
+:root {
+  --plaster: var(--brand-bg);         /* demo #F4F1EA */
+  --plaster-2: var(--brand-bg-alt);   /* demo #EAE3D5 */
+  --charcoal: var(--brand-ink);       /* demo #171512 */
+  --umber: var(--brand-muted);        /* demo #5E5549 */
+  --line: var(--brand-line);          /* demo #D2C8B6 */
+  --lapis: var(--brand-accent);       /* demo #2B4BFF: wash edge, CTA, focus ring */
+  --vault: var(--brand-dark);         /* demo #121116 */
+  --vault-text: var(--brand-on-dark); /* demo #F4F1EA */
+
+  --ease-wash: cubic-bezier(.76, 0, .24, 1);  /* 900ms */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);    /* 600ms */
+  --ease-ui: cubic-bezier(.2, .8, .2, 1);     /* 160ms */
+
+  /* Finished fresco unless JavaScript takes over the brush. */
+  --paint: 1;
+}

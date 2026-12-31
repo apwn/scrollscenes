@@ -20,14 +20,24 @@ If Magnific is not available, say so and use sources 1 and 2, or licensed stock 
 **Prompt guidance**
 1. Write one art direction before generating: palette taken from the brand tokens (name the hex colors), light (direction, time of day, softness), lens and camera height, texture (photographic, film grain, matte), and what must stay out of frame. Reuse that paragraph word for word in every prompt.
 2. Generate the hero first. Pass it as a style reference (`references: [{ "type": "image", "identifier": "<hero creation id>" }]`) to every later image so the set looks like one hand.
-3. To save credits, ask for a grid (for example 2x2) of the smaller scenes in one generation, with the same art direction, then crop each cell. Check each crop for a clean edge and no leftover grid line.
-4. Leave calm, low-detail space where the headline and CTA sit, and name that side in the prompt ("open sky and pale water on the left third"). Put a soft brand-colored panel behind text if the photo is busy.
-5. No text, labels, logos or watermarks in the image. No people's faces unless the story needs a person; hands and a figure seen from behind are safer.
-6. Keep the product identical across images (see "Lock the product").
-7. Tell the user the number of generations and credits before generating. Never buy credits without approval.
+3. **Generate each hero, story step and product image on its own, at full resolution.** No grid crops for these: they come out soft. A grid (for example 2x2) that you crop afterwards is only acceptable for small decorative details.
+4. **One distinct image per scroll step**, matched to that step's copy, including the closing scene. Never reuse one photo for several steps, and never darken a day photo to make the night scene: generate the night scene.
+5. **Minimum resolution.** Hero: the highest resolution the model allows that the budget covers, at least 2048 px wide, 16:9 for desktop. Other story images: at least 2048 px wide when shown full-bleed. Make a portrait crop or a separate portrait variant for phones when the landscape composition does not fit.
+6. **Give the product one large product moment**, not a row of thumbnails or a small picture in a big empty block. Give each product detail its own image. A detail crop of the same product shot still repeats the product: if the budget does not allow separate shots, tell the user so.
+7. Leave calm, low-detail space where the headline and CTA sit, and name that side in the prompt ("open sky and pale water on the left third"). How to set the text over it is under "Text over photos".
+8. No text, labels, logos or watermarks in the image. No people's faces unless the story needs a person; hands and a figure seen from behind are safer.
+9. Keep the product identical across images (see "Lock the product").
+10. **Quote the total before generating.** Check the cost of each resolution first (for example with Magnific's cost estimate), multiply by the number of images, and tell the user the number of generations and the total credits. On `imagen-nano-banana-3` a 4K generation cost about 145 credits and a 2K generation about 65 (30 Dec 2026). If the total is over budget, a 2K hero is the first saving. Never buy credits without approval.
+
+**Text over photos**
+- Use a soft gradient scrim that fades into the photo, never a solid or white panel.
+- Check the contrast at 390 and 1440: at least 4.5:1 against the part of the photo behind the text.
+- On phones, do not push the photo down and fill the gap with a flat color. That reads as a banner again. Keep the photo behind the text, with a portrait crop or variant if needed.
 
 **Delivery**
-- Export AVIF with a WebP fallback in `<picture>`, sized to the largest displayed size (hero about 1600 px wide, detail crops about 800 px). Lazy-load everything below the fold; the hero loads eagerly.
+- Export AVIF with a WebP fallback in `<picture>`, at two or more widths each. Export the hero at least as wide as its largest displayed size: 1440 px for a 1440 CSS px screen at 1x, more for 2x screens. Never upscale a smaller file in the browser.
+- Set `sizes` to the real displayed width, not `100vw` by habit, and pin the phone file with a `media` query (section 4). The weight caps still apply.
+- Lazy-load everything below the fold. The hero loads eagerly. If you preload it, keep the preload in sync with the source the browser picks (same format, `imagesrcset`, `imagesizes` and `media`), or the phone downloads two heroes. Check the network panel at 390 and 1440.
 - Give every image width and height, a real alt text, and a focal point (`object-position`) checked at 390 and 1440.
 - Put images inside `dt` or `dd` only through their content, never as a direct child of a `div` inside a `dl`. On phones, stack a photo above its label instead of squeezing it into a narrow column.
 - Rerun the gate, craft lint and Lighthouse mobile after the swap, and compare weights with the drawn version.

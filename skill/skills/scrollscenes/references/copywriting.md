@@ -46,29 +46,40 @@ The script finds missing answers and missing lines. It cannot tell a strong line
 - The first screen says what this is and who it is for, even inside a poetic line. A visitor from an ad should understand the offer in 5 seconds.
 - Name the product or place early (wordmark plus a plain descriptor).
 - Proof scenes use real details: real features, real rooms, real issues, real projects.
-- The sticky CTA uses the same words as the final CTA, so the action is always recognizable.
+- The quiet link in the header uses the same words as the main ask, so the action is always recognizable.
 - Price: follow the owner's preference. If prices are left out, make the next step clear instead.
 
 ## Patterns that convert
 - **Problem before solution.** Show the moment that goes wrong before the product appears. A benefit means little to a reader who has not recognized the problem yet. The hero may state the promise first; the scene after it is then the problem.
 - **Proof directly under the first CTA.** Clerk and Stripe put customer logos right below the hero buttons, where the doubt starts. Use what is true: logos with permission, one short quote with a name, a number with a source, a year. With no proof yet, show the product doing its job there. Never invent proof.
-- **The CTA as an input.** If the first step is typing something (a URL, an email, a city), put that field in the hero, as WinAds does. The visitor starts instead of clicking to start. Keep one field, a visible label, and a button that names the result. Skip it when the first step is a choice or a purchase.
+- **The CTA as an input.** If the first step is typing something (a URL, an email, a city), put that field in the hero, as WinAds does. It is then the one loud ask. The visitor starts instead of clicking to start. Keep one field, a visible label, and a button that names the result. Skip it when the first step is a choice or a purchase.
 - Mark real proof with `data-proof` when it is a picture or an unusual sentence, so `copy-check.mjs` can find it.
 
-## Two conversion anchors
-Every level, L1 to L5, asks twice in a fixed place. The sticky button does not replace either one.
+## One ask, one quiet repeat
+The main ask (sign up, follow, buy, book, unlock) lives in **one clear place**. A page that asks in the header, the hero, the finale and the FAQ reads as pushy, and no single place feels like the moment to act.
 
-1. **In the first 900 px:** one unmistakable main action, in the hero itself. 40 of the 55 measured pages have it there: 9 of 11 at L1 (`raycast`, `resend`, `supabase`, `cursor`, `dub`, `deepgram`, `planetscale`) and 9 of 11 at L5 (`macbook-pro`, `apple-vision-pro`, `polestar`, `nothing-tech`, `bang-olufsen`, `airpods-pro`, `scout-motors`). An art piece is no reason to hide the button.
-2. **Right after the peak:** the scene that follows the climax of the second or third act asks, while the feeling is still there. One line that turns the peak into the action, then the button. Not only in a color finale at 95% of the scroll: many visitors never get there.
+- **One loud ask:** the filled button or the form. Once on the page.
+- **At most one quiet repeat:** a plain text link, best in the sticky header, which leads to the same place. It keeps the action in reach from first paint to the footer, so a visitor who is ready never has to search. A link in the footer does not count.
+- **Everything else stays silent.** FAQ answers, proof and scenes in between do not ask again. Secondary actions are text links with other words.
 
-- Same words in both places, and in the sticky button.
-- Put something concrete next to the first one: a number, customer logos, a price or a free tier, as on `cursor`, `clay`, `cal`, `granola` and `rivian`. Only what is true. See "Proof directly under the first CTA".
-- The second anchor is a beat, not a banner. It belongs to the scene it follows.
+**Where the loud ask goes.** Choose one and write it in `story.md`:
+
+| Place | When | The header link |
+|---|---|---|
+| **In the hero** | The visitor knows the product type, or the first step is an input (L1, L2, most SaaS) | Leads back up to it |
+| **Right after the peak** | The story has to earn it: a follow, a reservation, a launch (most of L3 to L5) | Leads down to it, and is the action on the first screen |
+
+- The first screen always offers the action: the loud ask itself, or the quiet link. Do not add a second button to get there.
+- After the peak means in the scene that follows the climax, while the feeling is still there. Not only at 95% of the scroll: many visitors never get there. It is a beat of the story, not a banner.
+- Both use the same words.
+- Something concrete stands next to the loud ask: a number, customer logos, a price or a free tier. Only what is true. See "Proof directly under the first CTA".
+
+`content-check.mjs` counts the places and warns from the second loud one, and from the second quiet one. A reason to keep two, such as a very long comparison page, goes into `qa-notes.md` as a waiver.
 
 ## CTA microcopy
 - Use a verb plus the outcome: "Book your stay", "Start free", "Read the letters", "Follow the build".
-- Keep it short (2-4 words), specific, and identical across sticky, inline and final CTAs.
-- Add a small reassurance near the final CTA only if true ("No card needed", "Free weekly letter").
+- Keep it short (2-4 words), specific, and identical in the main ask and its quiet repeat.
+- Add a small reassurance near the main ask only if true ("No card needed", "Free weekly letter").
 - Secondary actions are visually quieter links, not competing buttons.
 
 ## Scene copy template (copy.md)
@@ -111,6 +122,7 @@ Headline plus subline is the rule for story scenes. A facts scene (rooms, prices
 - [ ] First screen says what it is and who it is for.
 - [ ] Voice is consistent and fits the brand.
 - [ ] No invented proof or numbers.
+- [ ] Newsletter or content site: the list in [newsletters.md](newsletters.md).
 - [ ] CTA wording is identical everywhere and action-oriented.
-- [ ] The main action stands in the first 900 px, and again right after the climax.
+- [ ] The main ask stands in one place, with at most one quiet text link that repeats it. The first screen offers one of the two.
 - [ ] All copy is real HTML text.

@@ -12,7 +12,7 @@ Explorable 2.5D world: one scene, several objects, each object a chapter. **Demo
 2. Objects in the world are chapters; clicking or tapping one opens a panel with real HTML text.
 3. A visible progress hint ("2 / 6 explored") so visitors know there is more.
 4. A reward when everything has been explored (stamp, hidden note, secret card).
-5. CTA reachable at any time (follow, subscribe, contact), repeated in the reward.
+5. The ask (follow, subscribe, contact) stands in the reward, and is reachable at any time through a quiet link.
 
 **Two forms.** The *room* above, with objects to open, or the *walk*: one long street, coast or workshop that moves sideways or opens as the visitor scrolls. The walk needs no clicks, dock or counter. A character or object travels through it, and each stop is a chapter. Choose the walk when there is one path to tell, and the room when there are several equal topics.
 
@@ -60,7 +60,7 @@ Only for what the brand does not decide. Sizes are desktop / phone in px. Values
 5. Add a dock with one real link per object and a visible count ("2 / 6 explored"). It is the keyboard path and the progress hint.
 6. On phones, compose a portrait version with its own layers. Do not crop the desktop scene.
 7. Give one object the best moment and make it the screenshot (the notebook that writes itself). Offer a replay.
-8. Put the reward for exploring everything inside the final CTA card, in a slot that never covers text.
+8. Put the reward for exploring everything inside the card that holds the ask, in a slot that never covers text.
 
 Quote real people word for word, with a source. Never generate a real person's face.
 

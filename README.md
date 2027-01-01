@@ -43,7 +43,7 @@ As a Claude Code plugin, type these inside Claude Code:
 
 Then call it with `/scrollscenes:scrollscenes`.
 
-Or [download the zip](https://github.com/apwn/scrollscenes/releases/download/v0.3.0/scrollscenes-skill.zip) and unpack it into your agent's skills folder. It also uploads to Claude.ai as it is.
+Or [download the zip](https://github.com/apwn/scrollscenes/releases/download/v0.3.1/scrollscenes-skill.zip) and unpack it into your agent's skills folder. It also uploads to Claude.ai as it is.
 
 Folders, a smaller download for slow connections and the tools the check scripts need: [install guide](skill/install.md).
 
@@ -63,6 +63,21 @@ That works in Claude Code and Cursor. In Codex, start with `$scrollscenes` inste
 4. **It builds and checks.** Weight, search copy, contrast, reduced motion and no JavaScript. Every warning is fixed or gets a written reason.
 
 Nothing is published without your yes.
+
+## Directory and MCP
+The [ScrollScenes directory](https://scrollscenes.com/directory) holds 55 measured landing pages, sorted by level, style and niche. The skill looks there first when it hunts for references. You can also name a page yourself:
+
+> Use ScrollScenes to overhaul our landing page, inspired by dir-14. Keep our own brand, words and photos.
+
+The agent takes structure, rhythm and motion from that page. It never copies its logo, text, images, code or exact palette.
+
+- **JSON, no key:** [all entries](https://scrollscenes.com/directory/index.json), or one page at `https://scrollscenes.com/directory/<slug>.json`, such as [primland.json](https://scrollscenes.com/directory/primland.json)
+- **MCP, optional, read only, no key:** `https://scrollscenes-directory-mcp.thomas-kanze.workers.dev/mcp`. `search_directory` finds pages by level, style, type or niche, and `get_entry` returns one full teardown by slug or `dir-NN`.
+
+In Claude Code, connect the MCP with:
+```
+claude mcp add --transport http scrollscenes-directory https://scrollscenes-directory-mcp.thomas-kanze.workers.dev/mcp
+```
 
 ## Before and after
 

@@ -41,11 +41,11 @@ A sketch can be this small:
 ```
 PHONE 390                      DESKTOP 1440
 +--------------------+         +------------------------------------------+
-| wordmark     [CTA] |         | wordmark                          [CTA]  |
+| wordmark  CTA link |         | wordmark                       CTA link  |
 | H1 three lines     |         | H1 two lines        | ledger, full height|
 | subline            |         | subline  [CTA]      | today's line draws |
 | ledger, cropped    |         |                     | itself, 1.2 s once |
-| [CTA, sticky]      |         +------------------------------------------+
+| [CTA]              |         +------------------------------------------+
 +--------------------+
 ```
 

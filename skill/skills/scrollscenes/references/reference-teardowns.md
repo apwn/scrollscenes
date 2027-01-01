@@ -6,7 +6,7 @@ Three parts: how to hunt and measure references (Step 3), a second look at the b
 **Start with the directory.** The [ScrollScenes directory](https://scrollscenes.com/directory) holds 55 landing pages, 11 per level, already measured: type, spacing, easing, scroll mechanics, weight and what happens at six points of the scroll. It costs seconds. Do it first in every mode, then fill the gaps by hand.
 
 ### Look it up
-**With MCP,** if the directory server is connected: `https://scrollscenes-directory-mcp.thomas-kanze.workers.dev`, read only, no key. Do not add it to the user's settings without asking. The JSON files below hold the same data.
+**With MCP,** if the directory server is connected: `https://scrollscenes-directory-mcp.thomas-kanze.workers.dev/mcp`, read only, no key. Do not add it to the user's settings without asking. The JSON files below hold the same data.
 
 | Tool | Arguments | Returns |
 |---|---|---|
@@ -25,7 +25,7 @@ Filter `entries` in the index by `level`, `style` and `niche` (part of the text 
 **Send only level, style, niche and type.** Never the client's name, address or anything from the brief.
 
 ### Choose
-1. **The user named one** ("use dir-14 (Explore Primland) as reference", copied from an entry page): fetch exactly that entry. With files, find the `id` in the index, then its `slug`. It is the **main** reference, and nothing found by search replaces it. If the id does not exist or belongs to another name, say so and ask. Do not guess.
+1. **The user named one** ("inspired by dir-14", or "use dir-14 (Explore Primland) as reference", copied from an entry page): fetch exactly that entry. With files, find the `id` in the index, then its `slug`: the file is `primland.json`, and `dir-14.json` returns a web page instead of data. It is the **main** reference, and nothing found by search replaces it. If the id does not exist or belongs to another name, say so and ask. Do not guess.
 2. **Nobody named one:** search with `level` + `style` + `niche`, `limit: 5`. The level is the likely one at this point, the style is your first guess from [styles/index.md](../styles/index.md). Fewer than 2 hits? Broaden in this order: **drop the niche, then drop the style, keep the level.** The level never goes: type sizes and timing from another level mislead.
 3. **Take the best 2 or 3:** one from the same niche if there is one, and one with the scroll mechanics closest to the story.
 4. Write what you searched, what you dropped and what you took into `teardowns.md`. After Step 5, search again if the chosen level or style is another one.
@@ -34,7 +34,8 @@ Filter `entries` in the index by `level`, `style` and `niche` (part of the text 
 - **Type and space:** h1, h2 and body on both screens, section padding.
 - **Motion:** durations, curves, what is pinned, how it scrolls, and what happens at each of the six stops. Look at 50% to 85% first: that is the [second act](story-framework.md).
 - **Selling:** the promise on the first screen, where the button and the proof stand. `icp_inference` is a guess by the directory. Everything else was observed.
-- **Never the weight,** never the brand. Our caps hold, whatever the reference loads.
+- **Never the weight.** Our caps hold, whatever the reference loads.
+- **Never the brand, also when the user says "inspired by".** An entry gives structure, rhythm and motion. The user's own brand, words, images, footage, licensed fonts and colors stay. Never copy the reference's logo, text, images, code or exact palette. Its font names and hex values are there to understand the page, not to reuse.
 
 An entry counts as measured, with its address and its `measured_at` date as the source. It replaces a teardown in this step. It does not replace the scroll strips of the second look, below. If an entry has no `deep_teardown`, it is from an older version of the directory: use its other fields, and run `teardown.mjs` on the address for the rest.
 

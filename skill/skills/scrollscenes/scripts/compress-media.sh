@@ -52,9 +52,9 @@ size_kb() { echo "  $(basename "$1")  $(( $(wc -c < "$1") / 1024 )) KB"; }
 case "$MODE" in
   video)
     DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$IN")
-    USE_FADE=$(python3 -c "f=float('$FADE'); d=float('$DUR'); print(f if f>0 and d > 3*f else 0)")
+    USE_FADE=$(python3 -c 'import sys; f, d = map(float, sys.argv[1:]); print(f if f > 0 and d > 3*f else 0)' "$FADE" "$DUR")
     if [ "$USE_FADE" != "0" ]; then
-      OFF=$(python3 -c "print(round(float('$DUR') - 2*float('$USE_FADE'), 3))")
+      OFF=$(python3 -c 'import sys; d, f = map(float, sys.argv[1:]); print(round(d - 2*f, 3))' "$DUR" "$USE_FADE")
       FC_PRE="[0:v]split[a][b];[a]trim=start=$USE_FADE,setpts=PTS-STARTPTS,fps=24[body];[b]trim=end=$USE_FADE,setpts=PTS-STARTPTS,fps=24[head];[body][head]xfade=transition=fade:duration=$USE_FADE:offset=$OFF,"
     else
       FC_PRE="[0:v]fps=24,"

@@ -54,7 +54,7 @@ The plugin version is called with `/scrollscenes:scrollscenes`.
 ### From the zip
 
 Download it here:
-https://github.com/apwn/scrollscenes/releases/download/v0.3.0/scrollscenes-skill.zip
+https://github.com/apwn/scrollscenes/releases/download/v0.3.1/scrollscenes-skill.zip
 
 It contains one folder, `scrollscenes/`, with `SKILL.md` directly inside. Unpack it into the folder from the table above. If a `scrollscenes/` folder is already there, ask before replacing it.
 
@@ -94,3 +94,19 @@ Call the skill by name: `/scrollscenes` in Claude Code and Cursor, `$scrollscene
 - New: "Use ScrollScenes to create a landing page for my idea, brand included."
 
 What happens next: the agent confirms the mode, the one action visitors should take, your reader and your offer. It audits the brand, or makes a brand kit if there is none. It shows the story, the copy and three visual directions for approval, then builds and runs the checks. Nothing is published without approval.
+
+## 6. Directory and MCP (optional)
+
+The ScrollScenes directory, https://scrollscenes.com/directory, holds 55 measured landing pages, sorted by level, style and niche. The skill looks there first when it hunts for references. You can also name a page yourself:
+
+"Use ScrollScenes to overhaul our landing page, inspired by dir-14. Keep our own brand, words and photos."
+
+The agent takes structure, rhythm and motion from that page. It never copies its logo, text, images, code or exact palette.
+
+- **JSON, no key:** all entries at https://scrollscenes.com/directory/index.json, or one page at `https://scrollscenes.com/directory/<slug>.json`, such as `primland`
+- **MCP, optional, read only, no key:** `https://scrollscenes-directory-mcp.thomas-kanze.workers.dev/mcp`. `search_directory` finds pages by level, style, type or niche, and `get_entry` returns one full teardown by slug or `dir-NN`.
+
+Agents: ask before you add an MCP server to someone's settings. In Claude Code, connect the MCP with:
+```
+claude mcp add --transport http scrollscenes-directory https://scrollscenes-directory-mcp.thomas-kanze.workers.dev/mcp
+```

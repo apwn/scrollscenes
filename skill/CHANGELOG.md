@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.3.1 (1 January 2027)
+
+Plans from 0.3.0 still pass. A page that asks for the same thing in several places now gets a warning.
+
+### Three lessons from real projects
+- **Ask once.** The main ask stands in one clear place, with at most one quiet repeat, such as a text link in the header. This replaces the "two places to convert" and the sticky button of 0.3.0.
+- **Generated copy is checked before it ships.** Repeated template openings, measured values sold as advice ("Type ratio: 64 px desktop H1") and wrong claims ("No explicit button detected") are flagged, in a built site or in a data file.
+- **A guide for newsletters and content sites:** one specific hook, headlines that state the point, a short summary, a curator's voice, live charts with sources, and a sample under 3 phone screens that links to the full issue.
+- **New script:** `content-check.mjs` checks all three, and `qa.mjs` runs it.
+
+### Directory and security
+
+- **"Inspired by dir-NN":** name a page from the [directory](https://scrollscenes.com/directory) and the agent loads its teardown, as JSON or through the MCP server. It takes structure, rhythm and motion only. Your brand, words, images, footage, fonts and colors stay yours.
+- **Directory and MCP** are now explained in the README and the install guide. The MCP address in the reference guide was missing `/mcp`.
+- **Security:** `compress-media.sh` passes its values to Python as arguments instead of writing them into the code.
+- **Agents may read the scripts.** The line that told them not to is gone.
+
 ## 0.3.0 (1 January 2027)
 
 Pages get more ambitious, and you confirm more before anything is built. Coming from 0.2.1? Read [Moving from 0.2.1](#moving-from-021) first.

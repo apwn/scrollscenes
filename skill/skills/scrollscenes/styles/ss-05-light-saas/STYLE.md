@@ -10,13 +10,13 @@ Code-driven product story: HTML UI, SVG and CSS do all the work, with no video. 
 **What makes it immersive:** immersion comes from pacing and motion, not media. The page is one continuous story told by real HTML UI: pinned scenes, interface that assembles itself, data visualizations that move with the scroll, and kinetic type. It should feel like a product film made of the product itself.
 
 ## Structure
-1. A crisp hero in the brand palette (keep the brand's existing hero colors, even if they are dark): kinetic headline (the real value proposition), one-line subline, the real signup or scan form, and a first glimpse of the product UI in its "before" state. Sticky CTA in the header.
+1. A crisp hero in the brand palette (keep the brand's existing hero colors, even if they are dark): kinetic headline (the real value proposition), one-line subline, the real signup or scan form, and a first glimpse of the product UI in its "before" state. A quiet link to the form in the sticky header.
 2. Tension scene: the problem shown inside a UI the visitor recognizes (a search result, an inbox, a dashboard, an AI answer), with the protagonist's item missing, low or broken.
 3. Guide scene: the product enters; a card or panel assembles piece by piece (scan, setup, first result).
 4. Core-moment scene: the key product object (a mission, a report, a workflow) builds itself, with callouts pointing at real features.
 5. Transformation scene (usually the screenshot moment): a pinned scene where the UI changes state on scroll, for example a list reordering, a chart drawing, a status flipping from failing to fixed.
 6. Proof scene: real outputs, integrations, supported platforms, pricing stated exactly; charts animate on scroll. Label illustrative data as illustrative.
-7. Ending: callback to the opening UI, a short story log or replay, and the real CTA again.
+7. Ending: callback to the opening UI, and a short story log or replay. The form in the hero was the ask, so this does not ask again.
 
 ## Beats to scenes
 The structure above is already in beat order: hook, tension, guide, guide (core moment), transformation, proof, CTA and ending.
@@ -94,7 +94,7 @@ Starting motion values are in [tokens.css](tokens.css).
 - [ ] seo-copy-check passes with copy.md; llms.txt present.
 - [ ] At least one pinned transformation scene that works as the screenshot moment.
 - [ ] Any personalization is client-side only: sanitized, written with textContent, nothing sent or stored.
-- [ ] All content visible with reduced motion and with JavaScript off; sticky CTA never covers headlines on phones.
+- [ ] All content visible with reduced motion and with JavaScript off; the sticky header never covers headlines on phones.
 - [ ] Shareability: screenshot moment readable on a phone, one satisfying scroll transition, one surprise, a rewarding ending, brand visible.
 
 What a brand pass changed in this demo: [demo-notes.md](demo-notes.md).

@@ -98,17 +98,27 @@ craft-lint finds these and prints the values. Look at the page as well: a page c
 - [ ] The hero was built and reviewed alone, on all four screens of `hero-sheet.jpg`.
 - [ ] At 1280x800 the headline, lede, main action and focal point are on screen together.
 - [ ] A person who has never seen the brand can say what it is and who it is for after 3 seconds.
-- [ ] One primary action, verb plus object, with the same words everywhere. It stands in the first 900 px and again right after the climax.
+- [ ] One primary action, verb plus object, with the same words everywhere. It is asked loudly in one place, and repeated at most once as a quiet text link (content-check, `single-ask`).
 - [ ] The CTA works: the link, form and error states were tried.
 - [ ] The main objections from Step 1 are answered on the page.
 - [ ] Proof is real and sourced. Illustrative data is labelled.
 - [ ] Every weight, score or time printed on the page comes from the same quiet QA run as the verdict, with method and compression named.
+- [ ] Generated or batch-written copy: content-check has no open finding, and a person read ten of them in a row.
 - [ ] Magnific credits spent are in `qa-notes.md`, and within the cap.
+
+## Newsletters and content sites
+Details: [newsletters.md](newsletters.md).
+- [ ] It opens with one specific hook, story or quote. Not a topic label.
+- [ ] Every item headline states the takeaway. Reading only the bold text gives the whole picture.
+- [ ] 3 or 4 bullets under the opener sum it up.
+- [ ] Each item says why it matters, in a curator's voice. No hype.
+- [ ] Real pictures, and charts in live HTML or SVG: bars start at zero, source and date stand below, one currency or a sourced rate.
+- [ ] At 390 px the sample is under 3 phone screens, shows every recurring part and links to the full one (content-check, `sample-length` and `sample-link`).
 
 ## Experience and accessibility
 - [ ] Sound is off by default; no audio file downloads until the visitor turns sound on; toggle has an accessible name and state.
 - [ ] `prefers-reduced-motion: reduce`: posters instead of autoplay video, no parallax, no smooth scroll.
-- [ ] Sticky CTA visible from first paint to the footer, desktop and mobile (weight check verifies this when `--cta` is given).
+- [ ] The action is in reach from first paint to the footer, desktop and mobile, as a quiet link in the sticky header (weight check verifies this when `--cta` is given).
 - [ ] Real text, sufficient contrast over video (scrim or gradient), visible focus, keyboard access to every interaction.
 - [ ] Touch scrolling is never blocked by canvases or doodle layers.
 - [ ] Works with JavaScript off: posters and all story text in order, CTA links work.

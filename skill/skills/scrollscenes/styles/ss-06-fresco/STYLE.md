@@ -16,11 +16,11 @@ The page is a wall being painted. Each scene starts as a charcoal underdrawing a
 Ask one question before choosing it: **does this brand make something that goes from raw to finished?** A renovation, a recipe, a collection and a product all do. If nothing is being made, the sketch-to-paint idea has no meaning. Use L3 or L4 instead.
 
 ## Structure
-1. Hero: headline and CTA on plaster, readable before any wash, beside a first panel.
+1. Hero: headline on plaster, with the action as a quiet link in the header, readable before any wash, beside a first panel.
 2. Three to five painted panels. Each holds still, is painted by the scroll, and stays finished in view.
-3. A dark band for the climax: the widest panel, with the CTA on or beside it.
+3. A dark band for the climax: the widest panel, with the one CTA button on or beside it.
 4. Proof, practical details and FAQ on plain plaster, with no painting behind the text.
-5. Ending: the opening panel's subject, finished, next to the final CTA.
+5. Ending: the opening panel's subject, finished. It rewards and does not ask again.
 
 ## Beats to scenes
 - Hook: the first drawing, with the promise already readable.

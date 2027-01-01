@@ -56,4 +56,4 @@ export const AGENTS: AgentEntry[] = [
 export const REPO = 'apwn/scrollscenes';
 
 /** Built with scripts/package-skill.py. A new skill version needs a new tag here and in install.md and llms.txt. */
-export const ZIP_URL = `https://github.com/${REPO}/releases/download/v0.3.0/scrollscenes-skill.zip`;
+export const ZIP_URL = `https://github.com/${REPO}/releases/download/v0.3.1/scrollscenes-skill.zip`;

@@ -17,6 +17,7 @@ An immersive page can look amazing and still be invisible if its story only exis
 - `<html lang="...">`, viewport meta.
 - Canonical URL: `<link rel="canonical" href="https://example.com/">`. Source: https://developers.google.com/search/docs/crawling-indexing/canonicalization
 - Open Graph and Twitter/X card tags. Use the **screenshot moment** as the `og:image` (1200x630), so shared links show the frame designed to be shared.
+- Every page has its own description, written for what that page answers. Descriptions made from a pattern ("X: measured, L2, 400 KB") are flagged by `content-check.mjs`.
 
 ## 3. Structured data (JSON-LD)
 - Add JSON-LD that matches the page: `Organization` or `Person`, `WebSite`, `Product` or `SoftwareApplication` for products, `LodgingBusiness` or `Hotel` for stays, `FAQPage` only for real visible FAQs.

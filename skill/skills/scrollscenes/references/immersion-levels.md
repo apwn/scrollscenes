@@ -48,7 +48,7 @@ Level is about atmosphere and pacing, not about file types. L4 and L5 work with 
 
 ## Guardrails at every level
 - **Three seconds:** the headline and the offer are readable within 3 seconds of landing. No intro loader, no enter gate, no animation that delays the headline.
-- **Persistent CTA:** the one conversion action is visible from first paint to the footer.
+- **Persistent CTA, asked once:** the one conversion action is in reach from first paint to the footer, as one loud ask and at most one quiet link in the sticky header.
 - **Reduced motion:** with `prefers-reduced-motion: reduce`, all content shows in its final state.
 - **No scroll-jacking:** never intercept the wheel or touch. Pin with `position: sticky`.
 - **Sound** is off and not downloaded until the visitor asks for it.

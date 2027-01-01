@@ -97,9 +97,9 @@ Six beats. Small pages can merge beats; long pages can split one beat into two s
 | 3. Guide | Introduce the product, place or person as the thing that helps | Curiosity, trust | 35-50% |
 | 4. Transformation | The turn: show the change happening, ideally with the signature move | Delight, surprise | 50-75% (often the screenshot moment) |
 | 5. Proof | Evidence it is real: product details, rooms, real issues, real projects, numbers you can back up | Belief | 75-90% |
-| 6. CTA | Ask for the one action, with the rewarding ending beside it | "I'll do it" | Last screens, and the sticky CTA throughout |
+| 6. CTA | Ask for the one action, with the rewarding ending beside it | "I'll do it" | One place: the hero, or right after the peak. A quiet link in the header throughout |
 
-The CTA is also present from the first screen as a sticky button. The story earns the click; the sticky button makes sure the click is always possible. It has two fixed places besides: the first screen, and right after the peak. See [copywriting.md](copywriting.md), "Two conversion anchors".
+**The page asks once.** The story earns the click in one clear place, and a quiet text link in the sticky header makes sure the click is always possible. No second button in the hero, the finale or the FAQ. Which place to choose: [copywriting.md](copywriting.md), "One ask, one quiet repeat". When the ask stands earlier, the ending gives its reward without asking again.
 
 ### The second act
 **The page has to perform again after the middle.** The usual failure: everything theatrical happens in the opening pin, and from 40% down the page explains in stacked cards. Good pages do not stop there: of 55 measured pages in the directory, 46 still have animations running between 40% and 100% of the scroll.
@@ -142,10 +142,10 @@ Each style's own beat mapping is in its folder: `styles/ss-NN-name/STYLE.md`, se
 - [ ] The thread appears in the hero, at the turn and at the end, changed each time.
 - [ ] The signature move sits on the turn.
 - [ ] Second act: on most of the way from 50% to 85% something is held, changes or can be used. L1 and L2: two live demos in the middle third.
-- [ ] Two conversion anchors: the main action in the first 900 px, and again right after the peak of the second or third act.
+- [ ] One loud ask, in the hero or right after the peak, and at most one quiet text link that repeats it.
 - [ ] L2 to L5: one centerpiece with 3 to 5 transformations, the same in story.md and design-plan.md.
 - [ ] One of the three directions is L2, and each says why its level fits, by conversion and readability.
 - [ ] No stack of explanatory sections: with the text removed, the page still shows what happens.
 - [ ] The stakes are clear on the first screen.
 - [ ] The screenshot moment is identified by scene and looks good as a phone-size still.
-- [ ] The ending calls back to the opening and sits next to the final CTA.
+- [ ] The ending calls back to the opening. It sits next to the ask if the ask is there, and asks nothing otherwise.

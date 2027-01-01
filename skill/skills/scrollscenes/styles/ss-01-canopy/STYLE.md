@@ -8,11 +8,11 @@ Nature and hospitality cinematic: full-screen landscapes, scroll chapters, ambie
 **Best for:** lodges, hotels, travel, retreats, restaurants, physical products tied to a place, anything sold through atmosphere.
 
 ## Structure
-1. Full-bleed hero: poster, then muted looping video; wordmark, one-line promise, scroll cue; sticky CTA and sound toggle in the header.
+1. Full-bleed hero: poster, then muted looping video; wordmark, one-line promise, scroll cue; a quiet booking link and the sound toggle in the sticky header.
 2. Three to five scroll chapters, each a pinned or tall scene with its own background loop and a short headline plus subline.
 3. Foreground parallax layers (leaves, mist, particles) for depth, low priority, never over text.
 4. Proof section: rooms, products or experiences as stills with short descriptions.
-5. Final CTA scene over the closing visual, with the rewarding ending.
+5. The booking scene, the one loud ask, over the closing visual, with the rewarding ending.
 
 ## Beats to scenes
 - Hook: full-screen landscape video with a one-line promise.
@@ -20,7 +20,7 @@ Nature and hospitality cinematic: full-screen landscapes, scroll chapters, ambie
 - Guide: the place introduces itself through chapters (for a lodge: canopy, river, night).
 - Transformation: the mood shifts scene by scene, for example day into firefly night. Good place for the screenshot moment.
 - Proof: rooms, experiences, real details (stills with short descriptions).
-- CTA: final booking scene plus sticky "Book" button.
+- CTA: the final booking scene, plus a quiet "Book" link in the sticky header.
 
 ## Signature touches
 Ideas to start from. Step 5 still asks for ONE signature move that only this brand could own.

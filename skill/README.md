@@ -2,7 +2,7 @@
 
 A free Agent Skill that helps coding agents build **landing pages that tell a story as you scroll**. Pages start from your real brand, have one moment worth screenshotting, and still sell, load fast on phones and stay readable for Google and AI search.
 
-Version 0.3.0 · [Changelog](CHANGELOG.md) · [scrollscenes.com](https://scrollscenes.com) · [@ThomasKanze on X](https://x.com/ThomasKanze) announces new styles
+Version 0.3.1 · [Changelog](CHANGELOG.md) · [scrollscenes.com](https://scrollscenes.com) · [@ThomasKanze on X](https://x.com/ThomasKanze) announces new styles
 
 **Coming from 0.2.1?** `plan-check.mjs` now needs a `- Brand status:` line in `brand.md`, and a few other things. See [Moving from 0.2.1](CHANGELOG.md#moving-from-021).
 
@@ -55,6 +55,21 @@ The zip, folders and checks are in [install.md](install.md).
 ## Use
 "Use ScrollScenes to polish our hero", or "Use ScrollScenes to create a landing page for my newsletter".
 
+## Directory and MCP
+The [ScrollScenes directory](https://scrollscenes.com/directory) holds 55 measured landing pages, sorted by level, style and niche. The skill looks there first when it hunts for references. You can also name a page yourself:
+
+> Use ScrollScenes to overhaul our landing page, inspired by dir-14. Keep our own brand, words and photos.
+
+The agent takes structure, rhythm and motion from that page. It never copies its logo, text, images, code or exact palette.
+
+- **JSON, no key:** [all entries](https://scrollscenes.com/directory/index.json), or one page at `https://scrollscenes.com/directory/<slug>.json`, such as [primland.json](https://scrollscenes.com/directory/primland.json)
+- **MCP, optional, read only, no key:** `https://scrollscenes-directory-mcp.thomas-kanze.workers.dev/mcp`. `search_directory` finds pages by level, style, type or niche, and `get_entry` returns one full teardown by slug or `dir-NN`.
+
+In Claude Code, connect the MCP with:
+```
+claude mcp add --transport http scrollscenes-directory https://scrollscenes-directory-mcp.thomas-kanze.workers.dev/mcp
+```
+
 ## Requirements
 - Node.js 18+ and Playwright (`npm i -D playwright`) for all `.mjs` scripts
 - ffmpeg for `record.mjs` and `compress-media.sh` (which also needs bash and python3)
@@ -72,7 +87,8 @@ skills/scrollscenes/
 │   ├── brand-audit.md            reading a brand, or the brand kit when there is none
 │   ├── reference-teardowns.md    how to hunt and measure, plus saved teardowns
 │   ├── story-framework.md        story core, centerpiece, spine, thread, beats
-│   ├── copywriting.md            one idea per scene, voice, CTA wording
+│   ├── copywriting.md            one idea per scene, voice, one ask, CTA wording
+│   ├── newsletters.md            newsletters and content sites: hook, headlines, charts, the sample
 │   ├── immersion-levels.md       L1-L5, guardrails, the budget table
 │   ├── design-plan.md            three directions, then the plan to review before any code
 │   ├── anti-slop.md              generic-design tells and the craft floor
@@ -102,6 +118,7 @@ skills/scrollscenes/
 │   ├── compress-media.sh
 │   ├── qa.mjs                    runs the checks below, one gate line
 │   ├── weight-check.mjs, inp-check.mjs, seo-copy-check.mjs, visual-qa.mjs, craft-lint.mjs, brand-match.mjs, kept-check.mjs, anti-slop-check.mjs
+│   ├── content-check.mjs         one ask, no template copy, compact samples. Also reads a data file before it ships
 │   ├── ambition-check.mjs        climax against hero, every section on a phone, and the second act
 │   ├── lock-check.py, product-check.mjs   generated art: alignment, and the same product everywhere
 │   ├── motion-sheet.mjs          dense frames of the scroll, to judge timing

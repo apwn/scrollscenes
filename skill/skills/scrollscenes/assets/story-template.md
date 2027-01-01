@@ -13,7 +13,8 @@
 - Second act: <between 50% and 85% of the scroll: what is held, changes or can be used there, on the phone first, then on the desktop. L1 and L2: the two live demos>
 - Travelling thread: <one object, person or record from the hero. How it looks at the start, at the turn, at the end>
 - Screenshot moment: <scene and scroll position. Exactly what is on screen, including the headline>
-- Ending: <the callback, unlock or personal touch beside the final CTA>
+- Ending: <the callback, unlock or personal touch at the end, beside the ask if it stands there>
+- The ask: <the one place of the button or form: in the hero, or right after the peak. And its one quiet repeat, such as a text link in the header>
 
 ## Six questions
 Answer these before anyone sees the copy. An answer nobody can find on the page does not count, so put the exact line from `copy.md` in the last column.

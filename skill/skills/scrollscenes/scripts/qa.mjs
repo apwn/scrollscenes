@@ -16,7 +16,7 @@
 //                     --before as WARN, and lists files and text that changed (needs --before)
 //   --style <SS-NN>   for the craft lint. Without it, the style named first in design-plan.md is used
 //   --demo            unpublished page: noindex is allowed, canonical is only a warning
-//   --only <a,b>      run some of: weight, inp, seo, visual, craft, brand, kept, slop, ambition
+//   --only <a,b>      run some of: weight, inp, seo, visual, craft, brand, kept, slop, content, ambition
 //
 // A folder is served locally with gzip while the checks run. A full run takes 2 to 5 minutes, longer
 // in polish mode, which also checks the old page. Run it in the background on a slow machine.
@@ -51,7 +51,7 @@ import { serve } from './lib/serve.mjs';
 
 const { pos, opts } = parse(import.meta.url, { values: ['--level', '--cta', '--out', '--project', '--brand', '--copy', '--before', '--mode', '--style', '--only'], flags: ['--demo'], min: 1 });
 const here = path.dirname(fileURLToPath(import.meta.url)), out = path.resolve(opts.out || 'qa'), project = opts.project || 'scrollscenes';
-const all = ['weight', 'inp', 'seo', 'visual', 'craft', 'brand', 'kept', 'slop', 'ambition'], only = opts.only ? opts.only.split(',') : all, mode = (opts.mode || '').toLowerCase(), changes = ['polish', 'upgrade', 'overhaul'].includes(mode);
+const all = ['weight', 'inp', 'seo', 'visual', 'craft', 'brand', 'kept', 'slop', 'content', 'ambition'], only = opts.only ? opts.only.split(',') : all, mode = (opts.mode || '').toLowerCase(), changes = ['polish', 'upgrade', 'overhaul'].includes(mode);
 const hasPage = d => fs.existsSync(d) && fs.readdirSync(d).some(f => /\.html?$/i.test(f)), beside = path.join(path.dirname(path.resolve(project)), 'before');
 if (!opts.before && changes && hasPage(beside)) { opts.before = path.relative(process.cwd(), beside) || '.'; console.log('Old page: ' + opts.before); }
 if (only.some(x => !all.includes(x))) fatal('--only accepts ' + all.join(', '));
@@ -96,6 +96,7 @@ const rest = [
   only.includes('brand') && brand && (() => run('brand', 'brand-match.mjs', [url, '--brand', brand, '--out', out, ...(before ? ['--before', before] : [])])),
   only.includes('kept') && opts.before && mode !== 'new' && (() => run('kept', 'kept-check.mjs', [pos[0], '--before', opts.before, ...(fs.existsSync(project) ? ['--reasons', project] : [])])),
   only.includes('slop') && (() => run('slop', 'anti-slop-check.mjs', [url, ...(brand ? ['--brand', brand] : [])])),
+  only.includes('content') && (() => run('content', 'content-check.mjs', [pos[0], ...cta])),
 ].filter(Boolean);
 await Promise.all([0, 1].map(async () => { for (let j; (j = rest.shift());) suites.push(await j()); }));
 
@@ -108,6 +109,7 @@ if (mode === 'polish') {
   if (only.includes('visual')) jobs.push(() => run('visual', 'visual-qa.mjs', [before, '--out', dir, ...cta], dir));
   if (only.includes('seo')) jobs.push(() => run('seo', 'seo-copy-check.mjs', [before, ...(opts.demo ? ['--demo'] : [])], dir));
   if (only.includes('craft')) jobs.push(() => run('craft', ...craft(before), dir));
+  if (only.includes('content')) jobs.push(() => run('content', 'content-check.mjs', [opts.before, ...cta], dir));
   for (const j of jobs) old.push(await j());
   for (const s of suites) for (const c of s.checks) {
     const was = old.find(o => o.id === s.id)?.checks.find(o => o.name === c.name);

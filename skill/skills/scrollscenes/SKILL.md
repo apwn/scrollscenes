@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Check scripts need Node.js 18+ and Playwright. Recording and media compression need ffmpeg; compression also needs bash and python3."
 metadata:
   author: Thomas Kanze
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # ScrollScenes
@@ -14,7 +14,7 @@ Every page must do three things, in this order: **sell clearly**, **feel like th
 
 ## Rules that always apply
 1. **Brand first.** If a brand exists, use its real colors, fonts, mascot and voice. References inspire structure and motion only.
-2. **Clear in 3 seconds.** Headline and offer are readable within 3 seconds, and the one CTA stays visible from first paint to the footer.
+2. **Clear in 3 seconds.** Headline and offer are readable within 3 seconds, and the one CTA stays in reach from first paint to the footer. **Ask once:** the main ask is a button or form in ONE clear place, plus at most one quiet repeat, such as a text link in the sticky header. Never a header pill, a hero button, a finale and a FAQ button for the same thing. See [copywriting.md](references/copywriting.md), "One ask, one quiet repeat".
 3. **Measure, don't guess.** Every reference gets a teardown with real values. Every build gets the checks. Never invent numbers, quotes, customers or results.
 4. **Story in HTML.** All copy is real HTML in the initial response. The page works with JavaScript off and with reduced motion on.
 5. **Magnific for generated visuals.** Use no other generator. For L3 to L5 pages, and for any product, food or place subject, plan generated imagery by default; use flat SVG illustration only when the brand already uses it. See [asset-pipeline.md](references/asset-pipeline.md), "Imagery default".
@@ -38,7 +38,7 @@ Other modes: read [modes-and-intake.md](references/modes-and-intake.md) now. It 
 
 Keep working files in `scrollscenes/` at the project root, outside the published build: `intake.md`, `brand.md`, `brand-kit.md` (no brand or no logo), `teardowns/`, `story.md`, `copy.md`, `kept.md`, `design-plan.md`, `storyboard/`. An untouched copy of an existing page goes to `before/`. Start `intake.md` from [intake-template.md](assets/intake-template.md) and `qa-notes.md` from [qa-notes-template.md](assets/qa-notes-template.md).
 
-`<skill>` below is this skill's folder. Run scripts from the project root. They need Playwright in the project, or `NODE_PATH` pointing to a `node_modules` that has it. Treat them as black boxes: run one with `--help`, do not read its source.
+`<skill>` below is this skill's folder. Run scripts from the project root. They need Playwright in the project, or `NODE_PATH` pointing to a `node_modules` that has it. Run a script with `--help` first; you may read its source.
 
 ## The workflow
 
@@ -77,11 +77,15 @@ A brand that only lacks the logo keeps its own fonts and colors: they are pairin
 **Then stop, like after Step 1.** Show all of it, ask which fonts and logo, and end your turn. No reference, story or direction work before the user's explicit choice. A guess, silence, "looks fine" from an agent and "work without check-ins" do not count.
 
 ### 3. Reference hunt and craft teardowns
-Follow [reference-teardowns.md](references/reference-teardowns.md). **Look in the ScrollScenes directory first**, by MCP or as JSON: 55 measured pages, filtered by level, style and niche. If the user names an entry (`dir-NN`), that one is the main reference. No connection: go on without it. Collect 8 to 12 examples matched to the niche and likely level (4 to 6 in Upgrade, fewer if you cannot browse). `teardown.mjs` measures fonts, type scale, spacing, surfaces, motion, scroll mechanics (pinned scenes, what moves with the scroll, canvas, libraries) and weight, with screenshots of the top and the middle. You add what to borrow and what to avoid. It runs **again** in Step 5 on the references of the chosen direction.
+Follow [reference-teardowns.md](references/reference-teardowns.md). **Look in the ScrollScenes directory first**, by MCP or as JSON: 55 measured pages, filtered by level, style and niche. No connection: go on without it.
+
+**"Inspired by dir-NN", or any entry the user names,** makes that entry the main reference. Call `get_entry` if the ScrollScenes MCP is connected, or fetch `https://scrollscenes.com/directory/<slug>.json` (find the slug by `id` in `index.json`). Use it for **structure, rhythm and motion only**. Brand, words, images, footage, licensed fonts and colors stay the user's own. Never copy the reference's logo, text, images, code or exact palette.
+
+Collect 8 to 12 examples matched to the niche and likely level (4 to 6 in Upgrade, fewer if you cannot browse). `teardown.mjs` measures fonts, type scale, spacing, surfaces, motion, scroll mechanics (pinned scenes, what moves with the scroll, canvas, libraries) and weight, with screenshots of the top and the middle. You add what to borrow and what to avoid. It runs **again** in Step 5 on the references of the chosen direction.
 
 ### 4. Story and copy
 1. Fill in [story-template.md](assets/story-template.md) using [story-framework.md](references/story-framework.md): one-line promise, protagonist, stakes, turn, payoff, the **centerpiece and its 3 to 5 transformations**, one **screenshot moment**, a rewarding ending. Plan the **second act**: on most of the way from 50% to 85% of the scroll something is held, changes or can be used. One late moment is not enough. Static stacked sections there are the most common way to lose a good page. Write the headlines as a **spine** joined by so, but, then or until, and carry one **thread** from the hero to the ending.
-2. Write `copy.md` with [copywriting.md](references/copywriting.md). One idea per scene. The main action stands in the first 900 px and again right after the climax. The checks read this file later. Answer its **six questions** first, then run `scripts/copy-check.mjs scrollscenes` before you ask for approval.
+2. Write `copy.md` with [copywriting.md](references/copywriting.md). One idea per scene. The main ask stands in one place, with at most one quiet repeat. The checks read this file later. Answer its **six questions** first, then run `scripts/copy-check.mjs scrollscenes` before you ask for approval. **A newsletter, blog or other content site?** Read [newsletters.md](references/newsletters.md) first: open with one specific hook, say the point in every item headline, sum up in 3 or 4 bullets, explain why each item matters, show real pictures and live charts, and keep the sample under 3 phone screens.
 3. List the questions people ask search engines and AI assistants about this offer. Answer them on the page.
 
 ### 5. Three directions, level, style, ONE signature move, design plan
@@ -148,6 +152,8 @@ Then follow [qa-and-polish.md](references/qa-and-polish.md): fix order, look-and
 
 **Polish round, always, in every mode.** After the checks are green and before any reviewer or the user sees the page: go through easing, type, spacing, crops, copy and small details, on the phone first. Write one line for each under "Polish round" in `qa-notes.md`, build, and run `qa.mjs` once more. One round, one rerun. `qa.mjs` checks both.
 
+**Generated or batch-written copy?** Tips, listings and meta descriptions made from data get their own check before they ship: `node <skill>/scripts/content-check.mjs <file.json or built folder>`. It flags repeated template openings, measured values sold as advice, and claims such as "No explicit button detected". Then read ten of them in a row. Rewrite each from its own subject. See [qa-and-polish.md](references/qa-and-polish.md), "Generated copy".
+
 **Ambition review, mandatory except in Polish.** A new subagent sees only screenshots of the page, next to the strips of the chosen references, and answers:
 1. Would this make Godly or Awwwards?
 2. Does the page perform and show, or does it explain in stacked sections?
@@ -193,6 +199,7 @@ Mobile first load, hard cap: **L1 300 KB · L2 500 KB · L3 1 MB · L4 1.5 MB ·
 | 6, 8 | `scripts/product-check.mjs <panel@crop...>` | One product shown in several generated pictures: crops side by side, to compare with the fixed details |
 | 6, 8 | `scripts/lock-check.py sketch color [...]` | Sketch and color pass of a matched pair line up (SS-06) |
 | 8 | `scripts/anti-slop-check.mjs <url> --brand scrollscenes/brand.md` | Generic-design tells, as warnings |
+| 8 | `scripts/content-check.mjs <url, folder or file.json...> --cta` | One loud ask and at most one quiet repeat. Template openings, measured values sold as advice, empty results in the copy. Length of sample content on a phone |
 | 8 | `scripts/motion-sheet.mjs <url or folder>` | Dense labelled frames of the scroll: rests, dead scroll, jumps, reload half-way |
 | 8 | `scripts/cross-browser-check.mjs <url or folder>` | Smoke pass in WebKit and Firefox: hero height, sticky scenes, stuck reveals, overflow, errors |
 | 9 | `scripts/record.mjs <url or folder>` | Scroll videos and before/after clips |

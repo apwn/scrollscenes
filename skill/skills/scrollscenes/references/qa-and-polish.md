@@ -31,10 +31,10 @@ Fix what is wrong with exact values and run it again. Go on only when no check f
 ```bash
 node <skill>/scripts/qa.mjs dist --level L3 --cta "Book your stay" --project scrollscenes
 ```
-A run takes 2 to 5 minutes, so start it in the background. `qa.mjs` serves a folder itself, or takes a URL. It runs weight-check, inp-check, seo-copy-check, visual-qa, craft-lint, brand-match, kept-check, anti-slop-check and, at L2 to L5, ambition-check, and ends with a tier count and one line: `GATE: PASS` or `GATE: FAIL`. Everything lands in `qa/`: `report.md`, one text and JSON file per check, and the screenshots. Useful options:
+A run takes 2 to 5 minutes, so start it in the background. `qa.mjs` serves a folder itself, or takes a URL. It runs weight-check, inp-check, seo-copy-check, visual-qa, craft-lint, brand-match, kept-check, anti-slop-check, content-check and, at L2 to L5, ambition-check, and ends with a tier count and one line: `GATE: PASS` or `GATE: FAIL`. Everything lands in `qa/`: `report.md`, one text and JSON file per check, and the screenshots. Useful options:
 - `--before <old page>` adds a before/after image and runs kept-check, which fails when a link, form field, heading or tracking tag is gone without a reason in `kept.md`. A `before/` folder next to `scrollscenes/` is found by itself when `--mode` is given. In Polish mode it is required, together with `--mode polish`: faults the page already had become warnings, and the added weight is limited.
 - `--demo` for a page that is not public yet: domain-related checks become warnings.
-- `--only visual` (or `weight,inp,seo,visual,craft,brand,kept,slop,ambition`) to repeat one check while fixing.
+- `--only visual` (or `weight,inp,seo,visual,craft,brand,kept,slop,content,ambition`) to repeat one check while fixing.
 
 ### Three tiers
 
@@ -66,6 +66,7 @@ What is in each tier:
 | brand | Display font and accent color that are not the brand's | Body font, other colors, radii, button color, name in the header | |
 | kept | A link, field, form action, heading or tracking tag gone without a reason | No old page given in Polish, Upgrade or Overhaul | What went on purpose |
 | slop | Placeholder copy | Every other tell in [anti-slop.md](anti-slop.md) | |
+| content | An empty result or an unsupported claim in the copy ("No explicit button detected", "undefined px") | The main ask is loud in more than one place, or repeated quietly more than once. Repeated template openings, one description on two pages, measured values sold as advice. A sample over 3 phone screens, or without a link to the full one | No main action found. A sample that holds a scene |
 | ambition | L2 to L5: **the climax falls back to a flat drawing**, **a section loses its scene on a phone**, **the climax is weaker than the hero**. The recorded verdict is FAIL, or a PASS that does not hold. See section 4b | No verdict, or a PASS without its first three answers. More credits spent than the cap allows | Credits spent are not logged. A picture stretched more than 3 times on a phone |
 | review | The polish round is missing or half filled in although a review is written down. At every level: clarity, simplicity, visual enough or mobile first is FAIL, missing or without a picture, in the ambition review or, in Polish, in the fresh review | No polish round yet, or no full run before it or after it. In Polish: no score yet | The fresh review is not in `qa-notes.md` |
 
@@ -116,6 +117,25 @@ On a busy machine, LCP and the performance score are unreliable. Repeat them lat
 **The LCP in `weight-check.mjs` is not a phone.** It is a local load without throttling. One page showed 336 ms there and about 2,900 ms in Lighthouse mobile. From L2, run Lighthouse mobile **three times** (it slows the network and the processor down), report all three and the middle one, and stay under 2.5 s with the middle one. Name the version: 12.8.2 gave that page 2,900 to 3,200 ms, and 13.9.1 gave it about 800 ms in two runs, because they calculate a text LCP differently. All of these are calculated from a fast load, not timed on a slow one. For a timed value add `--throttling-method=devtools`. Compare only runs of the same version on the same server.
 
 **LCP late although the picture is small?** First look which element it is. If it is the headline or a paragraph, something else is downloaded or done before the first paint, often the other plates of a pinned stage. If it is the picture, open the LCP breakdown. "Render delay" means the picture was there and not painted: a hero hidden until a script runs, a big stylesheet, or the other plates of a pinned scene decoding first. "Load delay" means the phone's picture was not preloaded. Fixes: [asset-pipeline.md](asset-pipeline.md), "The hero picture must be painted at once" and "When the headline is the LCP".
+
+### Generated copy
+Tips, listings, summaries and meta descriptions written in one batch, by a script or a model, pass every other check and still read like a form. In one directory of landing pages, 35 entries got the same three "tips": the H1 size, the number of sticky elements, and a list of the buttons. Some said "No explicit button detected". One gave an H1 size for a page without an H1.
+
+Check the batch **before** it is published, and the built site after:
+```bash
+node <skill>/scripts/content-check.mjs data/entries.json --fields tips,description
+node <skill>/scripts/content-check.mjs dist --cta "Book your stay"
+```
+
+| It flags | Write instead |
+|---|---|
+| **The same opening again and again:** "Type ratio: ...", "Discover the best ..." | A line that could stand on this one page only |
+| **A measurement sold as advice:** "Scroll mechanics: Native browser scroll with 2 sticky elements" | What to do, and why it works there: "Keep the order box in view while the photos scroll past, so the price is never a search" |
+| **An empty result:** "No explicit button detected" | Look at the page and say what is true, or leave the line out |
+| **A claim the data does not hold:** an H1 size where none was measured, or another size | The real value, or no value |
+| **One description on several pages** | What this page answers |
+
+The script finds patterns, not dull writing. Read ten entries in a row, aloud: if you can guess the next one, rewrite them. Fix the source or the prompt too, or the next batch brings it back.
 
 ### Numbers you publish
 A page that prints its own weight, score or load time makes a claim that anyone can check.
@@ -353,7 +373,8 @@ No subagent? Do it yourself as in the fresh review, with the reference strips op
 - Every top objection from Step 1 has an answer on the page, close to where it comes up.
 - Proof stands next to the claim it supports, and it is real. No proof yet? Show the product, say it is new, or explain how it works. Never invent proof.
 - Try the form: empty, wrong input, success, failed sending, keyboard only. The five states are in [build-recipes.md](build-recipes.md). The script only tries it empty.
-- Nothing competes with the CTA in the last screen.
+- The page asks loudly in one place, with at most one quiet text link besides ([copywriting.md](copywriting.md), "One ask, one quiet repeat").
+- Nothing competes with that one place on its screen.
 
 ## 6. Interface basics
 - Controls answer hover, press and focus as in [interface-feel.md](interface-feel.md). Focus is visible on every control, and a sticky bar never covers the focused element (`scroll-padding`).

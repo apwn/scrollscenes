@@ -1,6 +1,6 @@
 # Polish mode on one page
 
-For one hero, section or set of small interactions. Read this file, [motion-rules.md](motion-rules.md) and the "Three tiers", "Look and fix" and "Fresh review" parts of [qa-and-polish.md](qa-and-polish.md). Skip the other references unless something here points to them.
+For one hero, section or set of small interactions. Read this file, [motion-rules.md](motion-rules.md) and the "Three tiers", "Look and fix", "Polish round", "The three scores of every review" and "Fresh review" parts of [qa-and-polish.md](qa-and-polish.md). Skip the other references unless something here points to them.
 
 ## 1. Fix the scope (Step 0)
 - Keep an untouched copy of the page in `before/`, outside `scrollscenes/`, so you can compare folders at any time.
@@ -39,11 +39,12 @@ Removing is often the best improvement. The signature move is small here: one th
 
 ## 4. Build (Step 7)
 - Simple reveals use CSS `view()` as in [motion-rules.md](motion-rules.md), unless the page already has its own reveal: then fix or reuse that one.
+- Get the change right at 390 px first, then on the desktop. New CSS has the phone as its base and `min-width` for more, unless the page's stylesheet works the other way round: then follow the page.
 - Use the page's class names, variables, units and file structure. No new library, no new font.
 - Do not change words, metadata, structured data or sections outside the scope, even if they are wrong. Write them down instead.
 - A short label for a new control is allowed if it is inside the scope. Report it as a text change. Reusing words that are already there is better.
 - Class names in the HTML outside the scope stay, even if your change leaves them without a job. Report them.
-- Every control in the scope gets hover, press, focus and disabled states.
+- Every control in the scope gets hover, press, focus and disabled states, as in [interface-feel.md](interface-feel.md).
 - An entrance on something the visitor can also control must be interruptible: `transition` with `@starting-style`, not keyframes.
 
 ## 5. Check (Step 8)
@@ -56,7 +57,8 @@ If the hero is in scope, run the hero checkpoint first: `node <skill>/scripts/vi
 - At most 100 KB more on the mobile first load.
 - **Operate what you changed** by hand or with a short Playwright script: mouse, touch, keyboard, twice quickly, reduced motion, no JavaScript. Take a picture of every state. The checks only see the first one.
 - Look at the images and do one look-and-fix round on the changed part.
-- Fresh review, two questions, on the before/after pictures only: is anything in the changed part without a job, and what did the old version do better? Write the answers in `scrollscenes/qa-notes.md`.
+- **Polish round, here too,** before the fresh review: easing, type, spacing, crops, copy and small details of the changed part, on the phone first. Copy only if words are in the scope. An area that is outside the scope gets "nothing to change, outside the scope". Write one line for each under "Polish round" in `qa-notes.md`, then run the command above once more in full.
+- Fresh review, two questions, on the before/after pictures only: is anything in the changed part without a job, and what did the old version do better? Then the three scores of every review, for the changed part, each PASS or FAIL with the picture named, the phone looked at first: **Clarity** (after 5 seconds a first-time visitor can say the offer, who it is for and the CTA; if the hero is not in scope, what this part is for), **Simplicity** (one idea per section, nothing extra), **Visual enough** (as visual as the level promises, no text wall). Last the phone verdict, **Mobile first**: the changed part works as designed at 390 px, with a picture of the phone. Write the answers under "Fresh review" in `scrollscenes/qa-notes.md`. `qa.mjs` fails on a line that is FAIL, missing or without a picture.
 - Uniqueness, one question: does the changed part feel made for this brand, and does it still belong to the page around it?
 
 ## 6. Hand over

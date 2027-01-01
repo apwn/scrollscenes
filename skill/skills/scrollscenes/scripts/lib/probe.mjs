@@ -81,11 +81,62 @@ export function collect() {
   };
 }
 
+/** Runs before the page's own code: remembers which kind of drawing each canvas asked for. */
+export function watchCanvas() {
+  const kinds = (window.__ssCanvas = new Set());
+  for (const C of [window.HTMLCanvasElement, window.OffscreenCanvas]) { const old = C?.prototype.getContext; if (old) C.prototype.getContext = function (kind, ...rest) { const c = old.call(this, kind, ...rest); if (c) kinds.add(String(kind)); return c; }; }
+}
+
+/** Runs in the page, at several scroll positions: notes the scroll-dependent styles of every element that has some. */
+export function sampleScroll() {
+  const log = (window.__ssScroll ??= new Map()), name = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : e.classList[0] ? '.' + e.classList[0] : '');
+  for (const e of document.querySelectorAll('body *')) {
+    if (e.closest('svg') && e.tagName !== 'svg') continue; const s = getComputedStyle(e);
+    if (s.transform === 'none' && s.clipPath === 'none' && s.opacity === '1' && !log.has(e)) continue;
+    const row = log.get(e) || log.set(e, { name: name(e), transform: new Set(), 'clip-path': new Set(), opacity: new Set() }).get(e);
+    row.transform.add(s.transform); row['clip-path'].add(s.clipPath); row.opacity.add(s.opacity);
+  }
+}
+
+/** Runs in the page, after the scroll: the full type scale, the spacing rhythm, the timing and what the scroll drives. */
+export function mechanics() {
+  const vh = innerHeight, px = v => parseFloat(v) || 0, name = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : e.classList[0] ? '.' + e.classList[0] : '');
+  const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden'; };
+  const split = v => (v || '').split(/,(?![^(]*\))/).map(x => x.trim()), els = [...document.querySelectorAll('body *')].filter(e => !e.closest('script, style, noscript, template')), seen = els.filter(e => vis(e) && !(e.closest('svg') && e.tagName !== 'svg'));
+  const tally = {}, count = (k, v, n = 1) => { (tally[k] ??= {})[v] = (tally[k][v] || 0) + n; }, top = (k, n) => Object.entries(tally[k] || {}).sort((a, b) => b[1] - a[1]).slice(0, n).map(([value, weight]) => ({ value, weight }));
+  const styles = {};
+  for (const e of seen) {
+    const s = getComputedStyle(e), own = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join('');
+    if (own.length > 1) { const family = s.fontFamily.split(',')[0].replace(/["']/g, ''), em = s.letterSpacing === 'normal' ? 0 : px(s.letterSpacing) / px(s.fontSize), lh = s.lineHeight === 'normal' ? null : +(px(s.lineHeight) / px(s.fontSize)).toFixed(2); const k = [family, s.fontSize, s.fontWeight, lh].join('|'), row = (styles[k] ??= { family, size: s.fontSize, weight: s.fontWeight, lineHeight: lh, letterSpacingEm: +em.toFixed(3), uppercase: s.textTransform === 'uppercase', mono: /mono|menlo|consolas|courier/i.test(s.fontFamily.split(',')[0]), chars: 0, on: name(e), text: own.slice(0, 40) }); row.chars += own.length; }
+    for (const p of ['paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight', 'marginTop', 'marginBottom']) { const v = Math.round(px(s[p])); if (v >= 4 && v <= 400) count('spacing', v + 'px'); }
+    if (/flex|grid/.test(s.display) && e.children.length > 1) for (const p of ['rowGap', 'columnGap']) { const v = Math.round(px(s[p])); if (v >= 4) count('spacing', v + 'px'); }
+    const d = split(s.transitionDuration), f = split(s.transitionTimingFunction); split(s.transitionProperty).forEach((p, i) => { const t = d[i % d.length]; if (t && t !== '0s') { count('durations', t); count('easings', f[i % f.length]); } });
+    if (s.animationName !== 'none') { const ad = split(s.animationDuration), af = split(s.animationTimingFunction); split(s.animationName).forEach((n, i) => { count('animationDurations', `${n} ${ad[i % ad.length]}`); count('easings', af[i % af.length]); }); }
+  }
+  const pinned = els.filter(e => getComputedStyle(e).position === 'sticky' && vis(e)).map(e => { const r = e.getBoundingClientRect(), p = e.parentElement.getBoundingClientRect(); return { name: name(e), top: getComputedStyle(e).top, height: +(r.height / vh).toFixed(2), runway: +(Math.max(0, p.height - r.height) / vh).toFixed(1) }; }).sort((a, b) => b.height * b.runway - a.height * a.runway);
+  const moved = [...(window.__ssScroll?.values() || [])].map(r => ({ name: r.name, changes: ['transform', 'clip-path', 'opacity'].filter(k => r[k].size > 2) })).filter(r => r.changes.length), by = {};
+  for (const m of moved) for (const c of m.changes) by[c] = (by[c] || 0) + 1;
+  const timelines = document.getAnimations().filter(a => a.timeline && !(a.timeline instanceof DocumentTimeline)), src = [...document.scripts].map(s => s.src).join(' '), root = document.documentElement, has = (id, ...tests) => tests.some(t => { try { return !!t(); } catch { return false; } }) && id;
+  return {
+    screens: +(root.scrollHeight / vh).toFixed(1), overflowX: root.scrollWidth > root.clientWidth + 1,
+    typeScale: Object.values(styles).sort((a, b) => px(b.size) - px(a.size) || b.chars - a.chars).filter((r, i, a) => i < 6 || r.chars > 60 || a.length < 16).slice(0, 18), mono: Object.values(styles).filter(r => r.mono).sort((a, b) => b.chars - a.chars)[0] || null,
+    spacing: top('spacing', 12), durations: top('durations', 8), easings: top('easings', 8), animationDurations: top('animationDurations', 8),
+    scroll: {
+      pinned: pinned.slice(0, 10), fixed: els.filter(e => getComputedStyle(e).position === 'fixed' && vis(e)).slice(0, 8).map(name),
+      driven: by, drivenElements: moved.slice(0, 16), cssTimelines: timelines.length,
+      gsapPins: document.querySelectorAll('.pin-spacer').length, canvases: [...document.querySelectorAll('canvas')].filter(vis).map(c => ({ name: name(c), w: Math.round(c.getBoundingClientRect().width), h: Math.round(c.getBoundingClientRect().height) })).slice(0, 6), canvasKinds: [...(window.__ssCanvas || [])],
+      libraries: [has('GSAP', () => window.gsap || window.gsapVersions, () => /gsap/i.test(src), () => els.some(e => e._gsap)), has('ScrollTrigger', () => window.ScrollTrigger, () => /scrolltrigger/i.test(src), () => document.querySelector('.pin-spacer')), has('Lenis', () => window.lenis || window.lenisVersion, () => root.matches('.lenis') || document.querySelector('.lenis'), () => /lenis/i.test(src)), has('Locomotive Scroll', () => root.matches('.has-scroll-init, .has-scroll-smooth')), has('three.js', () => window.THREE || window.__THREE__, () => /three(\.module)?(\.min)?\.js/i.test(src)), has('Framer', () => document.querySelector('[data-framer-name], [data-framer-component-type]')), has('Webflow', () => window.Webflow), has('Lottie', () => window.lottie, () => document.querySelector('lottie-player, dotlottie-player')), has('Rive', () => /rive/i.test(src)), has('Spline', () => document.querySelector('spline-viewer'))].filter(Boolean),
+    },
+  };
+}
+
 /** Runs in the page. Finds patterns that make a page look machine-made. Each hit is a hint, not proof. */
 export function tells(unchosen = []) {
   const vis = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden'; };
   const txt = el => (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ');
-  const all = sel => [...document.querySelectorAll(sel)].filter(vis);
+  // data-exhibit marks something shown on purpose, such as a "before" or a bad example. It is not the page's own design.
+  const shown = el => !el.closest('[data-exhibit]');
+  const all = sel => [...document.querySelectorAll(sel)].filter(el => vis(el) && shown(el));
   const own = el => [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
   const leaf = all('main *, body > *:not(main) *').filter(el => !el.closest('svg, script, style') && own(el));
   const out = {}; const hit = (id, items, min) => { if (items.length >= min) out[id] = { count: items.length, examples: items.slice(0, 3).map(x => (typeof x === 'string' ? x : txt(x)).slice(0, 60)) }; };
@@ -99,7 +150,7 @@ export function tells(unchosen = []) {
   hit('middle-dot-meta', leaf.filter(el => (own(el).match(/ · /g) || []).length >= 1 && own(el).length < 90), 3);
   const cards = {}; for (const el of all('main div, main li, main article, main a')) { const s = getComputedStyle(el), r = el.getBoundingClientRect(); if (parseFloat(s.borderTopLeftRadius) >= 8 && r.width > 160 && r.height > 100 && r.width < innerWidth * 0.6 && (s.boxShadow !== 'none' || s.borderTopWidth !== '0px')) (cards[[s.borderTopLeftRadius, s.boxShadow, s.backgroundColor, Math.round(r.width / 8)].join()] ??= []).push(el); }
   hit('identical-cards', Object.values(cards).sort((a, b) => b.length - a.length)[0] || [], 6);
-  const grads = [...document.querySelectorAll('body, body *')].filter(el => /gradient/.test(getComputedStyle(el).backgroundImage) && vis(el));
+  const grads = [...document.querySelectorAll('body, body *')].filter(el => /gradient/.test(getComputedStyle(el).backgroundImage) && vis(el) && shown(el));
   const hue = (r, g, b) => { const M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m; if (d < 60) return -1; return (60 * (M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4)); };
   hit('purple-gradient', grads.filter(el => { const h = [...getComputedStyle(el).backgroundImage.matchAll(/rgba?\((\d+), (\d+), (\d+)/g)].map(m => hue(+m[1], +m[2], +m[3])).filter(x => x >= 0); return h.some(x => x > 250 && x < 320); }).map(el => '<' + el.tagName.toLowerCase() + ' class="' + (el.getAttribute('class') || '') + '">'), 1);
   hit('gradient-text', grads.filter(el => /text/.test(getComputedStyle(el).webkitBackgroundClip)), 1);
@@ -110,13 +161,39 @@ export function tells(unchosen = []) {
   const fam = getComputedStyle(all('h1')[0] || document.body).fontFamily.split(',')[0].replace(/["']/g, '');
   if (unchosen.some(f => f.toLowerCase() === fam.toLowerCase())) out['default-headline-font'] = { count: 1, examples: [fam] };
   hit('stock-phrases', leaf.map(own).filter(t => /\b(seamless(ly)?|supercharge|unlock the power|elevate your|game.?chang|effortless(ly)?|next.level|cutting.edge|in today's|look no further|revolutioni[sz]e)\b/i.test(t)), 1);
-  hit('placeholder-copy', leaf.map(own).filter(t => /lorem ipsum|\bTODO\b|\bTBD\b|your (text|headline) here|\[[a-z ]+here\]/i.test(t)), 1);
+  const template = /^(vite( app)?|vite \+ \w+( \+ \w+)?|create next app|react app|nuxt app|sveltekit app|welcome to astro|astro( basics)?|untitled( document| page)?|document|my (site|website|app))\.?$/i.test(document.title.trim()) ? ['<title>' + document.title.trim()] : [];
+  hit('placeholder-copy', [...template, ...leaf.map(own).filter(t => /lorem ipsum|\bTODO\b|\bTBD\b|your (text|headline) here|\[[a-z ]+here\]/i.test(t))], 1);
+
+  const px = v => parseFloat(v) || 0, solid = c => !/^rgba\(.*, 0\)$|transparent/.test(c), st = getComputedStyle, tag = el => el.tagName.toLowerCase() + (el.classList[0] ? '.' + el.classList[0] : '');
+  const boxes = all('body *').filter(el => el instanceof HTMLElement);
+  // A small round dot that never stops moving. The box itself, or its ::before or ::after.
+  const loops = s => split(s.animationName).some((n, i) => { const c = split(s.animationIterationCount); return n !== 'none' && c[i % c.length] === 'infinite'; }), split = v => (v || 'none').split(',').map(x => x.trim());
+  const dot = s => { const w = px(s.width), h = px(s.height), r = s.borderTopLeftRadius; return w >= 3 && w <= 16 && Math.abs(w - h) < 1 && (/%$/.test(r) ? px(r) >= 50 : px(r) >= w / 2 - 0.5) && solid(s.backgroundColor) && loops(s); };
+  hit('pulsing-dot', boxes.filter(el => dot(st(el)) || ['::before', '::after'].some(p => { const s = st(el, p); return s.content !== 'none' && dot(s); })).map(el => (txt(el) || txt(el.parentElement)).slice(0, 40) || tag(el)), 1);
+  // A thick colored bar on one side of a rounded or filled box. Quotes, menus and messages use it with a reason.
+  hit('edge-stripe', boxes.filter(el => { if (el.closest('blockquote, q, nav, pre, code, table, [role=alert], [role=status], [role=note], [aria-hidden=true]')) return false; const s = st(el), r = el.getBoundingClientRect(), l = px(s.borderLeftWidth), g = px(s.borderRightWidth); return r.width > 160 && r.height > 48 && Math.max(l, g) >= 3 && Math.min(l, g) <= 1 && px(s.borderTopWidth) <= 1 && px(s.borderBottomWidth) <= 1 && (px(s.borderTopLeftRadius) > 0 || solid(s.backgroundColor) || s.boxShadow !== 'none') && solid(l > g ? s.borderLeftColor : s.borderRightColor); }), 2);
+  // An icon in a tinted, rounded square above or beside a heading, again and again.
+  hit('icon-tile', boxes.filter(el => { const r = el.getBoundingClientRect(), s = st(el); if (r.width < 28 || r.width > 80 || Math.abs(r.width - r.height) > 4 || px(s.borderTopLeftRadius) < 6 || !(solid(s.backgroundColor) || s.backgroundImage !== 'none') || el.closest('a, button, header, nav, footer')) return false;
+    const art = el.querySelectorAll('svg, img'), emoji = /^\p{Extended_Pictographic}\uFE0F?$/u.test(txt(el)); return ((art.length === 1 && !txt(el)) || emoji) && !!(el.parentElement.querySelector('h2, h3, h4') || el.parentElement.parentElement?.querySelector(':scope > h2, :scope > h3, :scope > h4')); }).map(el => txt(el.parentElement).slice(0, 40)), 3);
+  // Large blurred color behind the content.
+  const blob = (s, w, h) => { const b = s.filter.match(/blur\(([\d.]+)px/); return b && +b[1] >= 30 && w > 120 && h > 120 && (solid(s.backgroundColor) || /gradient/.test(s.backgroundImage)); };
+  hit('blurred-blob', boxes.filter(el => (blob(st(el), el.offsetWidth, el.offsetHeight) && !txt(el)) || ['::before', '::after'].some(p => { const s = st(el, p); return s.content !== 'none' && blob(s, px(s.width), px(s.height)); })).map(tag), 1);
+  hit('staccato-slogan', all('h1, h2, h3, main p').map(txt).filter(t => /^(\p{Lu}[\p{L}’'-]*[.!]\s+){2,}\p{Lu}[\p{L}’'-]*[.!]$/u.test(t)), 1);
+  hit('stand-in-content', [...leaf.map(own).filter(t => /\b(john|jane) (doe|smith)\b|\bacme\b( (inc|corp|co|ltd))?|\$123,?456\b/i.test(t)), ...[...document.images].filter(shown).map(i => i.currentSrc || i.src).filter(u => /^https?:\/\/([\w-]+\.)*(pravatar\.cc|randomuser\.me|ui-avatars\.com|dicebear\.com|thispersondoesnotexist\.com|placehold\.co|placeholder\.com|placekitten\.com|picsum\.photos|dummyimage\.com)\//i.test(u))], 1);
+  hit('narrated-ui', leaf.map(own).filter(t => /\b(click|tap|press) (on )?(the|this) (button|link|form) (below|above)\b|\b(use|fill (in|out)) the form (below|above)\b|\bthis (section|page) (shows|explains|describes)\b|\bhover over (the|a|any) \w+ to\b/i.test(t)), 1);
+  // A landscape, room or product drawn as flat shapes. Charts and diagrams say so with data-diagram. A wordmark has no scenery size.
+  const shape = 'path, rect, circle, ellipse, polygon, polyline, line, use';
+  hit('svg-scenery', all('svg').filter(el => { const r = el.getBoundingClientRect(); return !el.parentElement?.closest('svg') && r.width >= 300 && r.height >= 200 && !el.closest('[data-diagram], pre, code') && !el.querySelector('[data-diagram]') && [...el.querySelectorAll(shape)].filter(x => !x.closest('defs, clipPath, mask, symbol, pattern')).length >= 3; }).map(el => { const r = el.getBoundingClientRect(); return `${tag(el)}${el.id ? '#' + el.id : ''}, ${Math.round(r.width)} x ${Math.round(r.height)} px`; }), 1);
+  // The accent that component kits ship with: Tailwind's indigo, violet and blue, versions 3 and 4.
+  const kit = '6366f1 4f46e5 4338ca 8b5cf6 7c3aed 6d28d9 3b82f6 2563eb 615fff 4f39f6 432dd7 8e51ff 7f22fe 7008e7 2b7fff 155dfc'.split(' ').map(h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)));
+  const pen = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true }), rgb = c => { pen.clearRect(0, 0, 1, 1); pen.fillStyle = c; pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  hit('default-accent', all('a, button, [role=button], input[type=submit]').filter(el => { const c = st(el).backgroundColor, h = el.getBoundingClientRect().height; if (!solid(c) || h < 28 || h > 90) return false; const v = rgb(c); return kit.some(k => k.every((x, i) => Math.abs(x - v[i]) <= 3)); }).map(el => '#' + rgb(st(el).backgroundColor).map(x => x.toString(16).padStart(2, '0')).join('') + ' on ' + (txt(el) || el.value || tag(el))), 1);
   return out;
 }
 
 /** Counts elements that start faded and shifted. Must run before any scroll, with motion allowed. */
 export function hiddenReveals() {
-  const els = [...document.querySelectorAll('main *, section *')].filter(el => { const s = getComputedStyle(el); if (s.opacity !== '0' || s.transform === 'none') return false; const m = s.transform.match(/matrix\(([^)]+)\)/); return m && Math.abs(+m[1].split(',')[5]) > 4; });
+  const els = [...document.querySelectorAll('main *, section *')].filter(el => { if (el.closest('[data-exhibit]')) return false; const s = getComputedStyle(el); if (s.opacity !== '0' || s.transform === 'none') return false; const m = s.transform.match(/matrix\(([^)]+)\)/); return m && Math.abs(+m[1].split(',')[5]) > 4; });
   return { count: els.length, sections: new Set(els.map(e => e.closest('section'))).size };
 }
 

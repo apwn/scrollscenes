@@ -5,6 +5,12 @@
 export const UNCHOSEN = ['Inter', 'Roboto', 'Open Sans', 'Lato', 'Poppins', 'Source Sans', 'Source Sans 3', 'Source Sans Pro', 'Nunito', 'Montserrat', 'Raleway', 'Work Sans', 'DM Sans', 'Plus Jakarta Sans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif', 'serif', 'Arial', 'Helvetica', 'Helvetica Neue',
   'Merriweather', 'Lora', 'Georgia', 'Playfair Display', 'Cormorant Garamond', 'DM Serif Display', 'Fraunces', 'Instrument Serif', 'Space Grotesk', 'Bebas Neue', 'Unbounded'];
 
+/** Section padding that passes check 12, [least, most] in px. A style with its own range replaces the default. */
+export const SECTION_RANGE = {
+  default: { phone: [48, 112], desktop: [80, 240] },
+  'SS-05': { phone: [48, 80], desktop: [80, 144] }, // a light SaaS page with 144 px everywhere gets long and empty
+};
+
 /** Before any scroll: remember what starts hidden, so an entrance can be told from a state change. */
 export function arm() {
   window.__hidden = new Set([...document.querySelectorAll('body *')].filter(e => +getComputedStyle(e).opacity < 0.1));
@@ -34,15 +40,21 @@ export function craft() {
   // ---------- stylesheets ----------
   const rules = [], frames = {}, faces = []; let unreadable = 0, reducedCss = 0, scrollDriven = 0;
   const active = r => { try { return r instanceof CSSMediaRule ? matchMedia(r.media.mediaText).matches : r instanceof CSSSupportsRule ? CSS.supports(r.conditionText) : true; } catch { return true; } };
-  const walk = (list, on, parent) => { for (const r of list) {
+  // Layout queries on the width of the window: "from this width up" adds to a phone layout, "up to this width" takes a desktop one apart.
+  const widths = { min: {}, max: {} }, UP = /min-width|width\s*>|<=?\s*width/, DOWN = /max-width|width\s*<|>=?\s*width/;
+  const count = r => (r instanceof CSSStyleRule ? 1 : 0) + [...(r.cssRules || [])].reduce((n, x) => n + count(x), 0);
+  const TOUCH = /(any-)?hover\s*:|pointer\s*:\s*fine/;
+  const walk = (list, on, parent, guard = false) => { for (const r of list) {
     if (r instanceof CSSMediaRule && /prefers-reduced-motion/.test(r.media.mediaText)) reducedCss++;
+    if (r instanceof CSSMediaRule) { const q = r.media.mediaText, up = UP.test(q), down = DOWN.test(q); if (up !== down && !/\bprint\b/.test(q)) { const k = widths[up ? 'min' : 'max']; k[q] = (k[q] || 0) + Math.max(1, count(r)); } }
     if (r instanceof CSSKeyframesRule && on) frames[r.name] = r;
     if (r instanceof CSSFontFaceRule) faces.push({ family: r.style.getPropertyValue('font-family').replace(/["']/g, ''), weight: r.style.getPropertyValue('font-weight'), src: r.style.getPropertyValue('src'), display: r.style.getPropertyValue('font-display'), urls: [...r.style.getPropertyValue('src').matchAll(/url\(["']?([^"')]+)/g)].map(m => { try { return new URL(m[1], r.parentStyleSheet?.href || document.baseURI).href; } catch { return m[1]; } }) });
     const here = on && active(r), sel = r instanceof CSSStyleRule ? (parent ? (r.selectorText.includes('&') ? r.selectorText.replace(/&/g, `:is(${parent})`) : `:is(${parent}) ${r.selectorText}`) : r.selectorText) : parent;
-    if (r instanceof CSSStyleRule && here) { rules.push({ sel, style: r.style }); if (/animation-timeline:|scroll-timeline|view-timeline/.test(r.cssText)) scrollDriven++; }
-    if (r.styleSheet) { try { walk(r.styleSheet.cssRules, here, null); } catch { unreadable++; } } else if (r.cssRules && !(r instanceof CSSKeyframesRule)) walk(r.cssRules, here, sel);
+    if (r instanceof CSSStyleRule && here) { rules.push({ sel, style: r.style, guard }); if (/animation-timeline:|scroll-timeline|view-timeline/.test(r.cssText)) scrollDriven++; }
+    if (r.styleSheet) { try { walk(r.styleSheet.cssRules, here, null, guard || TOUCH.test(r.media?.mediaText || '')); } catch { unreadable++; } } else if (r.cssRules && !(r instanceof CSSKeyframesRule)) walk(r.cssRules, here, sel, guard || (r instanceof CSSMediaRule && TOUCH.test(r.media.mediaText)));
   } };
   for (const sh of document.styleSheets) { try { walk(sh.cssRules, true, null); } catch { unreadable++; } }
+  out.widths = widths;
   const query = sel => { try { return [...document.querySelectorAll(sel)]; } catch { return []; } };
   const TR = ['transition-property', 'transition-duration', 'transition-timing-function', 'transition-delay'];
   const trans = s => { const p = split(s.transitionProperty), d = split(s.transitionDuration), f = split(s.transitionTimingFunction), l = split(s.transitionDelay); return p.map((prop, i) => ({ prop, dur: sec(d[i % d.length]), fn: f[i % f.length], delay: sec(l[i % l.length]) })).filter(t => t.dur > 0 && t.prop !== 'none'); };
@@ -87,7 +99,7 @@ export function craft() {
 
   // ---------- spacing ----------
   const vh = innerHeight, sections = seen.filter(e => e.matches('main > section, main > div, main > article, body > section') && e.getBoundingClientRect().height > 80), sectionPad = new Set();
-  const isCard = c => { const s = getComputedStyle(c); return px(s.borderTopLeftRadius) > 0 || px(s.borderTopWidth) > 0 || s.boxShadow !== 'none' || !/, 0\)$|transparent/.test(s.backgroundColor); };
+  const isCard = c => { const s = getComputedStyle(c); return px(s.borderTopLeftRadius) > 0 || px(s.borderTopWidth) > 0 || s.boxShadow !== 'none' || !/^rgba\(.*, 0\)$|transparent/.test(s.backgroundColor); };
   out.sections = [];
   for (const e of sections) {
     const chain = []; for (let p = e, k = 0; p && k < 3; k++) { chain.push(p); const kids = [...p.children].filter(c => boxed(c) && !/absolute|fixed/.test(getComputedStyle(c).position)); p = kids.length === 1 || k === 0 ? kids[0] : null; if (p && p.closest('svg')) p = null; }
@@ -178,6 +190,43 @@ export function craft() {
   // Exits written as their own keyframes: fade-out next to fade-in.
   const used = {}; for (const { style } of rules) if (style.animationName) split(style.animationName).forEach((n, i) => { const d = split(style.animationDuration); used[n] = Math.max(used[n] || 0, sec(d[i % d.length] || '0')); });
   for (const n in used) { const m = n.match(/^(.*?)(in|enter|open|show)(.*)$/i); if (!m) continue; const x = [['in', 'out'], ['enter', 'exit'], ['enter', 'leave'], ['open', 'close'], ['show', 'hide']].filter(([a]) => a === m[2].toLowerCase()).map(([, b]) => m[1] + b + m[3]).find(b => used[b]); if (x && used[x] > used[n]) put('exit', `${n} ${used[n]}ms, ${x} ${used[x]}ms`, 1); }
+
+  // ---------- hover, press and focus ----------
+  const feel = { hover: {}, press: {}, focus: {}, missed: {}, times: {} }, FOCUS = /:focus(-visible|-within)?(?![\w-])/;
+  // "a:hover" -> "a", ".row:not(:hover) .x" -> ".row .x", ".card:has(:active)" -> ".card:has(*)"
+  const bare = one => one.replace(/::[\w-]+(\([^)]*\))?/g, '').replace(/:not\(\s*:(hover|focus-visible|focus-within|focus|active)\s*\)/g, '').replace(/(^|[\s>+~(,]):(hover|focus-visible|focus-within|focus|active)(?![\w-])/g, '$1*').replace(/:(hover|focus-visible|focus-within|focus|active)(?![\w-])/g, '') || '*';
+  const SILENT = /^(transition|cursor|text-decoration|text-underline|animation-play-state|will-change|outline)/; // nothing here looks wrong when it stays after a tap
+  const canFocus = e => e.matches('a[href], button, input:not([type=hidden]), select, textarea, summary, [tabindex]') && e.tabIndex >= 0 && !e.disabled;
+  const states = rules.flatMap(r => split(r.sel).map(one => ({ ...r, one }))).filter(r => /:(hover|focus|active)/.test(r.one)), short = one => one.slice(0, 50);
+  for (const r of states) {
+    const changed = [...r.style].filter(p => !p.startsWith('transition')), hit = query(bare(r.one)); if (!changed.length || !hit.length) continue;
+    if (/:hover(?![\w-])/.test(r.one) && !r.guard && changed.some(p => !SILENT.test(p))) feel.hover[short(r.one)] = 1;
+    const pseudo = r.one.match(/::(before|after)/)?.[0], use = ruleTrans(r.style, hit[0]) || trans(getComputedStyle(hit[0], pseudo)), named = p => use.some(t => t.prop === 'all' || t.prop === p);
+    for (const p of ['scale', 'translate', 'rotate']) {
+      if (changed.includes(p) && !named(p) && named('transform')) feel.missed[`${short(r.one)} changes "${p}", the transition names "transform"`] = 1;
+      if (changed.includes('transform') && !named('transform') && named(p)) feel.missed[`${short(r.one)} changes "transform", the transition names "${p}"`] = 1;
+    }
+    for (const t of use) if (changed.some(p => touches(t.prop, p))) (feel.times[t.dur] ??= short(r.one));
+  }
+  // A filled or outlined button without any :active rule. Toggles, tabs and disclosures answer with their new state.
+  const pressed = states.filter(r => /:active(?![\w-])/.test(r.one) && [...r.style].some(p => !/^(transition|cursor|outline)/.test(p))).map(r => ({ has: /:has\(/.test(r.one), els: query(bare(r.one)) }));
+  for (const e of seen.filter(e => e.matches('button, a[href], [role=button], input[type=submit], input[type=button]') && !e.disabled && !e.matches('[aria-pressed], [aria-selected], [aria-expanded], [aria-checked], [role=tab]'))) {
+    const s = getComputedStyle(e), b = e.getBoundingClientRect(); if (b.height < 28 || b.height > 90 || b.width > 480 || srOnly(e) || b.bottom + scrollY <= 0 || b.right <= 0 || /^\s*skip\b/i.test(words(e)) || !(s.borderTopWidth !== '0px' || s.backgroundImage !== 'none' || !/^rgba\(.*, 0\)$|transparent/.test(s.backgroundColor))) continue;
+    if (!pressed.some(r => r.els.some(t => t === e || e.contains(t) || (r.has && t.contains(e))))) feel.press[`${name(e)} "${(words(e) || e.value || e.getAttribute('aria-label') || '').slice(0, 24)}"`] = 1;
+  }
+  // The outline is taken away and no focus rule puts anything back. Also finds controls in closed menus and dialogs, which Tab does not reach.
+  const drawn = st => { const v = p => st.getPropertyValue(p); if ((v('outline') || v('outline-style') || v('outline-width')) && v('outline-style') !== 'none' && !/^0(px)?$/.test(v('outline-width')) && !/^transparent$/.test(v('outline-color'))) return true;
+    return [...st].some(p => /^(box-shadow|background|border|text-decoration|filter|color|fill|stroke|--)/.test(p) && !/^(none|initial|unset|)$/.test(v(p).trim())) || /var\(/.test(v('box-shadow') + v('background') + v('border')); };
+  const rings = states.filter(r => FOCUS.test(r.one.replace(/:not\([^)]*\)/g, '')) && drawn(r.style));
+  const answers = (r, e) => { const m = r.one.match(FOCUS), left = r.one.slice(0, m.index), rest = r.one.slice(m.index + m[0].length).match(/^[^\s>+~]*/)[0].replace(/::[\w-]+/, '');
+    if (left.split('(').length !== left.split(')').length) return query(bare(r.one)).some(t => t === e || t.contains(e) || e.contains(t));
+    const at = (/(^|[\s>+~])$/.test(left) ? left + '*' : left) + rest; try { return m[1] === '-within' ? !!e.closest(at) : e.matches(at); } catch { return true; } };
+  for (const { sel, style } of rules) {
+    const gone = style.getPropertyValue('outline-style') === 'none' || /^0(px)?$/.test(style.getPropertyValue('outline-width')) || style.getPropertyValue('outline-color') === 'transparent'; if (!gone) continue;
+    for (const one of split(sel)) { if (/:not\(\s*:focus-visible|:(hover|active)(?![\w-])|::/.test(one)) continue;
+      const e = query(bare(one)).find(e => canFocus(e) && !rings.some(r => answers(r, e))); if (e) feel.focus[`${short(one)} (${name(e)})`] = 1; }
+  }
+  out.feel = feel;
   out.motion = M; out.moves = moves; out.reducedCss = reducedCss;
   return out;
 }

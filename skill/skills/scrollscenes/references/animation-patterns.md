@@ -4,6 +4,8 @@ Animate the product's own workflow as small live UIs, not decoration. Each patte
 
 References: MailCheap (mailcheap.ai), MiroMiro (miromiro.app), WinAds (winads.app), ClipStyles (clipstyles.com), BugOtter (bugotter.com). Look, don't copy.
 
+Optional, for React projects only: [React Bits](https://github.com/DavidHDev/react-bits) has 220+ animated components to study or adapt (MIT + Commons Clause: use them in a site, do not resell them).
+
 ## 1. Rotating phrase in the headline
 - **When:** the product serves several audiences, competitors or outcomes, and one headline can't list them.
 - **How:** stack the phrases in one inline-block slot; cycle with CSS keyframes (translateY + opacity) or a tiny JS timer; reserve the width of the longest phrase to avoid CLS; keep all phrases in the HTML (visually hidden list) for SEO; stop on reduced motion.
@@ -43,6 +45,7 @@ References: MailCheap (mailcheap.ai), MiroMiro (miromiro.app), WinAds (winads.ap
 - **When:** a few real key numbers deserve emphasis.
 - **How:** JS counter with requestAnimationFrame and ease-out, triggered once by IntersectionObserver; render the final number in HTML so no-JS and reduced motion show it.
 - **Example:** MailCheap's delivery rate, emails delivered and subscriber counts.
+- **Optional:** [NumberFlow](https://github.com/barvian/number-flow) (MIT) rolls single digits when a value changes after a click, such as a price: for React, Vue, Svelte or plain JS.
 
 ## 9. Progress bar or import counter
 - **When:** the product processes a batch (import, scan, crawl, render).
@@ -87,6 +90,11 @@ References: MailCheap (mailcheap.ai), MiroMiro (miromiro.app), WinAds (winads.ap
 ## 17. Kinetic type and scroll reveals
 - **When:** scene headlines in story pages.
 - **How:** split headings into lines or words (keep the full text in the DOM), reveal with transform/opacity via CSS view() timelines (see [motion-rules.md](motion-rules.md)); never delay the hero headline.
+
+## 18. Product film tied to the scroll
+- **When:** L4 and L5 only, when one object or place changes shape or view and that change is the signature move.
+- **How:** WebP or AVIF frames on a canvas, loaded coarse to fine, neighbours blended, with a separate 9:16 film for phones. Trial-encode 5 frames and check the total before you make the rest. Budget, code and the still version: [frame-sequence-scrub.md](frame-sequence-scrub.md).
+- **Example:** AirPods Pro 3's product page.
 
 ## Choosing
 Pick 3-6 patterns that map to real steps of the product's workflow, and make one of them the screenshot moment. More patterns make the page busier, not more immersive.

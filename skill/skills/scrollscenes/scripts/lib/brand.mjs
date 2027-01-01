@@ -40,6 +40,21 @@ export function brandOrigin(b) {
 }
 export const isFallback = b => !!b?.origin;
 
+/** Spacing values of a sheet, in px. "4, 8, 12", "4px 8px 12px", "144 / 64" and "1.5rem" all count. */
+export function readSpacing(text) {
+  const out = new Set();
+  for (const raw of text.replace(/<!--[\s\S]*?-->|<[^<>\n]*>/g, '').split('\n')) {
+    if (!/padding|spac(e|ing)|gap|margin|gutter/i.test(raw) || /"\w+":\s*\{/.test(raw) || /^#+\s/.test(raw)) continue;
+    for (const [, n] of raw.matchAll(/(\d+(?:\.\d+)?)\s?px/g)) out.add(+n);
+    if (/\b(letter|line|word)[- ]?spacing\b/i.test(raw)) continue; // type, not layout
+    for (const [, n] of raw.matchAll(/(\d*\.?\d+)\s?rem\b/g)) out.add(+n * 16);
+    // Bare numbers count only in a list ("4, 8, 12" or "144 / 64"), so a year or "two of 3" is not a value.
+    const bare = raw.replace(/#[0-9a-f]{3,8}\b/gi, ' x ').replace(/\d*\.?\d+\s?(?:r?em|%|m?s|ch|[sdl]?v[hw]|fr|deg|°|x)(?![a-z])/gi, ' x ');
+    for (const [run] of bare.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?:\s?px)?(?:\s*(?:,|\/|\||·|\s)\s*\d+(?:\.\d+)?(?:\s?px)?(?![\w.]*\w))+/g)) for (const [n] of run.matchAll(/\d+(?:\.\d+)?/g)) if (+n > 0 && +n <= 320) out.add(+n);
+  }
+  return [...out].sort((a, b) => a - b);
+}
+
 // ---------- a sheet without --brand-* values ----------
 
 async function withoutTokens(text, page) {

@@ -33,7 +33,7 @@ An immersive page can look amazing and still be invisible if its story only exis
 - LCP on a video hero is the poster image or first frame, whichever comes first (https://web.dev/articles/lcp). So: preload the right poster with `fetchpriority="high"`, keep it small, and do not lazy-load it.
 - Give decorative layers low priority so they cannot become a late LCP. (On one demo, a low-priority foreground leaf still became the mobile LCP element; check which element LCP reports.)
 - CLS: set `width`/`height` or `aspect-ratio` on media, reserve space for fonts, and avoid injecting banners above content.
-- Scroll animations should use transforms and opacity, and must not block input (INP).
+- Scroll animations should use transforms and opacity, and must not block input. `inp-check.mjs` measures a lab stand-in for INP: presses during a scripted scroll, and long tasks.
 
 ## 6. Indexable fallback
 - With JavaScript off, and with reduced motion on, the page shows posters and all story text in order, with working CTA links.

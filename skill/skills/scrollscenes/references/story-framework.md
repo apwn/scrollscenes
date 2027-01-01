@@ -11,6 +11,7 @@ An immersive page is a short film the visitor plays by scrolling. Like any short
 | Turn | What changes, and what causes it? | They arrive and the forest takes over: canopy, river, night |
 | Payoff | How does it end, and what do they get? | Waking up inside the rainforest, with nothing to check |
 | Screenshot moment | Which single frame would someone post? Describe it exactly. | Night chapter: fireflies over the river, headline "After dark, the forest lights itself" |
+| Centerpiece (L2 to L5) | Which one monumental element or world fills the page, and what happens to it in 3 to 5 steps? | The river seen from the canopy: morning mist, noon heat, rain, night with fireflies |
 | Rewarding ending | What rewards reaching the bottom? | A last look at the lodge with a lamp on, then "Your side of the forest is ready" and the booking CTA |
 
 Rules:
@@ -18,6 +19,49 @@ Rules:
 - The stakes must be understandable in the first screen.
 - The screenshot moment must work as a still, with its headline visible, at phone size.
 - The ending calls back to the opening (same place, time, object or line, changed).
+
+## The centerpiece: one world, 3 to 5 transformations
+**Every L2 to L5 page is built around one monumental element or world**, and scrolling changes it. Name it in `story.md`, repeat it in `design-plan.md`:
+```
+- Centerpiece: a paper wall that covers the whole screen, with the real house behind it
+- Transformations, 3 to 5:
+  1. 0%: the wall is closed and carries the headline
+  2. 20%: it tears from the lower right, daylight comes through
+  3. 45%: the wall is gone, the house stands in the evening sun
+  4. 80%: the lamp goes on, the door is the button
+```
+- **Monumental:** it fills at least half of the first screen and comes back larger at the climax. An icon, a card or a floating mock-up is not a centerpiece.
+- **A thing or a place, not a topic.** "Trust" is a topic. "The vault door" is a centerpiece.
+- **A transformation changes what you see:** light, state, scale, material, season, inside to outside. Text that fades in beside a still picture is not one.
+- **At L2 it can be the product:** one large piece of real UI that is rebuilt, sorted or repaired by the scroll. Not six small ones. For a newsletter or docs it is one real issue or page, large enough to read, that is opened, sorted or folded by the scroll.
+- **The climax is the strongest frame, in the same material as the rest.** If the hero is a photograph, the climax is one too. Plan its picture first, not last: a page that runs out of plates ends in line art, and the gate fails it.
+- **It stays on the phone.** Plan every section at 390 px first: the visual stands behind the text, or is held above it. The desktop then gives it more room. Not "the columns fold and it leaves".
+- L1 pages do not need one. They need to be clear.
+
+### Three stories, one of them light
+The three directions of Step 5 are three stories about the same offer, and **at least one is told at L2**. A light story is not a shorter L4 story. It has the same parts at a smaller size:
+
+| | L2 Lively | L3 and up |
+|---|---|---|
+| Protagonist | The reader, in their own week | A person, place or object to follow |
+| Stakes | One small, familiar annoyance | Something that could be lost |
+| Centerpiece | The product itself, large and real | A world |
+| Turn | The product does its job in front of you | The world changes |
+| Fun | One or two touches from the product, such as a plane folded from the issue | Carried by the scenes |
+| Reading | The offer and a real sample on the first two screens | The offer on the first screen, the sample later |
+
+Write one line under each: "L2 fits because...". The reason is about **conversion and readability**: what the visitor understands, reads or does sooner. Newsletters, docs and content-heavy offers stay at L2 or L3, and going higher needs a stated reason. See [immersion-levels.md](immersion-levels.md), "A lighter direction in every set".
+
+**Banned from L2 up: stacks of explanatory sections.** Heading, text, three cards. Heading, text, picture on the right. Heading, text, three cards. Every check can pass on such a page, and nobody remembers it.
+
+| Explains | Shows |
+|---|---|
+| "Fast setup", with three numbered cards | The setup runs on the page, and is done before the reader is |
+| "Loved by hosts", with a grid of quotes | One guest's day, one line at each hour |
+| "Before and after", as two columns of bullets | The old page is torn off the new one |
+| Six feature cards with icons | One product, six things that happen to it |
+
+Test: take away all text except the h1. Can you still tell what happens? If the page goes blank, it explains. At most one scene in four may be mainly text. FAQ, prices and legal facts are lists, and may look like lists. But a list that stands in a scene on the desktop keeps that scene on the phone. Moves with ready code: [recipes](../recipes/README.md).
 
 ## Step 2: the spine and the thread
 
@@ -55,7 +99,37 @@ Six beats. Small pages can merge beats; long pages can split one beat into two s
 | 5. Proof | Evidence it is real: product details, rooms, real issues, real projects, numbers you can back up | Belief | 75-90% |
 | 6. CTA | Ask for the one action, with the rewarding ending beside it | "I'll do it" | Last screens, and the sticky CTA throughout |
 
-The CTA is also present from the first screen as a sticky button. The story earns the click; the sticky button makes sure the click is always possible.
+The CTA is also present from the first screen as a sticky button. The story earns the click; the sticky button makes sure the click is always possible. It has two fixed places besides: the first screen, and right after the peak. See [copywriting.md](copywriting.md), "Two conversion anchors".
+
+### The second act
+**The page has to perform again after the middle.** The usual failure: everything theatrical happens in the opening pin, and from 40% down the page explains in stacked cards. Good pages do not stop there: of 55 measured pages in the directory, 46 still have animations running between 40% and 100% of the scroll.
+
+Plan this scene in `story.md` before you plan the hero's details:
+
+| Level | What has to be there | Seen on |
+|---|---|---|
+| L1, L2 | At least **two live product demos** in the middle third that answer a press. Not a static feature grid. One of them sits past 50% | `raycast`, `resend`, `supabase`, `family`, `rive`, `framer`, `subframe`. 19 of the 22 pages at L1 and L2 still animate past 40% |
+| L3 | Held or kinetic scenes on **most of the way from 50% to 85%**. Held pictures and text beats alternate down to the footer | No L3 page passed on both screens, see below. Take the held stage of `white-desert` and make it shorter |
+| L4, L5 | Held or kinetic scenes on **most of the way from 50% to 85%**: one long stage, or several scenes in a row | `white-desert`, `onsen-spa`, `scout-motors`, `tengile` |
+
+- **One moment is not an act.** A level picker at 74%, or a color finale at 84%, with stacked sections before it, is a thin second act.
+- **The L4 and L5 pages above were measured** with `ambition-check.mjs` on 1 January 2027, with any cookie notice left open. Each performs in at least three of the five windows on both screens. That is all it says: every one of them fails another ambition check. Sites change, so look again before you borrow.
+
+  | Page | Desktop | Phone | What performs |
+  |---|---|---|---|
+  | `white-desert`, L4 | 3 of 5 | 5 of 5 | One held stage: the camps pass sideways over the ice, then a wall of ice takes the screen |
+  | `onsen-spa`, L4 | 5 of 5 | 5 of 5 | Films and a changing ground, then a held journey from Tokyo to the snow |
+  | `scout-motors`, L5 | 3 of 5 | 5 of 5 | A held film: the truck drives towards you, then the evening sky opens |
+  | `tengile`, L4 | 4 of 5 | 4 of 5 | No held stage: a slideshow, photos that drift apart, a moving strip of portraits |
+
+- **A famous page is no proof.** Of the L3 pages in the directory, none that we could measure passes on both screens. The nearest is `koto`, with a stage held from 50% to 68%, on the desktop only. The L1 and L2 pages show the kind of demo. This check was not run on them.
+- **It carries a beat,** usually the transformation or the proof. It is the centerpiece in a later state, or a frame that holds while the facts pass. It is not a second signature move.
+- **Merge before you add.** Three sections that explain one thing become one scene that shows it.
+- **On the phone first.** Plan it at 390 px. A frame that is held on the desktop and turns into a list on the phone is missing.
+- Text that fades in, parallax and hover effects do not count. A FAQ does not either.
+- Ready code: [chapter-sticky-split](../recipes/chapter-sticky-split.md), [interactive-product-bento](../recipes/interactive-product-bento.md), [ambient-clip-wall](../recipes/ambient-clip-wall.md).
+
+`ambition-check.mjs` measures it from L2 up, on both screens, and warns when 50% to 85% is static or thin: it cuts the stretch into five equal windows, and at least three have to be held, change or answer a press. Two demos at L1 and L2 are your job to count.
 
 ## How each style applies the beats
 
@@ -67,6 +141,11 @@ Each style's own beat mapping is in its folder: `styles/ss-NN-name/STYLE.md`, se
 - [ ] The spine reads as one story, with no "and" or "also" between scenes.
 - [ ] The thread appears in the hero, at the turn and at the end, changed each time.
 - [ ] The signature move sits on the turn.
+- [ ] Second act: on most of the way from 50% to 85% something is held, changes or can be used. L1 and L2: two live demos in the middle third.
+- [ ] Two conversion anchors: the main action in the first 900 px, and again right after the peak of the second or third act.
+- [ ] L2 to L5: one centerpiece with 3 to 5 transformations, the same in story.md and design-plan.md.
+- [ ] One of the three directions is L2, and each says why its level fits, by conversion and readability.
+- [ ] No stack of explanatory sections: with the text removed, the page still shows what happens.
 - [ ] The stakes are clear on the first screen.
 - [ ] The screenshot moment is identified by scene and looks good as a phone-size still.
 - [ ] The ending calls back to the opening and sits next to the final CTA.

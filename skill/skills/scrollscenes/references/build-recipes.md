@@ -1,6 +1,34 @@
 # Build recipes (Step 7)
 
-Read the part you need: forms, pinned scenes, drawn scenes, fonts.
+Read the part you need: stack, phone first, forms, pinned scenes, drawn scenes, fonts. Film that follows the scroll: [frame-sequence-scrub.md](frame-sequence-scrub.md). Smooth scrolling and transitions between pages: [motion-rules.md](motion-rules.md).
+
+## Stack: static first
+For a story page the default is static HTML with a little vanilla JavaScript: Astro, or Vite with plain HTML. The reason is measured. [@illyism moved 14 sites](https://x.com/illyism/status/2130939162333479304) from Next.js to Astro with vanilla JS and reported, for mobile on slow 4G:
+
+| | Next.js | Astro + vanilla JS |
+|---|---|---|
+| LCP | 1,912 ms | 686 ms |
+| Total weight | 466 KB | 99 KB |
+| External JavaScript | 224 KB | 0 KB |
+
+These are one developer's sites, not a law. But 224 KB of framework is most of an L1 page's whole budget (300 KB), spent before the first picture.
+
+- **The user already has a stack:** stay in it. In Polish and Upgrade never migrate without being asked. Get close to static inside it: static export or server components, no client component for a scene that CSS can do, no animation library for a fade.
+- **One interactive part** (a form, a slider) is a small script or an island, not a reason for a framework on the whole page.
+
+## Phone first
+Write the page for 390 px, without a single width query, until it is right. Then add what more room makes possible:
+```css
+.scene { display: grid; gap: 24px; padding: 64px 20px; }                 /* the phone: no query */
+.scene-art { min-height: 60svh; }
+@media (min-width: 800px)  { .scene { grid-template-columns: 5fr 7fr; gap: 64px; padding: 128px 48px; } }
+@media (min-width: 1200px) { .scene-art { min-height: 88svh; } }
+```
+- **Only `min-width` for layout.** A `max-width` query that undoes columns, sizes or positions means that the desktop was the base. One small correction for a very narrow phone is fine. `hover`, `pointer`, height and reduced-motion queries are something else, and so is `media="(max-width: 767px)"` on a `<source>` or preload that pins the phone's file.
+- **The phone is a design, not the stacked columns.** Hero, climax, second act and CTA each do at 390 px what the storyboard shows: held stage, portrait picture, the change on scroll. Look at 390x664 too.
+- **Build scene by scene:** phone right, then desktop, then the next scene. Not the whole desktop page first and the phone at the end.
+- **An existing desktop-first stylesheet** (Polish, Upgrade): stay in its system for Polish. In Upgrade, write new scenes phone first and say what is left.
+- `craft-lint.mjs` warns when more rules sit in `max-width` than in `min-width` queries (craft-30). It cannot see which screen you designed first. With "desktop first" in `intake.md`, waive it with that reason.
 
 ## Forms
 Most pages end in a form, and a form nobody tried is the most expensive bug on the page.
@@ -43,7 +71,7 @@ SVG and CSS can carry L1 to L4 without a single photo, at 20 to 100 KB. The diff
 - **Three depths:** a pale simple background, the subject with the most detail and contrast, a dark simple foreground.
 - **Detail where people look:** a door, a sign, a cat on a wall. Two or three true things from the brand's world beat fifty generic shapes.
 - **Avoid even repetition.** Vary height, spacing and state in rows of windows, trees or people.
-- **Two compositions:** a wide one, and a tall one for phones with the subject large. Build both from the same `<symbol>`s. Never shrink the wide one.
+- **Two compositions:** first a tall one for phones with the subject large, then a wide one. Build both from the same `<symbol>`s. Never shrink the wide one.
 - **Shadows and contact:** everything stands on something. A missing ground shadow makes objects float.
 - Generate repeated parts with a small script, round coordinates to one decimal, reuse with `<use>`.
 - Prefix ids inside SVG (`art-house`). An SVG id that equals a section id breaks the menu link.
@@ -52,7 +80,7 @@ SVG and CSS can carry L1 to L4 without a single photo, at 20 to 100 KB. The diff
 
 ## Fonts
 - Use a font whose license allows web embedding. OFL fonts do. Keep the license file next to the font and name the source in `brand.md`.
-- **The brand's own font wins, whatever it is.** The table and the lists below are for pages without one.
+- **The brand's own font wins, whatever it is.** The table and the lists below are for pages without one. There the user chooses between three pairings: [brand-audit.md](brand-audit.md), "When there is no brand, or no logo".
 - Two families at most, one display and one text, plus one mono if code or figures need it. Choose the display font for the brand's world, then test the real headline in it at phone size.
 
 | Style | Display | Text | One extra role, if needed |

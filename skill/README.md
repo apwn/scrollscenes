@@ -2,7 +2,9 @@
 
 A free Agent Skill that helps coding agents build **landing pages that tell a story as you scroll**. Pages start from your real brand, have one moment worth screenshotting, and still sell, load fast on phones and stay readable for Google and AI search.
 
-Version 0.2.1 · [scrollscenes.com](https://scrollscenes.com) · [@ThomasKanze on X](https://x.com/ThomasKanze) announces new styles
+Version 0.3.0 · [Changelog](CHANGELOG.md) · [scrollscenes.com](https://scrollscenes.com) · [@ThomasKanze on X](https://x.com/ThomasKanze) announces new styles
+
+**Coming from 0.2.1?** `plan-check.mjs` now needs a `- Brand status:` line in `brand.md`, and a few other things. See [Moving from 0.2.1](CHANGELOG.md#moving-from-021).
 
 ## Four modes
 
@@ -18,8 +20,12 @@ Version 0.2.1 · [scrollscenes.com](https://scrollscenes.com) · [@ThomasKanze o
 2. **Measured references.** Takes apart 8 to 12 matching sites for type, spacing, motion and weight.
 3. **Story before style.** Protagonist, stakes, turn, payoff, one screenshot moment and a rewarding ending.
 4. **Immersion dial, L1 to L5.** From a clear SaaS page to an art piece. Clarity and conversions always come first.
-5. **One signature move** that only your brand could own.
-6. **Checks with numbers.** Scripts measure weight per level, layout shift, contrast, overflow, the visible CTA, the match with your brand, and whether search engines and AI agents can read the copy. One command gives one pass or fail.
+5. **Three directions before any code.** Key frames for three different worlds, and you pick one. Image credits have a cap you set.
+6. **One centerpiece, one signature move.** A single world that changes with the scroll, and one move that only your brand could own. No stacks of text and cards.
+7. **Checks with numbers.** Scripts measure weight per level, layout shift, contrast, overflow, the visible CTA, the match with your brand, and whether search engines and AI agents can read the copy. One command gives one pass or fail.
+8. **Phone first.** Frames, CSS and review start at 390 px, and the desktop is adapted from them.
+9. **A polish round, every time.** Easing, type, spacing, crops, copy and small details, on the phone first, then the checks again. Only then does anyone review the page.
+10. **An ambition review.** Someone who did not build the page looks at the pictures and may fail it for being dull. Every review also scores clarity, simplicity, and whether the page is visual enough for what was promised.
 
 ## Styles
 
@@ -61,20 +67,24 @@ skills/scrollscenes/
 ├── LICENSE                       MIT
 ├── references/
 │   ├── modes-and-intake.md       step depth and playbook per mode, intake, approvals
+│   ├── migrate-to-0.3.0.md       what an older project has to add
 │   ├── polish.md                 Polish mode on one page
-│   ├── brand-audit.md            reading a brand, or defining a new one
+│   ├── brand-audit.md            reading a brand, or the brand kit when there is none
 │   ├── reference-teardowns.md    how to hunt and measure, plus saved teardowns
-│   ├── story-framework.md        story core, spine, thread, beats
+│   ├── story-framework.md        story core, centerpiece, spine, thread, beats
 │   ├── copywriting.md            one idea per scene, voice, CTA wording
 │   ├── immersion-levels.md       L1-L5, guardrails, the budget table
-│   ├── design-plan.md            the plan to review before any code
+│   ├── design-plan.md            three directions, then the plan to review before any code
 │   ├── anti-slop.md              generic-design tells and the craft floor
 │   ├── asset-pipeline.md         storyboard, sources, compression targets
-│   ├── build-recipes.md          forms, pinned scenes, drawn scenes, fonts
+│   ├── build-recipes.md          stack, phone-first CSS, forms, pinned scenes, drawn scenes, fonts
+│   ├── frame-sequence-scrub.md   film that follows the scroll, L4 and L5
+│   ├── gsap-scroll-scenes.md     ScrollTrigger for the L4 and L5 scenes CSS cannot carry
 │   ├── motion-rules.md           whether and how things move
+│   ├── interface-feel.md         hover, press, focus, and targets that stay still
 │   ├── animation-patterns.md     product moments worth animating
 │   ├── seo-and-ai-agents.md      HTML, metadata, JSON-LD, llms.txt
-│   ├── qa-and-polish.md          fix order, look-and-fix loop, conversion, uniqueness gate
+│   ├── qa-and-polish.md          fix order, look-and-fix loop, polish round, ambition review, uniqueness gate
 │   ├── checklists.md             lists to tick off
 │   ├── recording.md              scroll videos and before/after clips
 │   └── styles.md, style-light-saas.md   pointers to the new style folders
@@ -83,18 +93,28 @@ skills/scrollscenes/
 │   └── ss-01-canopy/ ... ss-06-fresco/   STYLE.md and tokens.css
 ├── scripts/                      each one explains itself with --help
 │   ├── brand-audit.mjs           measure a brand, draft brand.md
-│   ├── teardown.mjs              measure reference sites
-│   ├── plan-check.mjs            find gaps in the plan files
+│   ├── export-design-md.mjs      brand.md or a URL to DESIGN.md
+│   ├── teardown.mjs              measure reference sites, and the chosen direction's up close
+│   ├── directory-flags.mjs       what not to borrow from a directory of pages
+│   ├── plan-check.mjs            find gaps in the plan: confirmed ICP and brand kit, phone first, credit cap, direction, centerpiece
+│   ├── copy-check.mjs            six questions, proof, a clear action
 │   ├── serve.mjs                 preview a build with gzip
 │   ├── compress-media.sh
 │   ├── qa.mjs                    runs the checks below, one gate line
-│   ├── weight-check.mjs, seo-copy-check.mjs, visual-qa.mjs, craft-lint.mjs, brand-match.mjs, kept-check.mjs, anti-slop-check.mjs
+│   ├── weight-check.mjs, inp-check.mjs, seo-copy-check.mjs, visual-qa.mjs, craft-lint.mjs, brand-match.mjs, kept-check.mjs, anti-slop-check.mjs
+│   ├── ambition-check.mjs        climax against hero, every section on a phone, and the second act
 │   ├── lock-check.py, product-check.mjs   generated art: alignment, and the same product everywhere
 │   ├── motion-sheet.mjs          dense frames of the scroll, to judge timing
+│   ├── cross-browser-check.mjs   smoke pass in WebKit and Firefox
+│   ├── eval-matrix.mjs           compare pages for one brief, for testing the skill
+│   ├── frames.sh                 frame sequences for a scroll scrub, estimate first
 │   ├── record.mjs                scroll videos
 │   └── lib/                      shared code, not commands
-├── assets/                       templates: intake, brand, story, design plan, QA notes, llms.txt
-└── evals/evals.json              four fictional briefs with expected behavior
+├── assets/                       templates: intake, brand, brand kit, story, design plan, QA notes, llms.txt
+├── recipes/                      17 short cards with code: eight signature moves, three for the second act, one scene per style
+└── evals/
+    ├── evals.json                four fictional briefs with expected behavior
+    └── README.md                 compare runs with scripts/eval-matrix.mjs
 ```
 
 ## License

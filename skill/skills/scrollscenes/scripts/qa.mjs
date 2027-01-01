@@ -3,6 +3,7 @@
 //
 // Usage:
 //   node qa.mjs <url or built folder> --level <L1..L5> --cta "<button text>" [options]
+//   Two labels for the same action: --cta "Follow to unlock,Unlock free"
 // Options:
 //   --out <dir>       where reports and screenshots go (default: qa)
 //   --project <dir>   working files (default: scrollscenes). brand.md and copy.md are used when found
@@ -15,9 +16,9 @@
 //                     --before as WARN, and lists files and text that changed (needs --before)
 //   --style <SS-NN>   for the craft lint. Without it, the style named first in design-plan.md is used
 //   --demo            unpublished page: noindex is allowed, canonical is only a warning
-//   --only <a,b>      run some of: weight, seo, visual, craft, brand, kept, slop
+//   --only <a,b>      run some of: weight, inp, seo, visual, craft, brand, kept, slop, ambition
 //
-// A folder is served locally with gzip while the checks run. A full run takes 1 to 4 minutes, longer
+// A folder is served locally with gzip while the checks run. A full run takes 2 to 5 minutes, longer
 // in polish mode, which also checks the old page. Run it in the background on a slow machine.
 // Writes <out>/report.md, <out>/report.json, one .txt and .json per check, and the screenshots.
 //
@@ -25,20 +26,32 @@
 //   FAIL  Must-pass. One is enough for GATE: FAIL. Cannot be overruled.
 //   WARN  Fix it, or overrule it with a written reason in <project>/qa-notes.md, one line each:
 //           waive: <start of the check name> | <reason>
-//         It then shows as WAIVED. Patterns on the "Allowed patterns:" line of brand.md are waived already.
+//         It then shows as WAIVED. A check about a pinned scene that covers text on a phone needs its
+//         full name, scene and screen included, so one line cannot hide the next one. Patterns on the "Allowed patterns:" line of brand.md are waived already.
 //   NOTE  Worth knowing, never blocks.
+// Ambition, L2 to L5, not in Polish: ambition-check.mjs measures whether the climax keeps the treatment and the strength of the hero,
+// and whether every section keeps its scene on a phone. Must-pass, whatever a waiver, a marker in the HTML or a reviewer says.
+// It also warns when less than three fifths of the stretch from 50% to 85% of the scroll perform.
+// A full run also reads the "Ambition review" in qa-notes.md (not in Polish). No verdict is a WARN. A verdict of
+// FAIL is a FAIL. So is a PASS that is narrow, leaves a question open, or contradicts an answer or a measured failure.
+// Clarity, Simplicity, Visual enough and Mobile first need PASS and a picture at every level. In Polish they are read from the "Fresh review".
+// Polish round, in every mode: a full run and --only ambition read "## Polish round" in qa-notes.md. Every area needs a line, and the
+// full run after it is the rerun. So the order is: run, fix, polish, run once more, review. Full runs are listed in <out>/runs.json.
+// Missing is a WARN, and a FAIL when a review is already written down. No waiver counts.
 // The line before the last counts the tiers. The last line is GATE: PASS or GATE: FAIL.
 // Exit code 0 = PASS, 1 = FAIL, 2 = error.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { fatal, hostLoad, parse, toUrl, writeJson } from './lib/common.mjs';
+import { PHONE, SCORED, judge, judgePolish, judgeRound } from './lib/review.mjs';
 import { serve } from './lib/serve.mjs';
 
 const { pos, opts } = parse(import.meta.url, { values: ['--level', '--cta', '--out', '--project', '--brand', '--copy', '--before', '--mode', '--style', '--only'], flags: ['--demo'], min: 1 });
 const here = path.dirname(fileURLToPath(import.meta.url)), out = path.resolve(opts.out || 'qa'), project = opts.project || 'scrollscenes';
-const all = ['weight', 'seo', 'visual', 'craft', 'brand', 'kept', 'slop'], only = opts.only ? opts.only.split(',') : all, mode = (opts.mode || '').toLowerCase(), changes = ['polish', 'upgrade', 'overhaul'].includes(mode);
+const all = ['weight', 'inp', 'seo', 'visual', 'craft', 'brand', 'kept', 'slop', 'ambition'], only = opts.only ? opts.only.split(',') : all, mode = (opts.mode || '').toLowerCase(), changes = ['polish', 'upgrade', 'overhaul'].includes(mode);
 const hasPage = d => fs.existsSync(d) && fs.readdirSync(d).some(f => /\.html?$/i.test(f)), beside = path.join(path.dirname(path.resolve(project)), 'before');
 if (!opts.before && changes && hasPage(beside)) { opts.before = path.relative(process.cwd(), beside) || '.'; console.log('Old page: ' + opts.before); }
 if (only.some(x => !all.includes(x))) fatal('--only accepts ' + all.join(', '));
@@ -62,17 +75,21 @@ const run = (id, script, args, dir = out) => new Promise(done => {
   p.on('close', code => {
     fs.writeFileSync(path.join(dir, id + '.txt'), text);
     let checks = [], brandFrom;
-    try { const j = JSON.parse(fs.readFileSync(json, 'utf8')); brandFrom = j.brandFrom || j.brand?.from; checks = j.checks.map(c => ({ name: c.name, status: c.status || (c.ok ? 'PASS' : c.hard ? 'FAIL' : 'WARN'), detail: c.detail || '', ...(c.items ? { items: c.items } : {}) })); } catch {}
+    try { const j = JSON.parse(fs.readFileSync(json, 'utf8')); brandFrom = j.brandFrom || j.brand?.from; checks = j.checks.map(c => ({ name: c.name, status: c.status || (c.ok ? 'PASS' : c.hard ? 'FAIL' : 'WARN'), detail: c.detail || '', ...(c.items ? { items: c.items } : {}), ...(c.exact ? { exact: true } : {}) })); } catch {}
     if (code === 2 || !checks.length) checks = [{ name: script + ' did not finish', status: 'FAIL', detail: text.trim().split('\n').slice(-2).join(' ') }];
     done({ id, checks, brandFrom });
   });
 });
 const cta = opts.cta ? ['--cta', opts.cta] : [], start = Date.now(), suites = [];
 const weight = u => ['weight-check.mjs', [u, '--level', (opts.level || 'L4').toUpperCase(), ...cta]];
-// Weight runs alone, because it also times the page. The others do not depend on timing.
+const inp = u => ['inp-check.mjs', [u, ...cta]];
+// Weight and INP run alone, because they time the page. The others do not depend on timing.
 if (only.includes('weight')) suites.push(await run('weight', ...weight(url)));
+if (only.includes('inp')) suites.push(await run('inp', ...inp(url)));
 const craft = u => ['craft-lint.mjs', [u, ...(opts.level ? ['--level', opts.level] : []), ...(style ? ['--style', style] : []), ...(mode ? ['--mode', mode] : []), ...(brand ? ['--brand', brand] : [])]];
+const cinematic = mode !== 'polish' && !/^L1$/i.test(opts.level || '');
 const rest = [
+  only.includes('ambition') && cinematic && (() => run('ambition', 'ambition-check.mjs', [url, '--out', out, ...(opts.level ? ['--level', opts.level] : []), ...cta])),
   only.includes('visual') && (() => run('visual', 'visual-qa.mjs', [url, '--out', out, ...cta])),
   only.includes('seo') && (() => run('seo', 'seo-copy-check.mjs', [url, ...(copy ? ['--copy', copy] : []), ...(opts.demo ? ['--demo'] : [])])),
   only.includes('craft') && (() => run('craft', ...craft(url))),
@@ -87,6 +104,7 @@ if (mode === 'polish') {
   const dir = path.join(out, 'before'); fs.mkdirSync(dir, { recursive: true });
   const old = [], jobs = [];
   if (only.includes('weight')) jobs.push(() => run('weight', ...weight(before), dir));
+  if (only.includes('inp')) jobs.push(() => run('inp', ...inp(before), dir));
   if (only.includes('visual')) jobs.push(() => run('visual', 'visual-qa.mjs', [before, '--out', dir, ...cta], dir));
   if (only.includes('seo')) jobs.push(() => run('seo', 'seo-copy-check.mjs', [before, ...(opts.demo ? ['--demo'] : [])], dir));
   if (only.includes('craft')) jobs.push(() => run('craft', ...craft(before), dir));
@@ -110,28 +128,51 @@ if (mode === 'polish') {
   ] });
   const kb = id => { try { return JSON.parse(fs.readFileSync(path.join(id, 'weight.json'), 'utf8')).results.mobile.firstBytes / 1024; } catch { return null; } };
   const a = kb(out), b = kb(dir);
-  if (a != null && b != null) suites.find(s => s.id === 'weight').checks.push({ name: 'polish adds at most 100 KB to the mobile first load', status: a - b <= 100 ? 'PASS' : 'FAIL', detail: `${Math.round(b)} KB before, ${Math.round(a)} KB now` });
+  if (only.includes('weight') && a != null && b != null) suites.find(s => s.id === 'weight').checks.push({ name: 'polish adds at most 100 KB to the mobile first load', status: a - b <= 100 ? 'PASS' : 'FAIL', detail: `${Math.round(b)} KB before, ${Math.round(a)} KB now` });
 }
 open.forEach(s => s.close());
 if (only.includes('kept') && changes && !opts.before) suites.push({ id: 'kept', checks: [{ name: 'kept content', status: 'WARN', detail: 'no old page to compare with. Pass --before' }] });
 if (only.includes('brand') && !brand) suites.push({ id: 'brand', checks: [{ name: 'brand match', status: 'FAIL', detail: `no brand file. Finish Step 2, or pass --brand` }] });
 
-const order = suites.sort((a, b) => (all.indexOf(a.id) + 9) % 9 - (all.indexOf(b.id) + 9) % 9), list = order.flatMap(s => s.checks.map(({ items, ...c }) => ({ suite: s.id, ...c })));
+const order = suites.sort((a, b) => (all.indexOf(a.id) + 99) % 99 - (all.indexOf(b.id) + 99) % 99), list = order.flatMap(s => s.checks.map(({ items, ...c }) => ({ suite: s.id, ...c })));
 
 // ---------- written waivers and the review record ----------
 const notesFile = path.join(project, 'qa-notes.md'), notes = fs.existsSync(notesFile) ? fs.readFileSync(notesFile, 'utf8').replace(/<!--[\s\S]*?-->/g, '') : '', squash = s => s.toLowerCase().replace(/[`*"]/g, '').replace(/\s+/g, ' ').trim();
 for (const [, what, why] of notes.matchAll(/^\s*(?:[-*]\s+)?waive:\s*([^|\n]+)\|\s*(.*)$/gim)) {
   if (what.trim().startsWith('<')) continue; // the template's example
-  const w = squash(what), hit = w.length < 6 ? [] : list.filter(c => [c.name, `${c.suite}: ${c.name}`].some(x => squash(x).startsWith(w)) || c.name.includes(`[${w}]`)), say = detail => list.push({ suite: 'waiver', name: what.trim(), status: 'NOTE', detail });
+  const w = squash(what), hit = w.length < 6 ? [] : list.filter(c => [c.name, `${c.suite}: ${c.name}`].some(x => (c.exact ? squash(x) === w : squash(x).startsWith(w))) || c.name.includes(`[${w}]`)), say = detail => list.push({ suite: 'waiver', name: what.trim(), status: 'NOTE', detail });
   if (why.trim().length < 20) say('not used: the reason is missing or too short');
   else if (hit.some(c => c.status === 'FAIL')) say('not used: a must-pass check cannot be overruled');
-  else if (!hit.length) say('matches no check in this run');
+  else if (!hit.length) say(list.some(c => c.exact && squash(c.name).startsWith(w)) ? 'not used: this check needs its full name, with the scene and the screen' : 'matches no check in this run');
   else for (const c of hit) if (c.status === 'WARN') { c.status = 'WAIVED'; c.detail = `${why.trim()} (was: ${c.detail})`; }
 }
 if (all.every(x => only.includes(x))) {
-  const review = (notes.split(/^##\s+Fresh review.*$/im)[1] || '').split(/^##\s/m)[0], asked = ['Seen before', 'Clean', 'Carried', ...(changes ? ['Old page did better'] : [])];
+  const review = (notes.split(/^##\s+Fresh review.*$/im)[1] || '').split(/^##\s/m)[0], asked = ['Seen before', 'Clean', 'Carried', ...(changes ? ['Old page did better'] : []), ...(mode === 'polish' ? [] : [...SCORED, PHONE])];
   const open = asked.filter(q => !new RegExp(`^\\s*[-*]?\\s*\\**${q}\\**:\\**[ \\t]*\\S.{9,}`, 'im').test(review));
   if (open.length) list.push({ suite: 'review', name: 'fresh review is recorded', status: 'NOTE', detail: `no answer in ${notesFile} for: ${open.join(', ')}. See qa-and-polish.md` });
+}
+// Polish has no ambition review: its fresh review carries the three scores and the phone verdict, in a full run and with --only ambition.
+if (mode === 'polish' && only.includes('ambition')) for (const c of judgePolish(notes, { file: notesFile })) list.push({ suite: 'review', name: 'clarity, simplicity, visual enough and mobile first', ...c });
+// Ambition: the measured checks and the reviewer's record, in a full run and with --only ambition.
+if (mode !== 'polish' && only.includes('ambition')) {
+  // Credits: what was allowed, and what was spent.
+  const num = s => { const n = s?.replace(/(\d)[,. ](?=\d{3}\b)/g, '$1').match(/\d+/)?.[0]; return n == null ? null : +n; }, line = (md, name) => md.match(new RegExp(`^\\s*[-*]?\\s*\\**${name}[^:\\n]{0,30}:\\**[ \\t]*([^<\\n]+)$`, 'im'))?.[1];
+  const plans = ['intake.md', 'design-plan.md'].map(f => path.join(project, f)).filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n'), cap = num(line(plans, 'Magnific credit cap')), spent = num(line(notes, 'Magnific credits spent'));
+  if (spent == null) list.push({ suite: 'review', name: 'credits spent are logged', status: 'NOTE', detail: `write "- Magnific credits spent: <number>" in ${notesFile}, 0 if none` });
+  else list.push({ suite: 'review', name: 'credits spent are logged', status: cap != null && spent > cap ? 'WARN' : 'PASS', detail: `${spent} spent${cap == null ? ', no cap written down' : `, cap ${cap}`}` });
+  const measured = list.filter(c => c.suite === 'ambition' && c.status === 'FAIL').map(c => c.name);
+  for (const c of judge(notes, { level: opts.level, measured, file: notesFile })) list.push({ suite: 'review', name: 'ambition review', ...c });
+}
+// The polish round, and that the checks ran again after it. This run counts as that one, so there is never a need for a third.
+const everything = all.every(x => only.includes(x)), log = path.join(out, 'runs.json'), print = fingerprint(pos[0]);
+let runs = []; try { const old = JSON.parse(fs.readFileSync(log, 'utf8')); if (Array.isArray(old)) runs = old; } catch {} // none yet, or not readable
+if (only.includes('ambition')) list.push({ suite: 'review', name: 'polish round, then the checks again', ...judgeRound(notes, { runs, print, full: everything, file: notesFile }) });
+/** One short value for all files of a built folder, without the reports and the working files. An address has none. */
+function fingerprint(target) {
+  const p = path.resolve(target); if (/^https?:/i.test(target) || !fs.existsSync(p)) return null;
+  const base = fs.statSync(p).isDirectory() ? p : path.dirname(p), skip = [out, path.resolve(project), beside], hash = createHash('sha256');
+  const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) { const f = path.join(d, e.name); if (e.name.startsWith('.') || e.name === 'node_modules' || skip.includes(f)) continue; if (e.isDirectory()) walk(f); else if (e.isFile()) hash.update(path.relative(base, f) + '\0').update(fs.readFileSync(f)); } };
+  walk(base); return hash.digest('hex').slice(0, 16);
 }
 const n = s => list.filter(c => c.status === s).length, pass = !n('FAIL'), load = hostLoad();
 const partial = all.filter(x => !only.includes(x));
@@ -149,6 +190,8 @@ ${tiers}
 - Page: ${/^https?:/i.test(pos[0]) ? pos[0] : '`' + pos[0] + '`'}
 - Level: ${opts.level || 'not given'}${mode ? `. Mode: ${mode}` : ''}. Brand: ${brand || 'none'}${brandFrom ? ` (values from ${brandFrom})` : ''}. Copy: ${copy || 'none'}
 - Date: ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC, ${Math.round((Date.now() - start) / 1000)} s, ${load.text}${load.busy ? '. **Busy machine: LCP is not reliable.**' : ''}
+- Weights: bytes over the network, headers included, cache off. ${/^https?:/i.test(pos[0]) ? 'Compression as the host sends it' : 'Served from the folder with gzip'}. Files and unpacked sizes are in weight.txt
+- Numbers printed on the page must come from this run, and only if the machine was quiet
 - Not covered here: Lighthouse, taste, the uniqueness gate, whether the CTA leads somewhere
 
 ${[['FAIL', 'Must-pass: fix these'], ['WARN', `Warn: fix, or overrule with a reason in ${notesFile}`], ['WAIVED', 'Waived with a reason'], ['NOTE', 'Notes: they never block']].map(([s, title]) => `## ${title}\n${list.filter(c => c.status === s).map(c => `- **${s}** ${c.suite}: ${c.name}. ${c.detail}`).join('\n') || 'Nothing.'}\n`).join('\n')}
@@ -158,6 +201,7 @@ ${[['FAIL', 'Must-pass: fix these'], ['WARN', `Warn: fix, or overrule with a rea
 ${list.map(c => `| ${c.suite} | ${cell(c.name)} | ${c.status} | ${cell(c.detail).slice(0, 160)} |`).join('\n')}
 `);
 writeJson(path.join(out, 'report.json'), { gate: pass ? 'PASS' : 'FAIL', target: pos[0], level: opts.level, mode, load, partial, tiers: { mustPassFailed: n('FAIL'), warnOpen: n('WARN'), warnWaived: n('WAIVED'), notes: n('NOTE') }, checks: list });
+if (everything) writeJson(log, [...runs, { date: new Date().toISOString(), gate: pass ? 'PASS' : 'FAIL', print }].slice(-50));
 for (const s of ['FAIL', 'WARN', 'WAIVED', 'NOTE']) for (const c of list) if (c.status === s) console.log(`${c.status}  ${c.suite}: ${c.name}${c.detail ? ': ' + c.detail : ''}`);
 console.log('Report: ' + path.join(path.relative(process.cwd(), out) || '.', 'report.md'));
 if (n('WARN')) console.log(`Open warnings: fix each one, or add a line to ${notesFile}: waive: <check name> | <reason>`);

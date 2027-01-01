@@ -1,6 +1,7 @@
 # Brand sheet: <brand>
 
 - Source: <URLs audited, or "new brand">
+- Brand status: <"existing with a logo: its file or address", "existing without a logo", or "new". The last two need brand-kit.md, confirmed by the user, before this sheet is finished>
 - Date: <YYYY-MM-DD>
 - Method: <Playwright computed styles / files from the user / defined in this project>
 
@@ -38,11 +39,12 @@ Contrast: ink on background <x:1>, muted on background <x:1>, text on accent <x:
 | Body | | | | |
 | Button | | | | |
 
-Font files and licenses:
+Font files and licenses: <files you host, license, source. New brand: the chosen pairing from brand-kit.md>
 
 ## Shape and space
 - Radius, cards and buttons:
 - Borders and shadows:
+- Spacing scale: <one list in px, such as 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160>
 - Section padding, desktop and mobile:
 - Container width:
 
@@ -52,7 +54,7 @@ Font files and licenses:
 - Hover and press:
 
 ## Logo, mascot and imagery
-- Files:
+- Files: <logo for light ground, for dark ground, favicon, social card. Existing brand: the original files with their addresses. New: the chosen SVG from brand-kit.md>
 - Rules (never recolor, never redraw):
 - Image style:
 

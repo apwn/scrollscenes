@@ -5,7 +5,8 @@
     "url": "https://x.com/ThomasKanze"
   },
   "metadata": {
-    "description": "Landing pages that tell a story as you scroll, start from the real brand, and stay fast on phones"
+    "description": "Landing pages that tell a story as you scroll, start from the real brand, and stay fast on phones",
+    "version": "0.3.0"
   },
   "plugins": [
     {

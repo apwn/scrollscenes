@@ -5,9 +5,27 @@
 - Stakes: <what goes wrong if nothing changes: a time, a number, a moment>
 - Turn: <what changes things, and the true fact behind it>
 - Payoff: <how it ends, what the visitor gets>
+- Centerpiece: <L2 to L5: the one monumental element or world the visitor will remember. Seen in the first 3 seconds, and again at the climax>
+- Transformations, 3 to 5:
+  1. <what happens to it as the visitor scrolls, and what that says>
+  2. <what happens next>
+  3. <what happens at the climax>
+- Second act: <between 50% and 85% of the scroll: what is held, changes or can be used there, on the phone first, then on the desktop. L1 and L2: the two live demos>
 - Travelling thread: <one object, person or record from the hero. How it looks at the start, at the turn, at the end>
 - Screenshot moment: <scene and scroll position. Exactly what is on screen, including the headline>
 - Ending: <the callback, unlock or personal touch beside the final CTA>
+
+## Six questions
+Answer these before anyone sees the copy. An answer nobody can find on the page does not count, so put the exact line from `copy.md` in the last column.
+
+| Question | Answer | Line in the copy |
+|---|---|---|
+| Promise: what changes for the reader? | <answer> | <quoted line> |
+| Problem: what goes wrong today? | <answer> | <quoted line> |
+| Whose problem: who has it, in their own words? | <answer> | <quoted line> |
+| Benefits: what do they get, as results? | <answer> | <quoted line> |
+| Emotion: what should they feel? | <answer> | <quoted line> |
+| Next action: what is the one thing to do now? | <answer> | <the CTA text> |
 
 ## One-paragraph story
 <Who, what is at stake, the turn, the payoff.>

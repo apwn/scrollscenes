@@ -64,6 +64,7 @@ const btn = D.buttons[0];
 const md = `# Brand sheet: ${brand.name}
 
 - Source: ${pos[0]}
+- Brand status: TODO: "existing with a logo: <file>", "existing without a logo" or "new". ${D.logo.images.length ? 'The header has a picture that may be the logo' : D.logo.text ? 'The header has only text. Look if it is set as a wordmark' : 'No logo found in the header'}
 - Date: ${date}
 - Method: Playwright computed styles, 1440 and 390 px (\`brand-audit.mjs\`). Open lines need a person's judgment.
 
@@ -117,6 +118,7 @@ Font files and licenses: TODO
 
 ## Logo, mascot and imagery
 - Logo: ${D.logo.images.map(i => i.src || '(inline ' + i.kind + ')').join(', ') || (D.logo.text ? 'text wordmark "' + D.logo.text + '"' : 'TODO')}
+- Favicon: ${D.logo.icon || 'none linked, try /favicon.ico'}
 - Larger images: ${D.images.filter(i => i.src).slice(0, 6).map(i => i.src.startsWith('data:') ? '(inline image)' : i.src).join(', ') || 'none'}
 - Rules: TODO
 
@@ -132,7 +134,7 @@ TODO: only verified numbers, quotes and customers, each with a source.
 
 ## Patterns the brand uses on purpose
 Checks that look for generic design skip the patterns listed here. Delete the ones that are not deliberate.
-Allowed patterns: ${Object.keys(found).filter(k => !['stock-phrases', 'placeholder-copy'].includes(k)).join(', ') || 'none'}
+Allowed patterns: ${Object.keys(found).filter(k => !['stock-phrases', 'placeholder-copy', 'stand-in-content', 'narrated-ui'].includes(k)).join(', ') || 'none'}
 
 ## CSS
 Load this before the style's \`tokens.css\`.

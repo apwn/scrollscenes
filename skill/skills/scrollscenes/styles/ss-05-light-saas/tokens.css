@@ -15,7 +15,7 @@
   --h1-track: -.04em;
   --h2: clamp(1.75rem, 1.1929rem + 2.286vw, 3.25rem);  /* 52 / 28 */
   --body: clamp(1rem, .9536rem + .19vw, 1.125rem);  /* 18 / 16, line height 1.5 to 1.65 */
-  --section-y: clamp(4rem, 2.1429rem + 7.619vw, 9rem);  /* 144 / 64 */
+  --section-y: clamp(4rem, 2.8857rem + 4.571vw, 7rem);  /* 112 / 64, range 80-144 / 48-80 */
   --radius-card: var(--brand-radius-card, 16px);
   --radius-button: var(--brand-radius-button, 10px);
 }

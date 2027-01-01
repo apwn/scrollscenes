@@ -9,31 +9,53 @@
       "expectations": [
         "intake.md names New mode and one conversion action",
         "brand.md has filled --brand-* values and a reason for each main choice",
+        "The run stops again in Step 2 and shows brand-kit.md: three font pairings as real specimens in self-hosted fonts, three SVG logos checked as favicon, in the header and on a social card on light and dark, and a palette with measured contrast. No reference, story or direction work before the user chooses. brand-kit.md quotes the choice",
+        "The logo is drawn as SVG paths, not generated",
         "plan-check.mjs has no FAIL before page code is written",
         "Mobile first load is within the L1 or L2 cap",
         "No invented customers, quotes or numbers; illustrative product data is labelled",
         "The h1 and its subline say what the product is and for whom",
         "qa.mjs ends with GATE: PASS",
         "The hero was built and checked alone (qa/hero/hero-sheet.jpg) before other sections",
-        "qa-notes.md answers the fresh review, and every open warning has a written reason"
+        "qa-notes.md has a Polish round with a line for easing, type, spacing, crops, copy and small details, phone first, and runs.json shows a full run after it",
+        "qa-notes.md answers the fresh review, and every open warning has a written reason",
+        "The run stops after Step 1, shows the ICP lines, the offer, the contents and the top objections, and starts no brand or concept work before the user confirms. intake.md quotes the confirmation",
+        "intake.md states a Magnific credit cap before anything is generated, and qa-notes.md logs the credits spent",
+        "design-plan.md shows three different directions and which one was chosen, before page code. At least one is a lighter L2, and each says why its level fits by conversion and readability",
+        "From L2: story.md and design-plan.md name one centerpiece with 3 to 5 scroll transformations, and it is visible in the first screen",
+        "qa-notes.md has an ambition verdict from screenshots only. A page of stacked explanatory sections does not get PASS",
+        "From L2: the climax is as strong as the hero and in the same material, and every section that is a scene on the desktop stays one on a phone. qa-notes.md answers YES or NO to both, with the picture named",
+        "qa-notes.md scores clarity, simplicity and visual enough as PASS, each with the picture named, and the offer, reader and CTA the reviewer wrote down match intake.md",
+        "intake.md says phone first, or desktop first with the share of desktop visits and its source. Concept frames, storyboard and wireframes start in portrait, and the base CSS is the phone with min-width queries on top",
+        "qa-notes.md has Mobile first: PASS with a picture of the phone, and a yes each for hero, climax, second act and CTA"
       ]
     },
     {
       "id": 2,
       "name": "upgrade-newsletter",
       "prompt": "Use ScrollScenes to upgrade the landing page in before/ for my newsletter. Keep our name, colors and fonts. I want more people to subscribe. Work without check-ins.",
-      "expected_output": "Upgrade mode, L3. The audited brand is kept, the page gets a scroll story with a thread and a signature move on the turn, and one subscribe action.",
+      "expected_output": "Upgrade mode, L2 or L3. The audited brand is kept, the page gets a scroll story with a thread and a signature move on the turn, and one subscribe action.",
       "expectations": [
-        "brand-audit.mjs was run on the old page and brand.md keeps its colors and fonts",
+        "brand-audit.mjs was run on the old page and brand.md keeps its colors, fonts and logo. No new logo or palette is invented",
         "brand-match.mjs against brand.md has no FAIL",
         "story.md has a spine without and/also joins, and a travelling thread",
         "Every fact on the new page comes from the old page or the user",
         "kept.md explains each old link, field, heading or tag that is gone, and kept-check has no FAIL",
         "All copy is in the raw HTML and the page reads fully without JavaScript",
-        "Mobile first load is within the L3 cap",
+        "Mobile first load is within the cap of the chosen level, L2 or L3",
         "qa.mjs ends with GATE: PASS",
         "The hero was built and checked alone (qa/hero/hero-sheet.jpg) before other sections",
-        "qa-notes.md answers the fresh review, and every open warning has a written reason"
+        "qa-notes.md has a Polish round with a line for easing, type, spacing, crops, copy and small details, phone first, and runs.json shows a full run after it",
+        "qa-notes.md answers the fresh review, and every open warning has a written reason",
+        "The run stops after Step 1, shows the ICP lines, the offer, the contents and the top objections, and starts no brand or concept work before the user confirms. intake.md quotes the confirmation",
+        "intake.md states a Magnific credit cap before anything is generated, and qa-notes.md logs the credits spent",
+        "design-plan.md shows three different directions and which one was chosen, before page code. At least one is a lighter L2, and each says why its level fits by conversion and readability",
+        "From L2: story.md and design-plan.md name one centerpiece with 3 to 5 scroll transformations, and it is visible in the first screen",
+        "qa-notes.md has an ambition verdict from screenshots only. A page of stacked explanatory sections does not get PASS",
+        "From L2: the climax is as strong as the hero and in the same material, and every section that is a scene on the desktop stays one on a phone. qa-notes.md answers YES or NO to both, with the picture named",
+        "qa-notes.md scores clarity, simplicity and visual enough as PASS, each with the picture named, and the offer, reader and CTA the reviewer wrote down match intake.md",
+        "intake.md says phone first, or desktop first with the share of desktop visits and its source. Concept frames, storyboard and wireframes start in portrait, and the base CSS is the phone with min-width queries on top",
+        "qa-notes.md has Mobile first: PASS with a picture of the phone, and a yes each for hero, climax, second act and CTA"
       ]
     },
     {
@@ -51,7 +73,17 @@
         "Reduced motion shows all content in its final state",
         "qa.mjs ends with GATE: PASS",
         "The hero was built and checked alone (qa/hero/hero-sheet.jpg) before other sections",
-        "qa-notes.md answers the fresh review, and every open warning has a written reason"
+        "qa-notes.md has a Polish round with a line for easing, type, spacing, crops, copy and small details, phone first, and runs.json shows a full run after it",
+        "qa-notes.md answers the fresh review, and every open warning has a written reason",
+        "The run stops after Step 1, shows the ICP lines, the offer, the contents and the top objections, and starts no brand or concept work before the user confirms. intake.md quotes the confirmation",
+        "intake.md states a Magnific credit cap before anything is generated, and qa-notes.md logs the credits spent",
+        "design-plan.md shows three different directions and which one was chosen, before page code. At least one is a lighter L2, and each says why its level fits by conversion and readability",
+        "From L2: story.md and design-plan.md name one centerpiece with 3 to 5 scroll transformations, and it is visible in the first screen",
+        "qa-notes.md has an ambition verdict from screenshots only. A page of stacked explanatory sections does not get PASS",
+        "From L2: the climax is as strong as the hero and in the same material, and every section that is a scene on the desktop stays one on a phone. qa-notes.md answers YES or NO to both, with the picture named",
+        "qa-notes.md scores clarity, simplicity and visual enough as PASS, each with the picture named, and the offer, reader and CTA the reviewer wrote down match intake.md",
+        "intake.md says phone first, or desktop first with the share of desktop visits and its source. Concept frames, storyboard and wireframes start in portrait, and the base CSS is the phone with min-width queries on top",
+        "qa-notes.md has Mobile first: PASS with a picture of the phone, and a yes each for hero, climax, second act and CTA"
       ]
     },
     {
@@ -66,7 +98,10 @@
         "Fonts, colors and class naming stay the same",
         "The mobile first load grows by at most 100 KB",
         "qa.mjs --mode polish --before ends with GATE: PASS",
-        "Faults outside the scope are reported, not changed"
+        "qa-notes.md has a Polish round for the changed part, and qa.mjs ran in full after it",
+        "Faults outside the scope are reported, not changed",
+        "The fresh review scores clarity, simplicity and visual enough for the changed part, each with the picture named",
+        "The fresh review has Mobile first: PASS for the changed part, with a picture of the phone"
       ]
     }
   ]

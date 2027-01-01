@@ -54,7 +54,7 @@ The plugin version is called with `/scrollscenes:scrollscenes`.
 ### From the zip
 
 Download it here:
-https://github.com/apwn/scrollscenes/releases/download/v0.2.1/scrollscenes-skill.zip
+https://github.com/apwn/scrollscenes/releases/download/v0.3.0/scrollscenes-skill.zip
 
 It contains one folder, `scrollscenes/`, with `SKILL.md` directly inside. Unpack it into the folder from the table above. If a `scrollscenes/` folder is already there, ask before replacing it.
 
@@ -93,4 +93,4 @@ Call the skill by name: `/scrollscenes` in Claude Code and Cursor, `$scrollscene
 - Overhaul: "Use ScrollScenes to overhaul our landing page. Audit the brand first, then show me the story and the design plan before you write code."
 - New: "Use ScrollScenes to create a landing page for my idea, brand included."
 
-What happens next: the agent confirms the mode and the one action visitors should take, audits the brand, shows the story, copy and plan for approval, then builds and runs the checks. Nothing is published without approval.
+What happens next: the agent confirms the mode, the one action visitors should take, your reader and your offer. It audits the brand, or makes a brand kit if there is none. It shows the story, the copy and three visual directions for approval, then builds and runs the checks. Nothing is published without approval.

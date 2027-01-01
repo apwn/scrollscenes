@@ -36,6 +36,8 @@ export function parse(metaUrl, { values = [], flags = [], min = 0 } = {}) {
   if (pos.length < min) { console.error(usage(metaUrl)); process.exit(2); }
   return { pos, opts };
 }
+/** --cta "Follow to unlock,Unlock free": the main action may change its words on the way. Any of the labels counts. */
+export const labels = s => String(s || '').split(',').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
 export function fatal(msg) { console.error('ERROR: ' + msg); process.exit(2); }
 
 /** Accepts http(s) URLs, or a path to a local HTML file. */
@@ -74,13 +76,14 @@ export function hostLoad() {
 
 // ---------- browser ----------
 
+/** The Playwright of the project, or the one NODE_PATH points to. */
+export function playwright() {
+  for (const base of [process.cwd() + '/', import.meta.url]) for (const name of ['playwright', 'playwright-core']) try { const pw = createRequire(base)(name); if (pw.chromium) return pw; } catch {}
+  fatal('Playwright not found. Run: npm i -D playwright && npx playwright install chromium');
+}
+
 export async function launch(extra = {}) {
-  let chromium;
-  for (const base of [process.cwd() + '/', import.meta.url]) for (const name of ['playwright', 'playwright-core']) {
-    if (chromium) break;
-    try { ({ chromium } = createRequire(base)(name)); } catch {}
-  }
-  if (!chromium) fatal('Playwright not found. Run: npm i -D playwright && npx playwright install chromium');
+  const { chromium } = playwright();
   const tries = [process.env.CHROME_PATH, undefined, '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
   let err;
   for (const executablePath of tries) {

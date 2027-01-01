@@ -29,10 +29,18 @@ Decide by the brand's **voice** first, then by the niche. A dry, precise newslet
 | Most SaaS pages, search-led pages or a small budget | SS-05 Light SaaS |
 | Something made by hand, or restored, from raw to finished | SS-06 Fresco |
 
+## When a page shows several styles
+A gallery, a switcher or a "pick your look" section makes the visitor see demos next to the page itself.
+- **The first demo has the ground of the host page:** a light demo first on a light page, a dark one on a dark page. A flip from light to dark in the first seconds looks like a fault. Put the largest contrast in the middle, where the change is the point.
+- **Check each demo against its name.** A style called "Light" with a dark demo makes both look wrong. Flag it to the user and choose: swap the picture, or show another part of the demo. The Serpkin demo of SS-05 Light SaaS opens on a dark navy hero, because that is the brand: show one of its light scenes, or say so in the caption.
+- One frame size, one crop and one kind of moment for all, or the visitor compares the crops.
+
 ## What a style folder holds
 - `STYLE.md`: level fit, structure, beats, signature touches, references, pitfalls, recipe.
 - `STYLE.md` also has the style's craft defaults: fonts, type, section padding, radii and motion for a brand that has none of its own.
 - `tokens.css`: the same defaults as variables. Colors and fonts always come from the brand sheet through `--brand-*` variables, and the brand's own sizes, radii and easing replace these.
+
+One scene of each style with ready code is in [recipes/](../recipes/README.md).
 
 ## Adding a style (SS-07 and later)
 1. Create `styles/ss-07-<name>/STYLE.md` with the same section headings.

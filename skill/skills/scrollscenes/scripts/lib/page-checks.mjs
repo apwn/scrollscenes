@@ -16,10 +16,10 @@ export const firstScreen = ({ cta, focal }) => {
   const after = h1 ? [...document.querySelectorAll('p')].filter(p => (h1.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING) && !p.closest('[aria-hidden=true], footer') && clean(p.textContent).length >= 20 && p.getBoundingClientRect().height > 6) : [];
   const lede = document.querySelector('[data-lede]') || after[0];
   out.lede = lede ? say(lede, 0.95, box(lede)) : 'no paragraph after the h1'; out.ledeText = lede ? clean(lede.textContent).slice(0, 50) : '';
-  if (cta) {
-    const all = [...document.querySelectorAll('a, button, [role=button], input[type=submit]')].filter(e => clean((e.innerText || e.value || '') + ' ' + (e.getAttribute('aria-label') || '')).toLowerCase().includes(cta.toLowerCase()));
+  if (cta.length) {
+    const all = [...document.querySelectorAll('a, button, [role=button], input[type=submit]')].filter(e => cta.some(c => clean((e.innerText || e.value || '') + ' ' + (e.getAttribute('aria-label') || '')).toLowerCase().includes(c.toLowerCase())));
     const ok = all.some(e => { const b = e.getBoundingClientRect(); if (!shown(e) || share(b) < 0.95) return false; const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!hit && (hit === e || e.contains(hit)); });
-    out.action = ok ? '' : all.length ? 'not on the first screen, or covered' : `no link or button contains "${cta}"`;
+    out.action = ok ? '' : all.length ? 'not on the first screen, or covered' : `no link or button contains "${cta.join('" or "')}"`;
   }
   const marked = document.querySelector(focal || '[data-focal]'); out.marked = !!marked;
   if (marked) { const b = marked.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2; out.focal = !shown(marked) ? 'not visible' : share(b) >= 0.6 && x > 0 && x < innerWidth && y > 0 && y < innerHeight ? '' : say(marked, 0.6, b) || 'its center is off screen'; }
@@ -95,6 +95,29 @@ export const heroInVh = () => {
   for (const s of document.styleSheets) try { if (!s.media.mediaText || matchMedia(s.media.mediaText).matches) read(s.cssRules); } catch {}
   els.forEach(e => look(e.style, e, name(e) + ' (style attribute)'));
   return [...new Set(found.filter(f => !fine.has(f.e)).map(f => f.text))];
+};
+
+/**
+ * content-visibility: auto on something that a clip-path uncovers. Chrome does not paint what is clipped away, so the
+ * reveal opens on an empty layer. Run it at several scroll positions: scripts write the clip only while they need it.
+ */
+export const unpaintedReveals = () => {
+  const auto = [...document.querySelectorAll('body *')].filter(e => getComputedStyle(e).contentVisibility === 'auto'); if (!auto.length) return [];
+  const name = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : e.classList[0] ? '.' + e.classList[0] : ''), seen = (window.__clips ??= new Map());
+  const animated = new Set(document.getAnimations().filter(a => a.effect?.getKeyframes?.().some(k => k.clipPath)).map(a => a.effect.target)), out = [];
+  for (const e of auto) for (let p = e; p && p !== document.body; p = p.parentElement) {
+    const s = getComputedStyle(p), list = seen.get(p) || seen.set(p, new Set()).get(p); list.add(s.clipPath);
+    const moves = list.size > 1 || animated.has(p) || /clip-path/.test(s.transitionProperty), clipped = [...list].some(c => c !== 'none');
+    if (moves || clipped) { out.push({ status: moves ? 'FAIL' : 'WARN', text: p === e ? `${name(e)} is clipped itself` : `${name(e)} inside the clipped ${name(p)}` }); break; }
+  }
+  return out;
+};
+
+/** Copy in a pinned scene that visibility: hidden takes away from screen readers while another layer shows. */
+export const hushedLayers = () => {
+  const off = e => getComputedStyle(e).visibility === 'hidden', name = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : e.classList[0] ? '.' + e.classList[0] : '');
+  const stages = [...document.querySelectorAll('body *')].filter(e => getComputedStyle(e).position === 'sticky' && e.getBoundingClientRect().height > innerHeight * 0.6);
+  return [...new Set(stages.flatMap(s => [s, ...s.querySelectorAll('*')]).filter(e => off(e) && !off(e.parentElement) && e.textContent.trim().length > 20 && !e.closest('[inert], [aria-hidden=true], [hidden], dialog, nav, [role=dialog], [role=menu]')).map(name))];
 };
 
 /** Canvases that a screen reader meets without a name. */

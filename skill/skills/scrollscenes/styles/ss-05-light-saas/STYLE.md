@@ -62,7 +62,7 @@ Only for what the brand does not decide. Sizes are desktop / phone in px. Values
 |---|---|
 | Fonts | Switzer or General Sans for both. Geist Mono for code |
 | h1 | L2, 72 / 36, or L1, 52 / 32 |
-| Section padding | L2: 144 / 64. L1: 128 / 64 |
+| Section padding | Start at 112 / 64. Anything from 80 to 144 on desktop and 48 to 80 on a phone is fine: dense product sections low, story scenes high |
 | Radii | Cards 12 to 24 px, controls 10 px or a pill |
 | Motion | Controls 160 ms `--ease-ui`. Reveals 400 to 650 ms `--ease-reveal`, once |
 

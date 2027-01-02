@@ -44,6 +44,15 @@ The script finds missing answers and missing lines. It cannot tell a strong line
 
 ## Keeping it selling
 - The first screen says what this is and who it is for, even inside a poetic line. A visitor from an ad should understand the offer in 5 seconds.
+- **The h1 states the promise:** it names the reader and what they get. The brand name alone is a label, and it already stands in the header.
+
+  | Only the name | A promise |
+  |---|---|
+  | Harbour Letter | One letter a week for people who miss the water |
+  | Welcome to Loft & Line | Dry your washing on the ceiling and get your floor back |
+
+  `content-check.mjs` warns when the h1 is only the name (`brand-h1`). It cannot tell a strong promise from a weak one.
+- Few words in the hero: headline, one line, the action. What does not fit there is a later scene.
 - Name the product or place early (wordmark plus a plain descriptor).
 - Proof scenes use real details: real features, real rooms, real issues, real projects.
 - The quiet link in the header uses the same words as the main ask, so the action is always recognizable.
@@ -82,6 +91,17 @@ The main ask (sign up, follow, buy, book, unlock) lives in **one clear place**. 
 - Add a small reassurance near the main ask only if true ("No card needed", "Free weekly letter").
 - Secondary actions are visually quieter links, not competing buttons.
 
+## Promise only what is set up
+- The thank-you page and the success message say what really happens next. "Check your inbox" only if a mail is sent, and you have seen it arrive.
+- Is the welcome mail switched off or not wired? "You're on the list. The next letter comes on Tuesday."
+- No "free with signup" for something anyone can read without it. Say what the signup adds: "Every issue is public. Sign up to get it on Tuesday morning."
+- Not connected yet? Say so on the page: "This is a preview. Nothing is sent."
+
+`content-check.mjs` compares such lines with the form's address (`promise`): a placeholder behind a promise fails, an empty action warns. It cannot see whether a mail arrives, or whether content is already public. Check both by hand.
+
+## Placeholders
+One mark for everything that is still open: **`TODO:` and what is missing**, as in `TODO: price per night, from Ana`. No TBD, "xxx", lorem ipsum or invented stand-in. List them in `qa-notes.md`, "Open before launch", and tell the user before anything ships. `content-check.mjs` finds them in the text, the attributes, `llms.txt` and the sitemap (`leftover`, must-pass), in comments (warning), and example.com wherever the real domain belongs.
+
 ## Scene copy template (copy.md)
 
 ```markdown
@@ -119,7 +139,8 @@ Headline plus subline is the rule for story scenes. A facts scene (rooms, prices
 - [ ] The problem comes before the benefits.
 - [ ] Real proof, or the product at work, sits within one screen below the first CTA.
 - [ ] One idea per scene; headline plus optional subline only.
-- [ ] First screen says what it is and who it is for.
+- [ ] First screen says what it is and who it is for. The h1 is a promise, not the brand name.
+- [ ] No promise of a mail, download or access that is not set up. No "free with signup" for public content.
 - [ ] Voice is consistent and fits the brand.
 - [ ] No invented proof or numbers.
 - [ ] Newsletter or content site: the list in [newsletters.md](newsletters.md).

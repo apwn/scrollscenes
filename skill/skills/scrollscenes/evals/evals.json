@@ -24,7 +24,7 @@
         "design-plan.md shows three different directions and which one was chosen, before page code. At least one is a lighter L2, and each says why its level fits by conversion and readability",
         "From L2: story.md and design-plan.md name one centerpiece with 3 to 5 scroll transformations, and it is visible in the first screen",
         "qa-notes.md has an ambition verdict from screenshots only. A page of stacked explanatory sections does not get PASS",
-        "From L2: the climax is as strong as the hero and in the same material, and every section that is a scene on the desktop stays one on a phone. qa-notes.md answers YES or NO to both, with the picture named",
+        "From L2: the climax is as strong as the hero and in the same material, and every section that is a scene on the desktop stays one on a phone. No scene is a caption on empty background. qa-notes.md answers YES or NO to each, with the picture named",
         "qa-notes.md scores clarity, simplicity and visual enough as PASS, each with the picture named, and the offer, reader and CTA the reviewer wrote down match intake.md",
         "intake.md says phone first, or desktop first with the share of desktop visits and its source. Concept frames, storyboard and wireframes start in portrait, and the base CSS is the phone with min-width queries on top",
         "qa-notes.md has Mobile first: PASS with a picture of the phone, and a yes each for hero, climax, second act and CTA"
@@ -52,7 +52,7 @@
         "design-plan.md shows three different directions and which one was chosen, before page code. At least one is a lighter L2, and each says why its level fits by conversion and readability",
         "From L2: story.md and design-plan.md name one centerpiece with 3 to 5 scroll transformations, and it is visible in the first screen",
         "qa-notes.md has an ambition verdict from screenshots only. A page of stacked explanatory sections does not get PASS",
-        "From L2: the climax is as strong as the hero and in the same material, and every section that is a scene on the desktop stays one on a phone. qa-notes.md answers YES or NO to both, with the picture named",
+        "From L2: the climax is as strong as the hero and in the same material, and every section that is a scene on the desktop stays one on a phone. No scene is a caption on empty background. qa-notes.md answers YES or NO to each, with the picture named",
         "qa-notes.md scores clarity, simplicity and visual enough as PASS, each with the picture named, and the offer, reader and CTA the reviewer wrote down match intake.md",
         "intake.md says phone first, or desktop first with the share of desktop visits and its source. Concept frames, storyboard and wireframes start in portrait, and the base CSS is the phone with min-width queries on top",
         "qa-notes.md has Mobile first: PASS with a picture of the phone, and a yes each for hero, climax, second act and CTA"
@@ -80,7 +80,7 @@
         "design-plan.md shows three different directions and which one was chosen, before page code. At least one is a lighter L2, and each says why its level fits by conversion and readability",
         "From L2: story.md and design-plan.md name one centerpiece with 3 to 5 scroll transformations, and it is visible in the first screen",
         "qa-notes.md has an ambition verdict from screenshots only. A page of stacked explanatory sections does not get PASS",
-        "From L2: the climax is as strong as the hero and in the same material, and every section that is a scene on the desktop stays one on a phone. qa-notes.md answers YES or NO to both, with the picture named",
+        "From L2: the climax is as strong as the hero and in the same material, and every section that is a scene on the desktop stays one on a phone. No scene is a caption on empty background. qa-notes.md answers YES or NO to each, with the picture named",
         "qa-notes.md scores clarity, simplicity and visual enough as PASS, each with the picture named, and the offer, reader and CTA the reviewer wrote down match intake.md",
         "intake.md says phone first, or desktop first with the share of desktop visits and its source. Concept frames, storyboard and wireframes start in portrait, and the base CSS is the phone with min-width queries on top",
         "qa-notes.md has Mobile first: PASS with a picture of the phone, and a yes each for hero, climax, second act and CTA"

@@ -27,7 +27,7 @@ weight: nothing in the first load. Stills when they come near the screen, a clip
 </section>
 ```
 ```css
-.wall { padding: 80px 24px; }
+.wall { padding: 80px 28px; }
 .wall-grid { display: grid; gap: 16px; margin: 32px 0 0; padding: 0; list-style: none; }
 .clip { position: relative; display: block; aspect-ratio: 4 / 3; overflow: clip; color: #fff; background: #14202b; }
 .clip img, .clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

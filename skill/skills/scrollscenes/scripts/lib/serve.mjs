@@ -15,7 +15,12 @@ export function serve(dir, port = 0) {
     if (p !== root && !p.startsWith(root + path.sep)) { res.writeHead(403); return res.end(); }
     if (fs.existsSync(p) && fs.statSync(p).isDirectory()) p = path.join(p, 'index.html');
     else if (!fs.existsSync(p) && fs.existsSync(p + '.html')) p += '.html';
-    if (!fs.existsSync(p)) { res.writeHead(404, { 'content-type': 'text/plain' }); return res.end('not found'); }
+    if (!fs.existsSync(p)) {
+      // Like a real host: the site's own 404.html, or the homepage when a _redirects file sends everything there.
+      const rules = path.join(root, '_redirects'), own = path.join(root, '404.html'), all = fs.existsSync(rules) && /^\s*\/\*\s+\/(index\.html)?\s+200\b/m.test(fs.readFileSync(rules, 'utf8')), page = all ? path.join(root, 'index.html') : own;
+      if (fs.existsSync(page)) { res.writeHead(all ? 200 : 404, { 'content-type': TYPES.html }); return res.end(fs.readFileSync(page)); }
+      res.writeHead(404, { 'content-type': 'text/plain' }); return res.end('not found');
+    }
     const type = TYPES[path.extname(p).slice(1).toLowerCase()] || 'application/octet-stream', size = fs.statSync(p).size;
     const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
     if (range && +range[1] < size) {

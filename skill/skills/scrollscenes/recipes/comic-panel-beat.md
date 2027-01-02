@@ -23,7 +23,7 @@ weight: 10 to 60 KB per panel
 </ol>
 ```
 ```css
-.strip { list-style: none; margin: 0; padding: 48px 20px; display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); overflow: clip; }
+.strip { list-style: none; margin: 0; padding: 48px 28px; display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); overflow: clip; }
 .panel { position: relative; }
 .panel figure { margin: 0; border: 3px solid var(--brand-ink, #1d1b19); border-radius: 12px; overflow: clip; background: var(--brand-bg-alt, #fff); }
 .panel figure img { display: block; width: 100%; height: auto; }

@@ -26,10 +26,10 @@ weight: 2 to 6 KB for the subset font, plus the picture
 ```
 ```css
 @font-face { font-family: "Shout"; src: url("/fonts/shout-black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
-.kinetic-stage { position: relative; display: grid; align-content: center; justify-items: center; gap: 24px; min-height: 100vh; min-height: 100svh; padding: 96px 16px; overflow: clip; isolation: isolate; background: #10181d; color: #fff; text-align: center; }
+.kinetic-stage { position: relative; display: grid; align-content: center; justify-items: center; gap: 24px; min-height: 100vh; min-height: 100svh; padding: 96px 28px; overflow: clip; isolation: isolate; background: #10181d; color: #fff; text-align: center; }
 .kinetic-stage img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 .kinetic-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(75% 60% at 50% 50%, rgb(6 12 16 / .72), rgb(6 12 16 / .35)); }   /* contrast comes from here, not from a text shadow */
-.kinetic h2 { margin: 0; font: 900 clamp(3.25rem, 11.5vw, 13rem) / 1 "Shout", "Arial Black", sans-serif; letter-spacing: -.045em; text-transform: uppercase; }
+.kinetic h2 { margin: 0; font: 900 clamp(3rem, 11.5vw, 13rem) / 1 "Shout", "Arial Black", sans-serif; letter-spacing: -.045em; text-transform: uppercase; }
 .kinetic h2 span { display: block; white-space: nowrap; }
 .kinetic p { margin: 0; max-width: 32ch; font-size: 1.125rem; }
 

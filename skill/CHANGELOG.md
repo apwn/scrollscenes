@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.3.2 (2 January 2027)
+
+Lessons from a stress test and a real newsletter. Some pages that passed 0.3.1 fail now: see "New must-pass checks".
+
+### New rules
+- **No AI labels on images.** "Illustrative AI image" and the like stay off the page. Illustrative data is still labelled.
+- **An image budget that holds.** Plan the images, their cost and a reserve of one image before the first one, and log each with the running total.
+- **One spacing scale** as tokens, 28 to 32 px of side padding on phones (it was 20), set gaps from label to source, and more room before charts.
+- **The curator's take.** Every item has 2 to 4 sentences of its own. Quotes and numbers support it.
+- **The h1 is a promise,** and the hero shows one specific scene with few words.
+- **Forms use the provider's API,** and nobody says that a form works before a mail arrived in a real inbox.
+- **Promise only what is set up,** and mark what is open with `TODO:`.
+- **No empty scenes.** A caption on mostly empty background, without a subject or product, is not a scene. Every review answers it with YES or NO.
+- **At most 2 independent review rounds.** Then the best passing version ships, or the user gets the open issues. A full new build should be done in one working session, with the elapsed time logged and about one image (65 credits) kept.
+
+### New must-pass checks
+- An AI label, badge or caption on an image
+- More credits spent than the cap, or any without a cap. This was a warning
+- TODO, TBD, FIXME or lorem ipsum on any page, in an attribute, `llms.txt`, `robots.txt` or the sitemap
+- A promised mail, download or access behind a form with a placeholder address
+- A missing address that answers 200, or shows the homepage
+- A source link on its own line with a tap area under 44 px on a phone
+- example.com as the address of a live page
+- Text under 24 px from the left or right edge of a 390 px phone, in full-bleed scenes too (craft-31). Brand spacing does not excuse it
+- A caption on an even background that fills the phone screen, with nothing else in view (empty-scene)
+- "No empty scene" answered with NO, or not at all, in an ambition review from L2 up
+- A third review round in `qa-notes.md`. It is counted from the notes, so a round that nobody wrote down stays unseen
+
+### New warnings
+- An h1 that is only the brand name, a list item that is only a quote or a number
+- Side padding on a phone of 24 to 27 px or over 40 px, or a few pixels apart between sections (craft-31). The recipes use 28 now
+- A held scene on a phone that is half empty under a strip of picture
+- Controls and links in a sentence under 44 px, tap areas that overlap. The old limit was 24 px
+- A credit log that does not add up, less than one image left before a review passed, no credit plan
+- No 404 page, example.com in a preview, TODO in comments, a promise behind a form without an address
+
+**Why empty scenes are only half automated.** The script fails the clear case. A half-empty scene under a strip of picture measures the same as a good chart above calm paper: 59% even background in the bad one, 53 to 65% in an approved one. A FAIL there would hit good pages, so the script warns and the reviewer must decide.
+
+The local server now answers a missing address as a host would: with your `404.html`, or with the homepage if `_redirects` says so.
+
 ## 0.3.1 (1 January 2027)
 
 Plans from 0.3.0 still pass. A page that asks for the same thing in several places now gets a warning.

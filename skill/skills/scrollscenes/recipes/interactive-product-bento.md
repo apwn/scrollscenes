@@ -54,7 +54,7 @@ weight: under 6 KB, no pictures and no video
 </section>
 ```
 ```css
-.bento { padding: 96px 24px; }
+.bento { padding: 96px 28px; }
 .bento-grid { display: grid; gap: 16px; margin-top: 32px; }
 .cell { display: grid; gap: 16px; align-content: start; min-width: 0; padding: 24px; border: 1px solid var(--brand-line, #c9cfd6); border-radius: 16px; background: var(--brand-card, #fff); }
 .cell h3, .cell h4, .cell p, .cell ul, .cell pre, .cell fieldset { margin: 0; }

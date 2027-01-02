@@ -43,7 +43,7 @@ As a Claude Code plugin, type these inside Claude Code:
 
 Then call it with `/scrollscenes:scrollscenes`.
 
-Or [download the zip](https://github.com/apwn/scrollscenes/releases/download/v0.3.1/scrollscenes-skill.zip) and unpack it into your agent's skills folder. It also uploads to Claude.ai as it is.
+Or [download the zip](https://github.com/apwn/scrollscenes/releases/download/v0.3.2/scrollscenes-skill.zip) and unpack it into your agent's skills folder. It also uploads to Claude.ai as it is.
 
 Folders, a smaller download for slow connections and the tools the check scripts need: [install guide](skill/install.md).
 

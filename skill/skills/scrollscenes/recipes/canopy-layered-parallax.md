@@ -30,7 +30,7 @@ weight: about 150 to 250 KB on a phone if each layer meets its target
 .canopy-view { position: absolute; inset: 0; }
 .canopy-view img { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; }  /* 12% spare on each side */
 .canopy::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(8 16 12 / .8)); }
-.canopy-copy { position: relative; z-index: 1; padding: 24px 24px 64px; max-width: 36rem; }
+.canopy-copy { position: relative; z-index: 1; padding: 24px 28px 64px; max-width: 36rem; }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .canopy { view-timeline: --canopy block; }

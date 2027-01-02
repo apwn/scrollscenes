@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// craft-lint.mjs - 30 checks on type, spacing, shape, motion and feel, with the values it found (Step 8).
+// craft-lint.mjs - 31 checks on type, spacing, shape, motion and feel, with the values it found (Step 8).
 //
 // Usage:
 //   node craft-lint.mjs <url, index.html or folder> [--level <L1..L5>] [--style <SS-NN>] [--mode <mode>]
@@ -16,12 +16,15 @@
 //             four font families
 // Check 30 reads the CSS: more rules in max-width than in min-width queries means that the phone is the exception. It cannot tell
 // which screen was designed first, and it does not read <picture>, container queries or layout done by a script.
+// Check 31 measures at 390 px how far the text of each section stands from the left and the right edge, line by line. Under 24 px is a FAIL, and
+// brand spacing does not excuse it. That holds for full-bleed scenes too: the picture may touch the edge, the text in it may not. It skips cards
+// that stand clear of the edge, sideways rows, fixed bars and [data-exhibit]. 24 to 27 px, over 40 px and values a few pixels apart only warn.
 // Each check ends in an id. Waive a warning in qa-notes.md with it: waive: craft-11 | <reason>
 // Exit code 0 = no FAIL, 1 = FAIL, 2 = error.
 import fs from 'node:fs';
 import { DESKTOP, MOBILE, Report, launch, parse, scrollThrough, toUrl, visit, writeJson } from './lib/common.mjs';
 import { brandOrigin, isFallback, readBrand, readSpacing } from './lib/brand.mjs';
-import { SECTION_RANGE, UNCHOSEN, arm, craft } from './lib/craft.mjs';
+import { SECTION_RANGE, UNCHOSEN, arm, craft, judgeEdges, judgeGutters } from './lib/craft.mjs';
 
 const { pos, opts } = parse(import.meta.url, { values: ['--level', '--style', '--mode', '--brand', '--json'], min: 1 });
 const url = await toUrl(pos[0]), level = (opts.level || '').toUpperCase(), style = (opts.style || '').toUpperCase(), isNew = (opts.mode || '').toLowerCase() === 'new';
@@ -38,7 +41,7 @@ const near = (v, list) => list.some(x => Math.abs(x - v) <= 1);
 
 // ---------- defaults ----------
 const FONT_KB = { L1: 60, L2: 90, L3: 120, L4: 150, L5: 150 };
-const SCALE = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160], SECTION = [80, 112, 144], GUTTER = [20, 40]; // section and gutter values from the same defaults
+const SCALE = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160], SECTION = [80, 112, 144], GUTTER = [20, 28, 40]; // section and gutter values from the same defaults
 
 const browser = await launch(); let m, d, fluid, fluidM, fontBytes = 0, scripted = false;
 try {
@@ -125,6 +128,8 @@ add(29, 'hover, press and focus share at most 3 durations', warn(mixed), mixed, 
 // ---------- phone first ----------
 const sum = k => Object.values(m.widths[k]).reduce((a, b) => a + b, 0), [up, down] = [sum('min'), sum('max')], back = !blind && down >= 3 && down > up ? Object.keys(m.widths.max).map(q => `@media ${q}`) : [];
 add(30, 'base CSS is the phone, larger screens are added with min-width', warn(back), back, blind || `${up} rules in min-width queries, ${down} in max-width`, `. ${down} rules there, ${up} in min-width queries. A desktop-first page waives this with the reason in intake.md`);
+const edges = judgeEdges(m.edges), gutters = judgeGutters(m.gutters, brandSpace);
+add(31, 'text stands 24px or more from both edges on a phone, about 28 to 32px in every section', edges.length ? 'FAIL' : warn(gutters), [...edges, ...gutters], [...new Set(m.gutters.map(g => g.at + 'px'))].join(', ') || (m.edges.length ? `${Math.min(...m.edges.map(e => e.at))}px at the closest` : 'no section text to measure'), edges.length ? '. Under 24px fails. Set one side padding of 28 to 32px' : '');
 if (d.fonts.unreadable) r.add('all stylesheets could be read', 'NOTE', `${d.fonts.unreadable} from another host could not, so their rules were not checked`);
 if (isFallback(brand)) r.add('brand.md has --brand-* values', 'NOTE', brandOrigin(brand));
 r.print();

@@ -26,9 +26,16 @@ If Magnific is not available, say so and use sources 1 and 2, or licensed stock 
 5. **Portrait first, then wide.** Compose every full-screen picture in 9:16 for the phone, and approve that one. The wide version follows with the portrait as its reference (or by extending it), for 16:9 on a desktop. **Minimum resolution:** the portrait at least 585x1266, better 1080 px wide or more. The wide hero as large as the model allows and the budget covers, at least 2048 px wide, like other full-bleed images.
 6. **Give the product one large product moment**, not a row of thumbnails or a small picture in a big empty block. Give each product detail its own image. A detail crop of the same product shot still repeats the product: if the budget does not allow separate shots, tell the user so.
 7. Leave calm, low-detail space where the headline and CTA sit, and name that side in the prompt ("open sky and pale water on the left third"). How to set the text over it is under "Text over photos".
-8. No text, labels, logos or watermarks in the image. No people's faces unless the story needs a person; hands and a figure seen from behind are safer.
+8. No text, labels, logos or watermarks in the image, and **no AI label on it** (see "No AI labels"). No people's faces unless the story needs a person; hands and a figure seen from behind are safer.
 9. Keep the product identical across images (see "Lock the product").
 10. **Quote the total before generating.** Check the cost of each resolution first (for example with Magnific's cost estimate), multiply by the number of images, and tell the user the number of generations and the total credits. On `imagen-nano-banana-3` a 4K generation cost about 145 credits and a 2K generation about 65 (30 Dec 2026). If the total is over budget, a 2K hero is the first saving. Never buy credits without approval.
+
+**No AI labels**
+- A generated picture on the page carries no "Illustrative AI image", "AI-generated", "AI image" or "Made with Magnific": not as a label, badge, caption, tooltip or watermark. A caption says what the picture shows, or there is none.
+- The alt text describes the picture, not how it was made.
+- Illustrative **data** is different: example figures, a made-up inbox or chart keep their "Illustrative example".
+- Honesty comes from the choice of picture. Never pass a generated image off as the real room, dish, customer or result. If visitors would take it for one, use a real photo.
+- `content-check.mjs` fails on such a label (`image-label`). A page that sells AI images puts its sample output in `data-exhibit`.
 
 **Text over photos**
 - Use a soft gradient scrim that fades into the photo, never a solid or white panel.
@@ -46,7 +53,12 @@ If Magnific is not available, say so and use sources 1 and 2, or licensed stock 
 ## Concept frames: three directions before any code (Step 5)
 For Overhaul, New and a major Upgrade. What makes a direction, and how to choose: [design-plan.md](design-plan.md).
 
-1. **Read the cap** in `intake.md`: `- Magnific credit cap: <number>`. No line, no generation.
+1. **Read the cap** in `intake.md`: `- Magnific credit cap: <number>`. No line, no generation. Then write the **credit plan** under it, for the whole project:
+   ```
+   - Magnific credits planned: 520, 3 concept frames x 65 and 5 page images x 65
+   - Magnific credit reserve: 65
+   ```
+   Planned plus reserve stays within the cap. The reserve is one image, unspent, for the fix that always comes. Only the user can give it up. `plan-check.mjs` compares the numbers.
 2. **Quote the round**, then generate. `imagen-nano-banana-3` at 2K is about 65 credits per image:
    - **Full:** 3 directions x 3 portrait frames (hero, mid-scroll climax, conversion moment) = 9 images, **about 585 credits**.
    - **Tight:** 3 directions x 1 portrait hero frame = 3 images, **about 195 credits**. Make the other two frames only for the winner, about 130 more.
@@ -56,7 +68,14 @@ For Overhaul, New and a major Upgrade. What makes a direction, and how to choose
 5. **Ask for the monument.** Name the centerpiece, how much of the frame it fills, the camera height and the light: "a torn paper wall fills the frame from edge to edge, seen from the front, low evening sun through the tear from the right". Generic mood words give a generic picture.
 6. **Climax frames show a changed state** of the same thing, not a second subject.
 7. Save them as `scrollscenes/storyboard/directions/a-hero.png`, `a-climax.png`, `a-convert.png`, and so on, the desktop ones as `b-hero-desktop.png`. `plan-check.mjs` looks for portrait pictures there. Set headline and button over them in HTML, in the brand's font: nobody can judge a page from a bare picture.
-8. **Log it** in `qa-notes.md`: `- Magnific credits spent: 585`, and update it with every later round, failed images included.
+8. **Log every generation** in `qa-notes.md` under "Credit log", right after it ran, failed images included: one row with the cost and the running total. Then update `- Magnific credits spent: 195`.
+   ```
+   | # | What | Credits | Running total |
+   |---|---|---|---|
+   | 1 | A hero, portrait | 65 | 65 |
+   | 2 | B hero, portrait | 65 | 130 |
+   ```
+   Look at the running total before the next one. Would it pass the cap? Stop and ask.
 
 The frames of the winner become the first storyboard frames. Do not pay for them twice.
 

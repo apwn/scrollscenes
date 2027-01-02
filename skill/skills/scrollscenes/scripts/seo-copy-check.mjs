@@ -13,10 +13,13 @@
 //   --demo            the page is an unpublished demo: noindex is allowed and canonical/sitemap are warnings
 //   --json <file>     also write the full result as JSON
 //
+// It also asks for an address that does not exist. 200, or the homepage, is a hard failure [missing-page].
+//
 // Exit code 0 = all hard checks pass, 1 = a hard check failed, 2 = usage/runtime error.
 
 import fs from 'node:fs';
 import { usage } from './lib/common.mjs';
+import { judgeMissing } from './lib/shipping.mjs';
 
 const args = process.argv.slice(2);
 if (args.includes('--help') || args.includes('-h')) { console.log(usage(import.meta.url)); process.exit(0); }
@@ -150,6 +153,12 @@ const sm = await head('/sitemap.xml');
 add('sitemap.xml at site root', sm.status === 200 && /<(urlset|sitemapindex)\b/i.test(sm.body), 'status ' + sm.status, false);
 const rb = await head('/robots.txt');
 add('robots.txt does not block the page', !(rb.status === 200 && /^\s*disallow:\s*\/\s*$/im.test(rb.body)), 'status ' + rb.status, false);
+
+// A missing address must say so. Next to the checked page, so a site in a subfolder is asked inside its folder.
+try {
+  const r = await fetch(new URL('no-such-page-' + Date.now().toString(36), url), { redirect: 'follow' }), homes = [html, (await head('/')).body].filter(Boolean);
+  for (const c of judgeMissing({ status: r.status, type: r.headers.get('content-type') || '', body: await r.text() }, homes)) add(c.name, c.status === 'PASS', c.detail, c.status === 'FAIL');
+} catch (e) { add('a missing address answers 404 [missing-page]', false, 'not checked: ' + e.message, false); }
 
 console.log('SEO / copy check: ' + url + (DEMO ? ' (demo mode)' : ''));
 for (const c of checks) console.log('  ' + (c.ok ? 'PASS' : c.hard ? 'FAIL' : 'WARN') + '  ' + c.name + (c.detail ? ': ' + c.detail : ''));

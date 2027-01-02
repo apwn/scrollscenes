@@ -27,12 +27,12 @@ weight: none beyond the two screens
 ```css
 .paper, .sheet { background: #f4f1ea; color: #111215; }
 .sheet, .under { display: grid; min-height: 100vh; min-height: 100svh; }
-.sheet-in { align-self: center; padding: 96px 24px; max-width: 52rem; }
+.sheet-in { align-self: center; padding: 96px 28px; max-width: 52rem; }
 .sheet-in a { color: inherit; }
 .under { position: relative; align-items: end; overflow: clip; background: #1c2a35; color: #fff; }
 .under img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .under::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(8 12 20 / .8)); }
-.under-in { position: relative; z-index: 1; padding: 64px 24px; }
+.under-in { position: relative; z-index: 1; padding: 64px 28px; }
 .shade, .fiber { display: none; }
 
 .tear.live { display: grid; height: calc(100vh + 170vh); height: calc(100lvh + 170svh); overflow: clip; }

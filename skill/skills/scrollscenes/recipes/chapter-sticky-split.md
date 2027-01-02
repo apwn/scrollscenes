@@ -35,7 +35,7 @@ weight: nothing in the first load. One picture per chapter when the frame comes 
 </section>
 ```
 ```css
-.split { padding: 80px 24px; }
+.split { padding: 80px 28px; }
 .split h2, .split h3, .split p { margin: 0; }
 .chapter { display: grid; gap: 24px; margin-top: 48px; }
 .chapter figure { margin: 0; aspect-ratio: 1; overflow: clip; }
@@ -44,7 +44,7 @@ weight: nothing in the first load. One picture per chapter when the frame comes 
 
 .split.live .split-in { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 48px; }
 .split.live .chapter { display: contents; }                                       /* frames and texts share one grid */
-.split.live figure { grid-area: 1 / 1 / span var(--n) / auto; position: sticky; top: var(--split-top, 0px); z-index: 1; height: 46svh; aspect-ratio: auto; margin-inline: -24px; }
+.split.live figure { grid-area: 1 / 1 / span var(--n) / auto; position: sticky; top: var(--split-top, 0px); z-index: 1; height: 46svh; aspect-ratio: auto; margin-inline: -28px; }
 .split.live .chapter-in { grid-area: var(--i) / 1; align-content: start; min-height: 54svh; padding: 32px 0; }
 .split.live .chapter:first-child .chapter-in { margin-top: 46svh; }               /* the words start under the frame, in a band of their own */
 @media (min-width: 800px) {

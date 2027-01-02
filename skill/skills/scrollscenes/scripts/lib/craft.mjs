@@ -11,6 +11,18 @@ export const SECTION_RANGE = {
   'SS-05': { phone: [48, 80], desktop: [80, 144] }, // a light SaaS page with 144 px everywhere gets long and empty
 };
 
+/** Side padding of a section on a phone. Aim for 28 to 32. Under 24 is a FAIL, 24 to 27 and over 40 a warning. */
+export const PHONE_GUTTER = [28, 40], PHONE_EDGE = 24;
+/** edges: [{ name, at, side, text }] at 390 px: the text of a section that stands closest to an edge. Under 24 px fails, and brand spacing does not excuse it. */
+export const judgeEdges = edges => edges.filter(e => e.at < PHONE_EDGE - 0.5).map(e => `${e.at}px on the ${e.side} "${e.name}"${e.text && e.text !== e.name ? ` ("${e.text}")` : ''}`);
+/** gutters: [{ name, at }] at 390 px. Values from 24 px up that are outside the range, and pairs that are nearly but not quite the same. Returns the warnings. */
+export function judgeGutters(gutters, accepted = []) {
+  const [lo, hi] = PHONE_GUTTER, ok = v => accepted.some(b => Math.abs(b - v) <= 1), out = gutters.filter(g => g.at >= PHONE_EDGE - 0.5 && (g.at < lo - 0.5 || g.at > hi + 0.5) && !ok(g.at)).map(g => `${g.at}px "${g.name}"`);
+  const values = [...new Set(gutters.map(g => g.at))].sort((a, b) => a - b), close = values.filter((v, i) => values.some((w, j) => i !== j && Math.abs(v - w) > 1 && Math.abs(v - w) < 8));
+  if (close.length) out.push(`${close.map(v => `${v}px`).join(', ')} side by side: use one value`);
+  return out;
+}
+
 /** Before any scroll: remember what starts hidden, so an entrance can be told from a state change. */
 export function arm() {
   window.__hidden = new Set([...document.querySelectorAll('body *')].filter(e => +getComputedStyle(e).opacity < 0.1));
@@ -107,6 +119,38 @@ export function craft() {
     const top = side('Top'), bottom = side('Bottom');
     const scene = r.height >= vh * 0.9 && ([...e.querySelectorAll('*')].some(c => getComputedStyle(c).position === 'sticky' && c.getBoundingClientRect().height > vh * 0.6) || chain.some(c => px(getComputedStyle(c).minHeight) >= vh * 0.8 || px(getComputedStyle(c).height) >= vh * 0.99 && !top && !bottom));
     const h = e.querySelector('h1, h2, h3'); out.sections.push({ name: h ? words(h).slice(0, 28) : name(e), top, bottom, scene });
+  }
+  // The side padding of each section: how far its own text stands from the edge. Centered and narrow text, cards and sideways rows say nothing about it.
+  out.gutters = [];
+  for (const e of sections) {
+    const at = copy.filter(t => t.matches('h1, h2, h3, p') && e.contains(t) && !/center|right|end/.test(getComputedStyle(t).textAlign)).filter(t => { const b = t.getBoundingClientRect(); if (b.width < innerWidth * 0.6) return false; for (let p = t; p && p !== e; p = p.parentElement) { const s = getComputedStyle(p); if (/absolute|fixed/.test(s.position) || /auto|scroll/.test(s.overflowX) || isCard(p)) return false; } return true; }).map(t => round(t.getBoundingClientRect().left + px(getComputedStyle(t).paddingLeft)));
+    if (at.length) { const h = e.querySelector('h1, h2, h3'); out.gutters.push({ name: h ? words(h).slice(0, 28) : name(e), at: Math.min(...at) }); }
+  }
+  // The text closest to the left or right edge of the screen, line by line, in every section. Full-bleed scenes count too: the picture may touch the edge, its
+  // text may not. Skipped: a card that stands clear of the edge, sideways rows, fixed bars, pictures of an interface, and lines that run off the screen (visual-qa.mjs has those).
+  const EDGE = 'h1, h2, h3, h4, h5, h6, p, li, dt, dd, blockquote, figcaption', inFlow = (t, e) => {
+    if (!t.closest(EDGE) || t.closest('[data-exhibit], [data-mockup], [role=img]')) return false;
+    for (let p = t; p && p !== e; p = p.parentElement) { const s = getComputedStyle(p), b = p.getBoundingClientRect(); if (s.position === 'fixed' || /auto|scroll/.test(s.overflowX)) return false; if (isCard(p) && b.left >= 8 && b.right <= out.vw - 8) return false; }
+    return true;
+  };
+  const nearest = t => {
+    let l = Infinity, r = Infinity; const tops = new Set(); for (const n of t.childNodes) { if (n.nodeType !== 3 || !n.textContent.trim()) continue; const g = document.createRange(); g.selectNodeContents(n); for (const b of g.getClientRects()) if (b.width > 2) { l = Math.min(l, b.left); r = Math.min(r, out.vw - b.right); tops.add(Math.round(b.top)); } }
+    // Lines that wrap end a word before the edge of their column. The column is what the eye sees, so its edge counts when the longest line comes close to it.
+    const block = t.closest(EDGE), s = getComputedStyle(block), b = block.getBoundingClientRect(), edge = out.vw - b.right + px(s.paddingRight) + px(s.borderRightWidth);
+    if (tops.size > 1 && /start|left|justify/.test(s.textAlign) && !/balance/.test(s.textWrapStyle || s.textWrap || '') && r - edge < b.width * 0.15) r = Math.min(r, edge);
+    return { at: round(Math.min(l, r)), side: l <= r ? 'left' : 'right' };
+  };
+  const outer = sections.length ? sections : seen.filter(e => e.matches('section') && !e.parentElement.closest('section')), held = outer.map(e => [e, copy.filter(t => e.contains(t) && inFlow(t, e))]), first = new Map();
+  if (out.vw < 600) {
+    for (const [, list] of held) for (const t of list) first.set(t, nearest(t));
+    // A scene may have moved its text when this runs, and a transform may also be what centers it. So a line counts at the better of the two places.
+    const still = document.head.appendChild(document.createElement('style')); still.textContent = '*{transform:none!important;translate:none!important;scale:none!important;rotate:none!important;transition:none!important;animation:none!important}';
+    for (const [t, a] of first) { const b = nearest(t); if (b.at > a.at) first.set(t, b); } still.remove();
+  }
+  out.edges = [];
+  for (const [e, list] of held) {
+    const [t, at] = list.map(t => [t, first.get(t)]).filter(([, a]) => a && Number.isFinite(a.at) && a.at > -6).sort((a, b) => a[1].at - b[1].at)[0] || [];
+    if (t) { const h = e.querySelector('h1, h2, h3'); out.edges.push({ name: h ? words(h).slice(0, 28) : name(e), ...at, text: words(t).slice(0, 28) }); }
   }
   const space = {}; for (const e of seen) {
     if (srOnly(e)) continue;

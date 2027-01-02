@@ -44,7 +44,7 @@ Buttons, links, fields and menus: what they do under a mouse, a thumb and the Ta
 - **No fake waiting.** A finished action never waits for its animation.
 
 ## Reach
-- The target is 44 px on phones, also when the icon is 20 px: use padding, or an `::after` with a negative `inset`. Two targets never overlap.
+- The target is 44 px on phones, also when the icon is 20 px: use padding, or an `::after` with a negative `inset`. Two targets never overlap. That holds for source links too. A link inside a sentence gets as much padding as the lines allow.
 - Decoration over a control (a glow, a fade, grain) has `pointer-events: none`.
 - Actions that appear on hover also appear on `:focus-within`, and are always visible on touch.
 - A closed menu or drawer is `inert` or `display: none`. With `opacity: 0` alone, Tab still walks through it.

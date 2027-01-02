@@ -51,7 +51,7 @@ In the `<head>`, before the stylesheet, so the pinned layout is there at the fir
 .world picture { position: absolute; inset: 0; }
 .plate { width: 100%; height: 100%; object-fit: cover; }
 .world::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(8 12 20 / .78)); }
-.world-in { position: relative; z-index: 1; align-self: end; max-width: 44rem; padding: 96px 24px 64px; }
+.world-in { position: relative; z-index: 1; align-self: end; max-width: 44rem; padding: 96px 28px 64px; }
 
 .live .worlds { display: grid; height: calc(100vh + 260vh); height: calc(100lvh + 260svh); }
 .live .world { grid-area: 1 / 1; position: sticky; top: 0; height: 100vh; height: 100lvh; }      /* the picture fills the screen with the browser bars away */

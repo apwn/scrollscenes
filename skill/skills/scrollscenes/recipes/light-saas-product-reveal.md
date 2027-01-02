@@ -33,7 +33,7 @@ weight: under 5 KB
 </section>
 ```
 ```css
-.climb-stage { display: grid; gap: 32px; align-content: center; padding: 64px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.climb-stage { display: grid; gap: 32px; align-content: center; padding: 64px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .climb-ui { margin: 0; }
 .climb-ui ol { margin: 0; padding: 0 0 0 2.5rem; font-variant-numeric: tabular-nums; }      /* the numbers stay, the names move */
 .climb-ui li { height: 56px; line-height: 48px; }

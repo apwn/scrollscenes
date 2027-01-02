@@ -24,8 +24,12 @@ Then look at the sheet and answer in `scrollscenes/qa-notes.md`:
 3. Does it look like this brand, or like a first screen you have seen before?
 4. Is the type right: size, line breaks, line height, the step from headline to lede?
 5. Would you stop scrolling for it?
+6. Is it **one specific scene with few words?** Say who is where and what happens. If "calm", "premium" or "warm" is the best you can say, it is a mood: make the picture again. Then cut text: headline, one line, the action. A badge, a second paragraph and a list belong further down.
+7. Does the h1 name the reader and what they get, and not only the brand?
 
-Fix what is wrong with exact values and run it again. Go on only when no check fails and none of the five answers is "no". The full run repeats the 1280x800 check, because later work can push things down.
+Question 6 has no script. Words can be counted, but not whether a picture shows something.
+
+Fix what is wrong with exact values and run it again. Go on only when no check fails and none of the seven answers is "no". The full run repeats the 1280x800 check, because later work can push things down.
 
 ## 1. Run the checks
 ```bash
@@ -60,19 +64,23 @@ What is in each tier:
 |---|---|---|---|
 | weight | Hard caps, CLS, sound before a click, autoplay with reduced motion, CTA at the top and through the scroll | Targets, fonts over the soft cap, LCP, page errors in the weight run, budgets looser than the level, text files sent without compression | LCP on a busy machine |
 | inp | The slowest press takes over 200 ms | Over 5 long tasks, or one over 150 ms, after loading. A slow press on a busy machine. Nothing to press | Long tasks on a busy machine, a control that could not be pressed |
-| visual | Errors, failed requests, overflow, headline and CTA on the first screen, **first screen complete at 1280x800** (headline, lede, main action, marked focal point), covered or cut-off text, fonts that do not load, contrast, copy hidden with reduced motion, **content hidden at rest that waits for JavaScript**, also when a script file does not load, endless loops with reduced motion, visible focus, dead #links, an empty form that says nothing, **a form that reports success without sending anything**, **two sticky bars on the same line**, **a hero sized in plain vh**, **a canvas without `aria-hidden` or a name**, blocked zoom | Headline after the first frame, text covered during a scene, **a pinned scene over text in the page on a phone** (fails if the text can never be read), **a `clip-path` reveal with `content-visibility: auto`** (fails if it opens empty), repeated ids, small form text, small tap targets, images without size, focus under a bar, an unmarked focal point that seems to be off screen, a form that vanishes or stays silent | A stack of sticky cards, a form the test values could not fill, layers inside an exhibit, hidden layers that screen readers cannot read |
-| seo | Copy in the raw HTML, one h1, h2 headings, title, og:title and og:description, canonical, viewport, alt attributes, accidental noindex, video with sound that starts by itself, text only in a canvas | Meta description, og:image, card tags, JSON-LD, `lang`, skipped heading levels, llms.txt, sitemap, robots, video posters, text that only JavaScript adds; canonical with `--demo` | |
-| craft | Four or more font families, `@font-face` without `font-display`, text under 12 px, display line height under 0.90 (1.0 in capitals), `transition: all` in New mode, hover or focus over 500 ms, motion without a `prefers-reduced-motion` rule | The other checks (30 in all) on fonts, type, spacing, radii, motion, controls and phone-first CSS, listed below | |
+| visual | Errors, failed requests, overflow, headline and CTA on the first screen, **first screen complete at 1280x800** (headline, lede, main action, marked focal point), covered or cut-off text, fonts that do not load, contrast, copy hidden with reduced motion, **content hidden at rest that waits for JavaScript**, also when a script file does not load, endless loops with reduced motion, visible focus, dead #links, an empty form that says nothing, **a form that reports success without sending anything**, **two sticky bars on the same line**, **a hero sized in plain vh**, **a canvas without `aria-hidden` or a name**, **a source link that stands alone with a tap area under 44 px**, **an empty scene on a phone: a caption on an even background and nothing else**, blocked zoom | Headline after the first frame, text covered during a scene, **a pinned scene over text in the page on a phone** (fails if the text can never be read), **a `clip-path` reveal with `content-visibility: auto`** (fails if it opens empty), repeated ids, small form text, controls with a tap area under 44 px, links in a sentence under 44 px, tap areas that overlap, a held scene on a phone that is half empty under a strip of picture, images without size, focus under a bar, an unmarked focal point that seems to be off screen, a form that vanishes or stays silent | A stack of sticky cards, a form the test values could not fill, layers inside an exhibit, hidden layers that screen readers cannot read |
+| seo | Copy in the raw HTML, one h1, h2 headings, title, og:title and og:description, canonical, viewport, alt attributes, accidental noindex, video with sound that starts by itself, text only in a canvas, **a missing address that answers 200 or shows the homepage** | Meta description, og:image, card tags, JSON-LD, `lang`, skipped heading levels, llms.txt, sitemap, robots, video posters, text that only JavaScript adds, no 404 page of its own; canonical with `--demo` | |
+| craft | Four or more font families, `@font-face` without `font-display`, text under 12 px, display line height under 0.90 (1.0 in capitals), `transition: all` in New mode, hover or focus over 500 ms, motion without a `prefers-reduced-motion` rule, **text under 24 px from the left or right edge of a phone** | The other checks (31 in all) on fonts, type, spacing, radii, motion, controls and phone-first CSS, listed below | |
 | brand | Display font and accent color that are not the brand's | Body font, other colors, radii, button color, name in the header | |
 | kept | A link, field, form action, heading or tracking tag gone without a reason | No old page given in Polish, Upgrade or Overhaul | What went on purpose |
 | slop | Placeholder copy | Every other tell in [anti-slop.md](anti-slop.md) | |
-| content | An empty result or an unsupported claim in the copy ("No explicit button detected", "undefined px") | The main ask is loud in more than one place, or repeated quietly more than once. Repeated template openings, one description on two pages, measured values sold as advice. A sample over 3 phone screens, or without a link to the full one | No main action found. A sample that holds a scene |
-| ambition | L2 to L5: **the climax falls back to a flat drawing**, **a section loses its scene on a phone**, **the climax is weaker than the hero**. The recorded verdict is FAIL, or a PASS that does not hold. See section 4b | No verdict, or a PASS without its first three answers. More credits spent than the cap allows | Credits spent are not logged. A picture stretched more than 3 times on a phone |
-| review | The polish round is missing or half filled in although a review is written down. At every level: clarity, simplicity, visual enough or mobile first is FAIL, missing or without a picture, in the ambition review or, in Polish, in the fresh review | No polish round yet, or no full run before it or after it. In Polish: no score yet | The fresh review is not in `qa-notes.md` |
+| content | An empty result or an unsupported claim in the copy ("No explicit button detected", "undefined px"). **An AI label on an image. TODO, TBD, FIXME or lorem ipsum left in the page. A promised mail or download behind a placeholder form.** example.com as the address of a live page | The main ask is loud in more than one place, or repeated quietly more than once. Repeated template openings, one description on two pages, measured values sold as advice. A sample over 3 phone screens, or without a link to the full one. An h1 that is only the name. An item that is only a quote or a number. A promise behind a form without an address. TODO in comments. example.com in a preview: replace before launch | No main action found. A sample that holds a scene |
+| ambition | L2 to L5: **the climax falls back to a flat drawing**, **a section loses its scene on a phone**, **the climax is weaker than the hero**. The recorded verdict is FAIL, or a PASS that does not hold. See section 4b | No verdict, or a PASS without its first three answers | A picture stretched more than 3 times on a phone |
+| review | The polish round is missing or half filled in although a review is written down. At every level: clarity, simplicity, visual enough or mobile first is FAIL, missing or without a picture, in the ambition review or, in Polish, in the fresh review. **A third review round is written down.** **More credits spent than the cap, or any without a cap** | The credit log is missing or does not add up. Less than one image left before a review passed. No polish round yet, or no full run before it or after it. In Polish: no score yet | The fresh review is not in `qa-notes.md`. Credits spent are not logged |
 
 How to fix the ones that are easy to misread:
 - **Hidden until a script shows it.** The hidden state must come from the script that also removes it. An inline line that adds a `js` class, with the reveal in an external file, leaves an empty page when that file does not arrive. Add the class in the same file, or reset it: `<script src="page.js" defer onerror="document.documentElement.className=''">`. Simple reveals need no script at all: see [motion-rules.md](motion-rules.md). The second state of something visible, such as an old and a new line in one place, is not counted.
 - **A form that only pretends.** Submitting shows "Thank you" but no request, mail link or page change happened. Connect it, or say on the page that nothing is sent yet. This also fails in a demo, because visitors of a demo type real addresses.
+- **A promise with nothing behind it.** content-check reads thank-you pages, success messages and the texts in inline scripts. "Check your inbox" fails when the form's action is a placeholder, or a TODO about the form is still open. With an empty action it warns: a script may send it, and only you know. It does not read bundled script files.
+- **An AI label.** Take it off, also when it is honest and small. It is not the label for example data, which stays. See [asset-pipeline.md](asset-pipeline.md), "No AI labels".
+- **Over the credit cap.** No waiver helps. Stop, tell the user what was spent and why, and change the cap in `intake.md` only after their yes.
+- **A missing address that answers 200.** A catch-all rewrite sends everything to the homepage. Search engines then index copies of it, and a visitor with a broken link never learns it. Remove the rewrite (`/* /index.html 200`) and ship a `404.html` with the header, one sentence and a way back. Some hosts serve the homepage with 200 as long as there is no `404.html`. A local folder is served by this skill, so ask the real host again after the deploy: `curl -sI https://<domain>/no-such-page`.
 - **Sticky on the same line.** Two bars with the same `top` cover each other. Give the second one the height of the first as its `top`. A header over a pinned scene is fine.
 - **Hero in vh.** On phones `100vh` is taller than the visible screen, so the button drops out. Write `height: 100vh; height: 100svh;`.
 - **Canvas.** Decoration gets `aria-hidden="true"`. A canvas with meaning gets `role="img"` and an `aria-label`.
@@ -99,10 +107,14 @@ node <skill>/scripts/inp-check.mjs dist --cta "Book your stay" --control "#light
 | craft-20 to 24 | Stagger, overshoot, animated layout properties, reduced motion, `scale(0)` |
 | craft-25 to 29 | Hover that sticks on touch, buttons without a pressed state, removed focus outlines, transitions that miss their property, too many durations. See [interface-feel.md](interface-feel.md) |
 | craft-30 | More layout rules in `max-width` than in `min-width` queries: the phone is the exception instead of the base. See "Phone first" in [build-recipes.md](build-recipes.md) |
+| craft-31 | The side padding on a phone. **Text under 24 px from the left or right edge is a FAIL.** 24 to 27 px, over 40 px, or values a few pixels apart are a warning. Aim for 28 to 32 |
 
 - Waive by number: `waive: craft-11 | <why these values belong to this page>`. A waiver covers the whole check, so read every value in the list first.
 - Scroll runways (heights and margins in `vh`, `svh`, `lvh`) are not spacing and are left out. SS-05 pages have their own section range, 80 to 144 px on desktop and 48 to 80 on a phone.
 - Not measured: motion made by a script frame by frame, and stylesheets on another host. Fluid spacing (`clamp()`, `vw`) is not held against the scale. Text drawn inside an SVG is not counted as body text.
+- craft-31 measures every line of a section's headlines, paragraphs, lists and captions at 390 px, against both edges. **Full-bleed scenes count too:** the picture may touch the edge, the text in it may not. Brand spacing does not excuse a value under 24, and a FAIL cannot be waived. Skipped: cards that stand clear of the edge, sideways rows, fixed bars, `data-exhibit`, and text drawn in an SVG. A page without sections is not measured.
+- 24 to 27 px only warns, because the text is readable there and many brands have 24 on their scale. If `brand.md` lists the value, there is no warning.
+- The gaps between label, headline, body and source are not checked one by one: a script cannot tell a label from a short paragraph.
 - Stagger is counted from the first start to the last start, without the length of each item's own movement.
 
 In Polish mode, a must-pass fault that the old page already had becomes a warning, and an old warning becomes a note. The craft lint compares value by value: if one radius or duration in the list is new, the check counts in full and names it.
@@ -297,6 +309,16 @@ While fixing: `node <skill>/scripts/ambition-check.mjs dist --level L4 --cta "Bo
 
 **How to fix them.** Climax: photograph or generate the last state of the centerpiece too, and put the drawing on top of it. If the credits do not cover it, reuse the scene's own plate in a changed state (light, scale, crop) before you draw a replacement. Phone: keep the visual in place behind or above the text for the whole section (`position: sticky`), give every few answers their own picture, or shorten the text until the visual never leaves. A picture that scrolls away after the first screen does not do it. Second act: merge the sections between 50% and 85% into one long held scene, or into several that follow each other. Three cards with code are in [recipes](../recipes/README.md), "Second act".
 
+### Empty scenes
+A caption on a large, nearly even background, with no product, person, place or chart in view, is an empty scene. It happens when a picture was made for a wide screen and the phone shows only its water, sky or wall. It is checked in two ways:
+
+- **`visual-qa.mjs` measures the clear case** (`[empty-scene]`). It photographs the scroll at 390 px without the text and fails when a caption stands on an even background of 85% of the screen or more and nothing else is there. In a held scene this must last a third of a screen of scrolling. In the page flow the section must fill the screen. A flat color with a product, chart, photo, drawing or card on it passes. So does display type on a quarter of the screen, a form or a button, and a longer text.
+- **The reviewer decides the rest: "No empty scene", YES or NO.** It is required from L2 up, and NO is `GATE: FAIL`.
+
+Why not all of it in the script: a scene that is half empty under a strip of wall looks the same to it as a good chart with its headline above calm paper. On 17 real pages, one bad scene had 59% even background and an approved chart had 53 to 65%. A FAIL there would hit good pages. So the script **warns** when half a held screen is even and only a strip of picture is left at the top, names the place, and the reviewer looks at it. The script also cannot tell a busy picture without a point from a good one.
+
+**How to fix it:** move the subject into the phone's frame (its own portrait crop), let the product or chart stay while the captions change, or cut the scene.
+
 ### Then the eye
 Run `qa.mjs` first. It leaves three sheets in `qa/`: `moments-desktop.jpg` and `moments-mobile.jpg` (settled hero, climax and conversion side by side, then every scene) and `sections-phone.jpg` (numbered: each section on the desktop, then its whole length on the phone).
 
@@ -315,7 +337,7 @@ Answer from the pictures, and name the picture and place you mean.
 2. Does the page perform and show, or does it explain in stacked sections? List every screen as SHOWS or EXPLAINS.
 3. What is the centerpiece? Is it unmistakable in the first 3 seconds, and again at the mid-scroll climax? It is one object, one
    place, or one full-screen stage whose whole world changes while you scroll.
-Questions 4 to 6: start with YES or NO, then the file name of the picture that shows it, then the reason. In doubt it is NO.
+Questions 4 to 7: start with YES or NO, then the file name of the picture that shows it, then the reason. In doubt it is NO.
 4. moments-desktop.jpg and moments-mobile.jpg, CLIMAX: is it made with the same richness as the scenes before it (photo, film,
    real product)? NO if it falls back to line art, flat shapes or text on a color, even if that is well drawn.
 5. sections-phone.jpg, number by number: does every section that is a designed scene on the desktop stay one on the phone, down to its
@@ -323,7 +345,9 @@ Questions 4 to 6: start with YES or NO, then the file name of the picture that s
    desktop too does not count.
 6. moments-desktop.jpg and moments-mobile.jpg, first row, both screens: is CLIMAX at least as strong a picture as HERO? Compare how
    much of the screen it fills, depth, light and detail, not which subject you like. Equal is YES. NO if it is weaker on one screen.
-7. Next to the references: what do they dare that this page does not?
+7. qa/390-scroll.jpg and qa/sections-phone.jpg, screen by screen: is there NO EMPTY SCENE? YES if every scene shows a subject, product,
+   person, place or chart. NO if captions stand on mostly empty background (water, sky, wall, flat color). Name the screen.
+8. Next to the references: what do they dare that this page does not?
 Then three scores. Each line starts with PASS or FAIL, then the file name of the picture that shows it, then the reason. In doubt FAIL.
 - Clarity: could a first-time visitor say the offer, who it is for and the CTA after five seconds? Quote what you wrote down at the start.
 - Simplicity: one idea per section, and nothing extra that is not needed? Name each section that says two things and each thing without a job.
@@ -332,15 +356,16 @@ Then the phone, in the same form, on a picture of the phone:
 - Mobile first: does each of these work at 390 px as a design for the phone: hero, climax, second act (50% to 85% of the scroll), CTA?
   Write "hero yes, climax yes, second act yes, CTA yes", or no where it is the desktop stacked, cropped or turned into a list. One no is FAIL.
 Then one line: "Verdict: PASS" or "Verdict: FAIL", with the reason.
-FAIL if 4, 5 or 6 is NO, if one of the three scores or "Mobile first" is FAIL, if the page explains instead of showing, if you cannot name one centerpiece, or if it is calmer than
+FAIL if 4, 5, 6 or 7 is NO, if one of the three scores or "Mobile first" is FAIL, if the page explains instead of showing, if you cannot name one centerpiece, or if it is calmer than
 the references without gaining anything. There is no narrow pass: if you want to write "narrowly" or "but", the verdict is FAIL.
 A strong desktop does not make up for a weak phone. Correct, clean and fast is not a reason to pass. Do not be polite.
 ```
-Hold L2 pages to "performs and shows", "unmistakable centerpiece" and questions 4 to 6. A gallery feature is the bar from L3 up. At L1, answer the first three questions, give the three scores and judge "Mobile first" for the hero and the CTA. Questions 4 to 6 are not asked there.
+Hold L2 pages to "performs and shows", "unmistakable centerpiece" and questions 4 to 7. A gallery feature is the bar from L3 up. At L1, answer the first three questions, give the three scores and judge "Mobile first" for the hero and the CTA. Questions 4 to 7 are not asked there.
 
 Write it into `qa-notes.md`, last verdict wins. Copy the reviewer's words, do not soften them:
 ```
 ## Ambition review
+- Review round: 1
 - Reviewer: fresh subagent, screenshots only
 - Godly or Awwwards: yes, the tear at 25% is a frame people would post
 - Performs or explains: 6 of 7 screens show. The price list explains, and may
@@ -348,6 +373,7 @@ Write it into `qa-notes.md`, last verdict wins. Copy the reviewer's words, do no
 - Climax keeps the treatment: YES, moments-desktop.jpg: the wall is a photograph from the first scene to the last
 - Phone keeps every scene: YES, sections-phone.jpg: the wall stays behind the questions down to the last one
 - Climax beats the hero: YES, moments-mobile.jpg: the open wall fills the screen, the hero shows half of it
+- No empty scene: YES, 390-scroll.jpg: the wall or the room behind it is in every frame
 - Clarity: PASS, 390-top.png: "a hotel in an old paper mill, for weekend couples, I press Check dates"
 - Simplicity: PASS, 390-scroll.jpg: one sentence per scene, nothing I would take out
 - Visual enough: PASS, sections-phone.jpg: all six frames of the storyboard are there as scenes, the wall moves in four of them
@@ -356,13 +382,24 @@ Write it into `qa-notes.md`, last verdict wins. Copy the reviewer's words, do no
 ```
 Then run `qa.mjs` once more. **A PASS counts only when it is whole.** `qa.mjs` turns it into `GATE: FAIL` at every level when "Clarity", "Simplicity", "Visual enough" or "Mobile first" is FAIL, is missing, names no picture or is called narrow. "Mobile first" also fails when the picture is not one of the phone, or when the hero, the climax, the second act or the CTA is left out or is a no (at L1 the hero and the CTA). And at L2 to L5 when:
 - one of the three measured checks failed;
-- "Climax keeps the treatment", "Phone keeps every scene" or "Climax beats the hero" is NO, is missing, or names no picture;
+- "Climax keeps the treatment", "Phone keeps every scene", "Climax beats the hero" or "No empty scene" is NO, is missing, or names no picture;
 - the record calls it narrow, borderline or barely a pass, or names a known defect ("lands on line art", "plain text on a phone");
 - "Godly or Awwwards" is no, from L3 up.
 
 A missing verdict is a warning, FAIL is `GATE: FAIL`. None of it can be waived. The script reads the words: it cannot tell if a score is fair, if the reviewer really saw the picture, if the storyboard frames were shown, or if the phone was really judged first.
 
-**On FAIL:** do not add effects to the same sections, and do not reword the review. Go back to the centerpiece in `design-plan.md`: make it larger, merge two explaining sections into one scene that shows the same fact, or take another of the three directions. Then run the checks and ask a new reviewer. After two FAILs, show the user the pictures and both verdicts, and decide together.
+**On FAIL:** do not add effects to the same sections, and do not reword the review. Go back to the centerpiece in `design-plan.md`: make it larger, merge two explaining sections into one scene that shows the same fact, or take another of the three directions. Then run the checks and ask a new reviewer, once.
+
+**At most 2 independent review rounds.** One round is the fresh review and the ambition review of the same build. After the second:
+- **A version passed:** ship the best passing one. Do not improve it into a third round.
+- **None passed:** stop. Show the user the pictures, both verdicts and the open issues, and let them decide. There is no third redesign round.
+
+Small faults from round 2 are fixed and checked with `qa.mjs`, without a new reviewer. Say in the report that nobody reviewed those fixes. Write `- Review round: 1` or `2` into every review. `qa.mjs` fails when a third round is written down, and no waiver counts. It reads the numbers and the filled-in review sections in `qa-notes.md`, so it cannot see a round that nobody wrote down. A later job on the same page starts a new `qa-notes.md`.
+
+### Time and credits
+- **A full new build should be done in one working session.** Log the start and the elapsed time under "Time" in `qa-notes.md`, at every gate. When the session runs out, stop and report where it stands.
+- **Keep about one image, 65 credits, unspent** until the review has passed. It is for the one fix that always comes.
+- **Stop and report** rather than spending past the cap or starting another redesign. The report names elapsed time, credits spent of the cap, review rounds, and what is open.
 
 No subagent? Do it yourself as in the fresh review, with the reference strips open next to your page. In doubt it is a FAIL.
 
@@ -372,13 +409,22 @@ No subagent? Do it yourself as in the fresh review, with the reference strips op
 - The label tells the truth about the next step. Say price, time or commitment next to the button if people worry about it.
 - Every top objection from Step 1 has an answer on the page, close to where it comes up.
 - Proof stands next to the claim it supports, and it is real. No proof yet? Show the product, say it is new, or explain how it works. Never invent proof.
+- **Send the form for real before launch,** from the deployed page to an inbox you can open. A provider's embed often refuses posts from a server: use its API with a restricted key ([newsletters.md](newsletters.md), "The form"). Until the mail has arrived, report "form not tested", never "form works".
 - Try the form: empty, wrong input, success, failed sending, keyboard only. The five states are in [build-recipes.md](build-recipes.md). The script only tries it empty.
 - The page asks loudly in one place, with at most one quiet text link besides ([copywriting.md](copywriting.md), "One ask, one quiet repeat").
 - Nothing competes with that one place on its screen.
 
 ## 6. Interface basics
 - Controls answer hover, press and focus as in [interface-feel.md](interface-feel.md). Focus is visible on every control, and a sticky bar never covers the focused element (`scroll-padding`).
-- Tap targets are at least 44 px high on phones, with space between them.
+- Tap areas are at least 44 px in both directions on phones, and do not overlap. `visual-qa.mjs` measures them at 390 px, with padding, labels and `::after`, and tells three kinds apart:
+
+  | Link | Under 44 px | How to fix it |
+  |---|---|---|
+  | **Source or citation on its own line:** "Source: Eurostat", "31 Dec 2026 · Numbeo", a link in `cite` or a class such as `source` | FAIL | `display: inline-flex; align-items: center; min-width: 44px; min-height: 44px` |
+  | **Inside a running sentence,** footnote numbers too | WARN | `padding-block` up to 44 px. Inline padding does not move the lines. If it reaches the link on the next line, keep it smaller and waive it, or give the source its own line |
+  | **Everything else:** menu, footer, icon, button | WARN | Padding, or an `::after` with a negative `inset` |
+
+  Two areas that overlap are a warning too: the finger gets the one that lies on top.
 - Zoom works. Inputs use 16 px text or more, so phones do not zoom in.
 - Fixed bars respect `env(safe-area-inset-*)`.
 - Images have `width` and `height`. The hero image has `fetchpriority="high"` and is not lazy. The main font is preloaded.

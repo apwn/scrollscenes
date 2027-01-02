@@ -2,7 +2,7 @@
 
 A free Agent Skill that helps coding agents build **landing pages that tell a story as you scroll**. Pages start from your real brand, have one moment worth screenshotting, and still sell, load fast on phones and stay readable for Google and AI search.
 
-Version 0.3.1 · [Changelog](CHANGELOG.md) · [scrollscenes.com](https://scrollscenes.com) · [@ThomasKanze on X](https://x.com/ThomasKanze) announces new styles
+Version 0.3.2 · [Changelog](CHANGELOG.md) · [scrollscenes.com](https://scrollscenes.com) · [@ThomasKanze on X](https://x.com/ThomasKanze) announces new styles
 
 **Coming from 0.2.1?** `plan-check.mjs` now needs a `- Brand status:` line in `brand.md`, and a few other things. See [Moving from 0.2.1](CHANGELOG.md#moving-from-021).
 
@@ -88,7 +88,7 @@ skills/scrollscenes/
 │   ├── reference-teardowns.md    how to hunt and measure, plus saved teardowns
 │   ├── story-framework.md        story core, centerpiece, spine, thread, beats
 │   ├── copywriting.md            one idea per scene, voice, one ask, CTA wording
-│   ├── newsletters.md            newsletters and content sites: hook, headlines, charts, the sample
+│   ├── newsletters.md            newsletters and content sites: hook, headlines, the take, charts, the sample, the form
 │   ├── immersion-levels.md       L1-L5, guardrails, the budget table
 │   ├── design-plan.md            three directions, then the plan to review before any code
 │   ├── anti-slop.md              generic-design tells and the craft floor
@@ -118,7 +118,7 @@ skills/scrollscenes/
 │   ├── compress-media.sh
 │   ├── qa.mjs                    runs the checks below, one gate line
 │   ├── weight-check.mjs, inp-check.mjs, seo-copy-check.mjs, visual-qa.mjs, craft-lint.mjs, brand-match.mjs, kept-check.mjs, anti-slop-check.mjs
-│   ├── content-check.mjs         one ask, no template copy, compact samples. Also reads a data file before it ships
+│   ├── content-check.mjs         one ask, no template copy, compact samples, nothing left over: placeholders, AI labels, empty promises. Also reads a data file before it ships
 │   ├── ambition-check.mjs        climax against hero, every section on a phone, and the second act
 │   ├── lock-check.py, product-check.mjs   generated art: alignment, and the same product everywhere
 │   ├── motion-sheet.mjs          dense frames of the scroll, to judge timing

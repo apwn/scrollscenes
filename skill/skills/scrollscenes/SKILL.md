@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Check scripts need Node.js 18+ and Playwright. Recording and media compression need ffmpeg; compression also needs bash and python3."
 metadata:
   author: Thomas Kanze
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # ScrollScenes
@@ -19,9 +19,11 @@ Every page must do three things, in this order: **sell clearly**, **feel like th
 4. **Story in HTML.** All copy is real HTML in the initial response. The page works with JavaScript off and with reduced motion on.
 5. **Magnific for generated visuals.** Use no other generator. For L3 to L5 pages, and for any product, food or place subject, plan generated imagery by default; use flat SVG illustration only when the brand already uses it. See [asset-pipeline.md](references/asset-pipeline.md), "Imagery default".
 6. **Show, don't explain.** Every L2 to L5 page is built around ONE monumental element or world that the scroll transforms 3 to 5 times. Stacks of explanatory sections (heading, text, cards, repeat) are banned. See [story-framework.md](references/story-framework.md), "The centerpiece".
-7. **No generation without a credit cap.** `intake.md` states a Magnific cap or `0, do not generate`. Reaching it means stop and ask.
+7. **No generation without a credit cap.** `intake.md` states a Magnific cap or `0, do not generate`. Before the first image, write the credit plan: how many images, the cost of each, and one image (about 65) kept for fixes. Log every generation with the running total. Reaching the cap means stop and ask: over it, `qa.mjs` fails. Stop and report rather than start another redesign.
 8. **Ask before it leaves the machine.** Never publish, deploy, push, spend money or contact anyone without the user's explicit approval.
 9. **Phone first.** Concept frames, storyboard, CSS and review start at 390 px. The desktop is the adaptation. Desktop first only when the ICP data shows mostly desktop traffic, with the share and the reason in `intake.md`.
+10. **No AI labels on images.** No "Illustrative AI image", "AI-generated" or similar label, badge, caption or watermark on a generated picture. Illustrative *data* is still labelled as an example.
+11. **Promise only what is set up.** No "check your inbox" before the mail is wired and arrived in a real inbox. No "free with signup" for what is already public. A missing page answers 404.
 
 ## Step 0. Intake: pick the mode
 
@@ -52,7 +54,7 @@ Copy this list and tick it off. A step is done when its gate is true.
 - [ ] **5 Three directions, then level, style, signature move, design plan.** Gate: the user chose one direction, its key references are torn down, `plan-check.mjs` has no FAIL and the generic-default review is answered.
 - [ ] **6 Storyboard.** Gate: approved **before any page code**.
 - [ ] **7 Build.** Hero first, alone, then the rest. Gate: the hero checkpoint passed before a second section was built, and the production build runs locally.
-- [ ] **8 QA, polish, uniqueness.** Gate: `qa.mjs` says `GATE: PASS` with no open warning, one look-and-fix pass and **the polish round done and the checks run again**, then the fresh review, **ambition review PASS**, uniqueness gate passed.
+- [ ] **8 QA, polish, uniqueness.** Gate: `qa.mjs` says `GATE: PASS` with no open warning, one look-and-fix pass and **the polish round done and the checks run again**, then the fresh review, **ambition review PASS** within 2 rounds, uniqueness gate passed.
 - [ ] **9 Record and ship.** Gate: clips saved; shipped only with approval.
 
 **Feedback in the middle that changes the direction?** Stop coding. Compare it with `intake.md` and `brand.md`, name the conflicts, change the files first, run `plan-check.mjs`, then build. See [modes-and-intake.md](references/modes-and-intake.md), "When feedback changes the direction".
@@ -85,11 +87,11 @@ Collect 8 to 12 examples matched to the niche and likely level (4 to 6 in Upgrad
 
 ### 4. Story and copy
 1. Fill in [story-template.md](assets/story-template.md) using [story-framework.md](references/story-framework.md): one-line promise, protagonist, stakes, turn, payoff, the **centerpiece and its 3 to 5 transformations**, one **screenshot moment**, a rewarding ending. Plan the **second act**: on most of the way from 50% to 85% of the scroll something is held, changes or can be used. One late moment is not enough. Static stacked sections there are the most common way to lose a good page. Write the headlines as a **spine** joined by so, but, then or until, and carry one **thread** from the hero to the ending.
-2. Write `copy.md` with [copywriting.md](references/copywriting.md). One idea per scene. The main ask stands in one place, with at most one quiet repeat. The checks read this file later. Answer its **six questions** first, then run `scripts/copy-check.mjs scrollscenes` before you ask for approval. **A newsletter, blog or other content site?** Read [newsletters.md](references/newsletters.md) first: open with one specific hook, say the point in every item headline, sum up in 3 or 4 bullets, explain why each item matters, show real pictures and live charts, and keep the sample under 3 phone screens.
+2. Write `copy.md` with [copywriting.md](references/copywriting.md). One idea per scene. **The h1 is a promise:** who it is for and what they get, never only the brand name. The main ask stands in one place, with at most one quiet repeat. The checks read this file later. Answer its **six questions** first, then run `scripts/copy-check.mjs scrollscenes` before you ask for approval. **A newsletter, blog or other content site?** Read [newsletters.md](references/newsletters.md) first: open with one specific hook, say the point in every item headline, sum up in 3 or 4 bullets, give each item your own take in 2 to 4 sentences, which a quote or a number supports and never replaces, show real pictures and live charts, and keep the sample under 3 phone screens.
 3. List the questions people ask search engines and AI assistants about this offer. Answer them on the page.
 
 ### 5. Three directions, level, style, ONE signature move, design plan
-1. **Concept first.** For Overhaul, New and a major Upgrade: make **3 genuinely different visual directions**, each with a one-line story and key frames of the **hero, the mid-scroll climax and the conversion moment**, in Magnific, **in portrait for the phone**. The winner gets its desktop frames afterwards. **At least one is a lighter L2 "Lively" option,** and each says why its level fits, judged by conversion and readability, not ambition. The user picks one. About 65 credits per 2K image: nine frames are about 585, three hero frames about 195. Quote it, stay under the cap, log it. Follow [design-plan.md](references/design-plan.md) and "Concept frames" in [asset-pipeline.md](references/asset-pipeline.md).
+1. **Concept first.** For Overhaul, New and a major Upgrade: make **3 genuinely different visual directions**, each with a one-line story and key frames of the **hero, the mid-scroll climax and the conversion moment**, in Magnific, **in portrait for the phone**. The winner gets its desktop frames afterwards. **At least one is a lighter L2 "Lively" option,** and each says why its level fits, judged by conversion and readability, not ambition. The user picks one. About 65 credits per 2K image: nine frames are about 585, three hero frames about 195. That counts against the cap before anything is generated. Quote it, stay under the cap, log it. Follow [design-plan.md](references/design-plan.md) and "Concept frames" in [asset-pipeline.md](references/asset-pipeline.md).
 2. **Tear down the winner's references,** the 2 or 3 that do its key move best:
    ```bash
    node <skill>/scripts/teardown.mjs <url> <url> --chosen "B, the paper wall" --out scrollscenes/teardowns
@@ -122,7 +124,7 @@ node <skill>/scripts/plan-check.mjs scrollscenes
 Make keyframes for the key scenes, the screenshot moment and the signature move, **portrait for the phone first**, then the desktop adapted from them: in Magnific if the page will use generated images, in SVG or HTML if it will be drawn in code. The frames of the chosen direction are the first ones. Every full-screen plate is composed in portrait first and gets its wide version here. Follow [asset-pipeline.md](references/asset-pipeline.md). **Write no page code until they are approved.**
 
 ### 7. Build
-**Build the hero alone first.** Header, headline, lede, main action and the hero visual, in the final fonts and colors, and nothing below them. Then look at it on a phone, a short phone, a desktop and a small laptop:
+**Build the hero alone first.** Header, headline, lede, main action and the hero visual, in the final fonts and colors, and nothing below them. Little text and one specific scene, not a mood. Then look at it on a phone, a short phone, a desktop and a small laptop:
 ```bash
 node <skill>/scripts/visual-qa.mjs dist --hero --cta "Book your stay" --out qa/hero
 ```
@@ -137,6 +139,8 @@ Then the rest:
 - Hero: poster first, preloaded with `fetchpriority="high"` for the phone's own file, painted without waiting for a script, then a muted loop. The headline is in that first paint too. Later plates of a pinned hero are `display: none` until the page has loaded and painted. Later media loads near the viewport and pauses offscreen.
 - Scenes with ready code: [recipes/README.md](recipes/README.md). Signature moves for any style: world morph on a pinned stage, paper tear, kinetic type, chapter dock, color finale, photographic centerpiece, live before/after, and for a light L2 page a scroll companion. For the second act: chapter split, product bento, clip wall. One scene from each style: parallax, curtain, journey, comic panel, product reveal, painted scroll.
 - A bad example shown on purpose sits in a container with `data-exhibit`, a real chart in SVG has `data-diagram`.
+- **One spacing scale** as tokens, with a side padding of 28 to 32 px on phones ([design-plan.md](references/design-plan.md), "Spacing"). Text under 24 px from either edge fails the gate, in full-bleed scenes too. Source links get a tap area of 44 px.
+- **A signup form uses the provider's API** from the server, not a post to its embed ([newsletters.md](references/newsletters.md), "The form"). Ship a real `404.html`. Anything still open is marked `TODO:`, and nothing else.
 - Forms, pinned scenes, drawn scenes and fonts: [build-recipes.md](references/build-recipes.md). A film that follows the scroll, L4 and L5 only: [frame-sequence-scrub.md](references/frame-sequence-scrub.md).
 - WebGL only if the story needs it and the budget holds. Sound is off, and not downloaded until asked for.
 - Metadata, JSON-LD, FAQ, `llms.txt`, sitemap and robots: [seo-and-ai-agents.md](references/seo-and-ai-agents.md).
@@ -158,13 +162,17 @@ Then follow [qa-and-polish.md](references/qa-and-polish.md): fix order, look-and
 1. Would this make Godly or Awwwards?
 2. Does the page perform and show, or does it explain in stacked sections?
 3. Is the centerpiece unmistakable in the first 3 seconds and at the mid-scroll climax?
-4. YES or NO, with the picture named (L2 to L5): does the **climax** keep the photo, film or product treatment? Does **every section** keep its scene down its whole length on a **phone**? Is the settled climax at least as strong as the **hero**?
+4. YES or NO, with the picture named (L2 to L5): does the **climax** keep the photo, film or product treatment? Does **every section** keep its scene down its whole length on a **phone**? Is the settled climax at least as strong as the **hero**? Is there **no empty scene**, a caption on mostly empty background without a subject?
 
 **Every review, in every mode, also scores three things** as PASS or FAIL with the picture named: **clarity**, **simplicity**, **visual enough**. Then the phone verdict, **mobile first**: hero, climax, second act and CTA each work as designed at 390 px, not as a stacked fallback. The phone is judged first and counts most. Pass bars: [qa-and-polish.md](references/qa-and-polish.md), "The three scores of every review".
 
-**A page that explains instead of showing FAILS, even when every technical check passes. One NO or FAIL is a FAIL. There is no narrow pass.** Record the answers and `- Verdict: PASS` or `- Verdict: FAIL` under "Ambition review" in `qa-notes.md` and run `qa.mjs` again. `ambition-check.mjs` measures the three points of question 4 as must-pass checks. No waiver, marker or written PASS overrules them. It also warns when the second act is static or thin.
+**A page that explains instead of showing FAILS, even when every technical check passes. One NO or FAIL is a FAIL. There is no narrow pass.** Record the answers and `- Verdict: PASS` or `- Verdict: FAIL` under "Ambition review" in `qa-notes.md` and run `qa.mjs` again. `ambition-check.mjs` measures the first three points of question 4 as must-pass checks, and `visual-qa.mjs` the clear cases of an empty scene. No waiver, marker or written PASS overrules them. It also warns when the second act is static or thin.
 
-Show the user nothing until this step passes. Then report measured weights, LCP, the ambition verdict, credits spent, anything not measured, and an image of the screenshot moment. Numbers printed on the page itself come from the same quiet run as the verdict.
+**At most 2 independent review rounds.** After the second, ship the best passing version, or show the user both verdicts and the open issues. No third redesign round: `qa.mjs` fails when one is written down.
+
+**Time and credits.** A full new build should be done in one working session. Log the elapsed time in `qa-notes.md`, keep about one image (65 credits) unspent, and stop and report rather than going past the cap.
+
+Show the user nothing until this step passes, or until round 2 is over. Then report measured weights, LCP, the ambition verdict, review rounds, elapsed time, credits spent, anything not measured, and an image of the screenshot moment. Numbers printed on the page itself come from the same quiet run as the verdict.
 
 ### 9. Record and ship
 Follow [recording.md](references/recording.md): a scroll video on desktop and mobile, 15 to 25 seconds each, plus a before/after if a page existed. Then ask for approval to ship.
@@ -192,14 +200,14 @@ Mobile first load, hard cap: **L1 300 KB · L2 500 KB · L3 1 MB · L4 1.5 MB ·
 | 8 | `scripts/inp-check.mjs <url or folder> --cta [--control]` | Slowest press and long tasks while the page scrolls, on a slowed-down phone |
 | 4, 8 | `scripts/copy-check.mjs scrollscenes --page <url>` | Six questions answered and on the page, problem first, proof near the CTA, a clear action |
 | 8 | `scripts/seo-copy-check.mjs <url> --copy <file>` | Copy in raw HTML, headings, metadata, JSON-LD, llms.txt |
-| 8 | `scripts/visual-qa.mjs <url> --cta` | Screenshots at 7 sizes, overflow, contrast, covered or cut-off text, phone scenes over text, reveals that open empty, dead links, forms, reduced motion, no JS, scripts that fail to load |
-| 8 | `scripts/craft-lint.mjs <url or folder> --level --brand` | 30 checks on fonts, type, spacing, radii, motion, controls and phone-first CSS, with the values found |
+| 8 | `scripts/visual-qa.mjs <url> --cta` | Screenshots at 7 sizes, overflow, contrast, covered or cut-off text, phone scenes over text, empty scenes, reveals that open empty, dead links, forms, reduced motion, no JS, scripts that fail to load |
+| 8 | `scripts/craft-lint.mjs <url or folder> --level --brand` | 31 checks on fonts, type, spacing, radii, motion, controls and phone-first CSS, with the values found |
 | 8 | `scripts/brand-match.mjs <url> --brand scrollscenes/brand.md` | Fonts, colors and radii against the brand sheet; before/after image |
 | 8 | `scripts/kept-check.mjs <url or folder> --before before` | Links, form fields, headings and tracking that the old page had and the new one lost |
 | 6, 8 | `scripts/product-check.mjs <panel@crop...>` | One product shown in several generated pictures: crops side by side, to compare with the fixed details |
 | 6, 8 | `scripts/lock-check.py sketch color [...]` | Sketch and color pass of a matched pair line up (SS-06) |
 | 8 | `scripts/anti-slop-check.mjs <url> --brand scrollscenes/brand.md` | Generic-design tells, as warnings |
-| 8 | `scripts/content-check.mjs <url, folder or file.json...> --cta` | One loud ask and at most one quiet repeat. Template openings, measured values sold as advice, empty results in the copy. Length of sample content on a phone |
+| 8 | `scripts/content-check.mjs <url, folder or file.json...> --cta` | One loud ask and at most one quiet repeat. Template openings, measured values sold as advice, empty results in the copy. Length of sample content on a phone. AI image labels, leftovers, promises without a form behind them, an h1 that is only the name, items without a take |
 | 8 | `scripts/motion-sheet.mjs <url or folder>` | Dense labelled frames of the scroll: rests, dead scroll, jumps, reload half-way |
 | 8 | `scripts/cross-browser-check.mjs <url or folder>` | Smoke pass in WebKit and Firefox: hero height, sticky scenes, stuck reveals, overflow, errors |
 | 9 | `scripts/record.mjs <url or folder>` | Scroll videos and before/after clips |

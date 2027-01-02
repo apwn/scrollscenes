@@ -95,7 +95,9 @@ Images decide how good the page can get, and they cost money. So the number is f
 - The cap covers the whole project, directions included. Reaching it means stop and ask, not "one more".
 - With `0`, make the frames from the brand's own photos, licensed stock the user approved, or HTML collages. There are still three directions.
 - Nobody can answer? The cap is 0. An agent never sets its own budget.
-- Log what was really spent in `qa-notes.md`: `- Magnific credits spent: 455`. `plan-check.mjs` fails without a cap. `qa.mjs` warns when the spending is above it.
+- **Plan before the first image:** how many, what each costs, and about 65 kept unspent for fixes, unless the user decides otherwise. Three concept frames (3 x 65 = 195) count too. Write it under the cap: `- Magnific credits planned: 520, 8 images x 65` and `- Magnific credit reserve: 65`.
+- Log each generation with the running total in `qa-notes.md`, "Credit log", and the sum in `- Magnific credits spent: 455`.
+- `plan-check.mjs` fails without a cap, and when plan and reserve are above it. `qa.mjs` **fails** when more was spent than the cap, or anything without one. It warns when less than one image is left and no review has passed yet.
 
 ## Design order: phone first
 **The phone is the design, the desktop is its adaptation,** in every mode: concept frames, storyboard, wireframes, base CSS, hero checkpoint and review all start at 390 px. `intake.md` says so in one line: `- Design order: phone first`.

@@ -5,7 +5,7 @@
 // no known defect in its own words, and no measured failure against it. A "narrow pass" is a FAIL.
 
 /** The questions that only the eye can answer in full. Each needs YES or NO and the name of the picture. */
-export const SEEN = ['Climax keeps the treatment', 'Phone keeps every scene', 'Climax beats the hero'];
+export const SEEN = ['Climax keeps the treatment', 'Phone keeps every scene', 'Climax beats the hero', 'No empty scene'];
 /** The three scores of every review. Each needs PASS or FAIL and the name of the picture. */
 export const SCORED = ['Clarity', 'Simplicity', 'Visual enough'];
 /** The phone verdict: PASS or FAIL, a picture of the phone, and a yes or no for each part. L1 and Polish have fewer parts. */
@@ -50,7 +50,7 @@ export function judge(notes, { level = '', measured = [], file = 'qa-notes.md' }
   const verdict = text.map(l => l.match(/^\s*[-*]?\s*\**(?:Verdict|Ambition review)\W+(PASS|FAIL)\b(.*)$/i)).filter(Boolean).at(-1), why = verdict ? verdict[2].replace(/^\W+/, '').trim() : '';
   const no = SEEN.filter(q => /^no\b/i.test(answer(q))), told = no.map(q => `${q}: ${answer(q).slice(0, 120)}`);
   if (!verdict && !failed.length && !(cinematic && no.length)) return [{ status: 'WARN', detail: `no verdict in ${file}. Have someone who did not build the page look at the screenshots, then write "- Verdict: PASS" or "- Verdict: FAIL" under "## Ambition review". See qa-and-polish.md` }];
-  const end = '. Change the page, then have it reviewed again. A waiver does not count here';
+  const end = `. Change the page, then have it reviewed again, ${ROUNDS} rounds at most. A waiver does not count here`;
   if (verdict && /fail/i.test(verdict[1])) return [{ status: 'FAIL', detail: `the reviewer said FAIL${why ? ': ' + why.slice(0, 200) : ''}${end}` }];
   const against = [...failed, ...gaps];
   if (cinematic) {
@@ -73,7 +73,21 @@ export function judge(notes, { level = '', measured = [], file = 'qa-notes.md' }
 export function judgePolish(notes, { file = 'qa-notes.md' } = {}) {
   const answer = reader(filled(sections(notes, 'Fresh review').join('\n'))), { failed, gaps } = scores(answer, []), against = [...failed, ...gaps];
   if (![...SCORED, PHONE].some(answer)) return [{ status: 'WARN', detail: `no score for ${SCORED.join(', ')} and no "${PHONE}" under "## Fresh review" in ${file}. See polish.md` }];
-  return [against.length ? { status: 'FAIL', detail: `${against.join('. ')}. Change the scope, then have it reviewed again. A waiver does not count here` } : { status: 'PASS', detail: [...SCORED, PHONE].join(', ') }];
+  return [against.length ? { status: 'FAIL', detail: `${against.join('. ')}. Change the scope, then have it reviewed again, ${ROUNDS} rounds at most. A waiver does not count here` } : { status: 'PASS', detail: [...SCORED, PHONE].join(', ') }];
+}
+
+/** At most this many independent reviews of one job. Then the best passing version ships, or the user gets the open issues. */
+export const ROUNDS = 2;
+/**
+ * The cap on review rounds. It counts what is written down: the highest number in "- Review round: N", in "round N" on a reviewer's line or in a heading,
+ * and the filled-in review sections of one kind. A round that nobody wrote down stays unseen. Returns [] as long as no review is recorded.
+ */
+export function judgeRounds(notes, { file = 'qa-notes.md' } = {}) {
+  const lines = notes.split('\n').filter(l => !/<[^>]+>/.test(l)), told = lines.filter(l => /^#{2,4}\s+(?!polish round)|^\s*[-*]?\s*\**(?:review round|reviewer|(?:fresh|ambition) review|round \d)/i.test(l));
+  const said = told.flatMap(l => [...l.matchAll(/\brounds?\b[:*\s]*(\d{1,2})\b(?:\s*(?:and|to|,|-)\s*(\d{1,2})\b)?/gi)].flatMap(m => [+m[1], +(m[2] || 0)]));
+  const written = Math.max(...['Fresh review', 'Ambition review'].map(t => sections(notes, t).filter(s => ['Verdict', 'Clean', ...SCORED, PHONE].some(reader(filled(s)))).length)), n = Math.max(0, ...said, written);
+  if (!n) return [];
+  return [n > ROUNDS ? { status: 'FAIL', detail: `${n} rounds are written down in ${file}. Stop redesigning: show the user the best version, both verdicts and the open issues. They decide. A waiver does not count here` } : { status: 'PASS', detail: said.length ? `round ${n} of ${ROUNDS}` : `${n} found. Write "- Review round: ${n}" into ${file}, so that the count is certain` }];
 }
 
 /** The polish round: after the checks are green, before a reviewer or the user sees the page, in every mode. One line for each area. */

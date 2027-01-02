@@ -28,7 +28,7 @@ Sections, then the button. Each `.stop` starts with its heading, because that is
 <p class="land"><a class="land-cta" href="/subscribe">Get Tuesday's issue</a></p>
 ```
 ```css
-.trip, .land { --size: clamp(40px, 5vw, 72px); --lane: clamp(64px, 14vw, 200px); --away: calc(var(--lane) - 10px); --bow: max(0px, var(--away) - var(--size) * 1.35); margin: 0 auto; max-width: 64rem; padding: 0 24px 0 var(--lane); }
+.trip, .land { --size: clamp(40px, 5vw, 72px); --lane: clamp(64px, 14vw, 200px); --away: calc(var(--lane) - 10px); --bow: max(0px, var(--away) - var(--size) * 1.35); margin: 0 auto; max-width: 64rem; padding: 0 28px 0 var(--lane); }
 .trip { position: relative; padding-bottom: var(--size); }                         /* the landing strip, reserved in every version */
 .stop { min-height: 64vh; min-height: 64svh; padding-bottom: 96px; }
 .stop h2 { margin: 0 0 16px; }  .stop p { margin: 0; max-width: 34rem; }

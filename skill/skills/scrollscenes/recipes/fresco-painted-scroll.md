@@ -28,7 +28,7 @@ weight: two pictures, at most 85 KB each on a phone
 ```
 ```css
 .fresco { background: var(--brand-bg, #efe8da); color: var(--brand-ink, #2b2620); }
-.fresco-stage { display: grid; gap: 24px; align-content: center; padding: 64px 24px; }
+.fresco-stage { display: grid; gap: 24px; align-content: center; padding: 64px 28px; }
 .fresco-wall { display: grid; width: min(100%, 72rem, 90svh); margin-inline: auto; }
 .fresco-wall img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
 .fresco.live { height: 260svh; }

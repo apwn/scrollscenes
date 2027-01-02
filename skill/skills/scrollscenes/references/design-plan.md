@@ -16,14 +16,15 @@ Fill in [design-plan-template.md](../assets/design-plan-template.md) as `scrolls
    | C | Light hero, green accent | The workbench: one object is made in front of you |
 
    **At least one is a lighter L2 "Lively" direction,** and each names its level and why it fits, by conversion and readability: [immersion-levels.md](immersion-levels.md), "A lighter direction in every set".
-2. **Make three key frames per direction, in portrait for the phone:** the **hero**, the **mid-scroll climax**, the **conversion moment**. If a direction only works on a wide screen, it is not a direction. The desktop frames are made for the winner only. How, and what it costs: [asset-pipeline.md](asset-pipeline.md), "Concept frames". On a tight cap, one hero frame per direction and one sentence each for the other two.
-3. **Show them side by side** at phone size, with the headline set in the brand's font and one honest weakness each. Say which one you would take. Ask for one choice, not for a mix: a mix of three worlds is a collage.
-4. **Write it down** under `## Directions`: A, B, C, each with its level and "fits because", and `- Chosen direction: B, chosen by the owner, 30 Dec 2026: "the wall, but warmer"`. Without check-ins, choose yourself, write "self-approved" and the reason.
-5. **Tear down the references of the winner.** Take the 2 or 3 sites that do its key move best, and measure those before you plan sizes and timing:
+2. **Show a specific scene, not a mood.** "A woman locks the bakery at 4 am, flour on her sleeves" is a scene. "Warm, artisanal light" is a mood, and every competitor has it. Name who, where, when and what is happening. Keep the hero to a headline, one line and the action.
+3. **Make three key frames per direction, in portrait for the phone:** the **hero**, the **mid-scroll climax**, the **conversion moment**. If a direction only works on a wide screen, it is not a direction. The desktop frames are made for the winner only. How, and what it costs: [asset-pipeline.md](asset-pipeline.md), "Concept frames". On a tight cap, one hero frame per direction and one sentence each for the other two.
+4. **Show them side by side** at phone size, with the headline set in the brand's font and one honest weakness each. Say which one you would take. Ask for one choice, not for a mix: a mix of three worlds is a collage.
+5. **Write it down** under `## Directions`: A, B, C, each with its level and "fits because", and `- Chosen direction: B, chosen by the owner, 30 Dec 2026: "the wall, but warmer"`. Without check-ins, choose yourself, write "self-approved" and the reason.
+6. **Tear down the references of the winner.** Take the 2 or 3 sites that do its key move best, and measure those before you plan sizes and timing:
    ```bash
    node <skill>/scripts/teardown.mjs <url> <url> --chosen "B, the paper wall" --out scrollscenes/teardowns
    ```
-6. Bring `story.md` in line with it: centerpiece, transformations, thread, screenshot moment.
+7. Bring `story.md` in line with it: centerpiece, transformations, thread, screenshot moment.
 
 If the direction changes later, follow "When feedback changes the direction" in [modes-and-intake.md](modes-and-intake.md) before you write code.
 
@@ -87,7 +88,24 @@ On a phone the levels nearly meet, at 30 to 40 px. The drama there comes from th
 **L5: the stage is the headline.** When a full-bleed stage fills the first screen, it does the shouting. Take the "L5 quiet" row, as `lando-norris`, `lusion`, `polestar` and `bang-olufsen` do, and the edge-to-edge padding of 40 px around the stage. Use "L5 poster" only when there is no such stage and the words are the picture. Small does not mean hidden: it is a real h1 in the HTML, readable in the first 3 seconds, with the main action beside it.
 
 ### Spacing
-One scale: **4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160 px**. Small gaps stay fixed. Only section padding and large gaps are fluid.
+One scale: **4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160 px**, plus 28 for the side padding on a phone. Small gaps stay fixed. Only section padding and large gaps are fluid.
+
+**Write it as tokens once and use nothing else.** Every gap on the page names a token. A value typed by hand is how 22, 24 and 26 px end up side by side.
+```css
+:root { --gutter: 28px; --label-head: 8px; --head-body: 16px; --body-source: 12px; --before-data: 48px; --item: 64px; }
+@media (min-width: 768px) { :root { --gutter: 48px; --label-head: 12px; --head-body: 24px; --before-data: 64px; --item: 96px; } }
+```
+
+| Gap | Phone | Desktop |
+|---|---|---|
+| Side padding of a section | 28 to 32 | 32 to 48 |
+| Label to headline | 8 | 12 |
+| Headline to body | 16 | 24 |
+| Body to its source line | 12 | 12 to 16 |
+| Before a chart or a row of numbers | 48 | 64 |
+| Between two items | 64 | 96 |
+
+Charts and rows of numbers need more air than a paragraph: they are read as pictures. The gaps grow from label to item, so the eye sees what belongs together.
 
 | Level | Section padding, top and bottom | Desktop / phone |
 |---|---|---|
@@ -97,7 +115,7 @@ One scale: **4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160 px**. Small gaps stay fi
 | L4, L5 | `clamp(5rem, 3.1429rem + 7.619vw, 10rem)` | 160 / 80 |
 
 - A heading to its text: 16 to 24 px. Text to the next heading: 48 px or more. Between paragraphs: one line of body text.
-- Page gutter 20 px on a phone, 32 to 48 on desktop. Content 1120 to 1280 px wide on product pages. Long text is limited by its measure, not by the container.
+- **Side padding 28 to 32 px on a phone,** the same in every section, 32 to 48 on desktop. 24 is the floor, for text in full-bleed scenes too. A card inside it takes 16 to 24. `craft-lint.mjs` **fails** text under 24 px from either edge, and warns from 24 to 27, above 40, and when sections differ by a few pixels (craft-31), and lists values off the scale (craft-11). Content 1120 to 1280 px wide on product pages. Long text is limited by its measure, not by the container.
 - SS-05 pages may be denser than their level: 80 to 144 px on desktop, 48 to 80 on a phone. Start at 112 / 64.
 - The height of a pinned scene is scroll length, not spacing. It is written in `vh`, `svh` or `lvh`, and the craft lint leaves it out.
 - Set the gaps on the parent, not a margin on every child.
@@ -125,7 +143,8 @@ Answer in the file, in full sentences:
 2. **Which patterns from [anti-slop.md](anti-slop.md) are in it?** Keep one only if the brand already uses it or the content needs it.
 3. **Could a competitor use it by swapping the name and colors?** If so, go back to a truer fact about the brand.
 4. **Is every key scene designed for the phone?** Cover the desktop sketches. Hero, climax, second act and CTA must each still be a scene. "The columns stack" is a no.
-5. **Does it show or explain?** List the scenes and mark each one. More than one in four that only explains: rework the plan now, because the ambition review in Step 8 will fail the page.
+5. **Is the hero a scene with few words?** Say in one sentence what happens in it. Count the words on the first screen, without the header: more than about 30 is a reason to cut.
+6. **Does it show or explain?** List the scenes and mark each one. More than one in four that only explains: rework the plan now, because the ambition review in Step 8 will fail the page.
 
 An honest first answer is often "yes, the layout". A review that changes nothing was probably not a review.
 

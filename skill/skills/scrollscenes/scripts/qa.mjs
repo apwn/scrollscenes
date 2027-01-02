@@ -38,6 +38,8 @@
 // Polish round, in every mode: a full run and --only ambition read "## Polish round" in qa-notes.md. Every area needs a line, and the
 // full run after it is the rerun. So the order is: run, fix, polish, run once more, review. Full runs are listed in <out>/runs.json.
 // Missing is a WARN, and a FAIL when a review is already written down. No waiver counts.
+// Review rounds: at most 2 in one job. A third one in qa-notes.md is a FAIL: stop, and give the user the open issues.
+// Credits: more spent than the cap in intake.md, or anything spent without a cap, is a FAIL. The log in qa-notes.md has a row for each generation.
 // The line before the last counts the tiers. The last line is GATE: PASS or GATE: FAIL.
 // Exit code 0 = PASS, 1 = FAIL, 2 = error.
 import { createHash } from 'node:crypto';
@@ -46,7 +48,8 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { fatal, hostLoad, parse, toUrl, writeJson } from './lib/common.mjs';
-import { PHONE, SCORED, judge, judgePolish, judgeRound } from './lib/review.mjs';
+import { judgeCredits } from './lib/credits.mjs';
+import { PHONE, SCORED, judge, judgePolish, judgeRound, judgeRounds } from './lib/review.mjs';
 import { serve } from './lib/serve.mjs';
 
 const { pos, opts } = parse(import.meta.url, { values: ['--level', '--cta', '--out', '--project', '--brand', '--copy', '--before', '--mode', '--style', '--only'], flags: ['--demo'], min: 1 });
@@ -153,18 +156,20 @@ if (all.every(x => only.includes(x))) {
   const open = asked.filter(q => !new RegExp(`^\\s*[-*]?\\s*\\**${q}\\**:\\**[ \\t]*\\S.{9,}`, 'im').test(review));
   if (open.length) list.push({ suite: 'review', name: 'fresh review is recorded', status: 'NOTE', detail: `no answer in ${notesFile} for: ${open.join(', ')}. See qa-and-polish.md` });
 }
+// Credits: what was allowed, and what was spent. In every mode, because Polish without a cap means 0.
+if (only.includes('ambition')) {
+  const plans = ['intake.md', 'design-plan.md'].map(f => path.join(project, f)).filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n');
+  for (const c of judgeCredits(plans, notes, { polish: mode === 'polish', file: notesFile })) list.push({ suite: 'review', ...c });
+}
 // Polish has no ambition review: its fresh review carries the three scores and the phone verdict, in a full run and with --only ambition.
 if (mode === 'polish' && only.includes('ambition')) for (const c of judgePolish(notes, { file: notesFile })) list.push({ suite: 'review', name: 'clarity, simplicity, visual enough and mobile first', ...c });
 // Ambition: the measured checks and the reviewer's record, in a full run and with --only ambition.
 if (mode !== 'polish' && only.includes('ambition')) {
-  // Credits: what was allowed, and what was spent.
-  const num = s => { const n = s?.replace(/(\d)[,. ](?=\d{3}\b)/g, '$1').match(/\d+/)?.[0]; return n == null ? null : +n; }, line = (md, name) => md.match(new RegExp(`^\\s*[-*]?\\s*\\**${name}[^:\\n]{0,30}:\\**[ \\t]*([^<\\n]+)$`, 'im'))?.[1];
-  const plans = ['intake.md', 'design-plan.md'].map(f => path.join(project, f)).filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n'), cap = num(line(plans, 'Magnific credit cap')), spent = num(line(notes, 'Magnific credits spent'));
-  if (spent == null) list.push({ suite: 'review', name: 'credits spent are logged', status: 'NOTE', detail: `write "- Magnific credits spent: <number>" in ${notesFile}, 0 if none` });
-  else list.push({ suite: 'review', name: 'credits spent are logged', status: cap != null && spent > cap ? 'WARN' : 'PASS', detail: `${spent} spent${cap == null ? ', no cap written down' : `, cap ${cap}`}` });
   const measured = list.filter(c => c.suite === 'ambition' && c.status === 'FAIL').map(c => c.name);
   for (const c of judge(notes, { level: opts.level, measured, file: notesFile })) list.push({ suite: 'review', name: 'ambition review', ...c });
 }
+// Two independent review rounds at most, in every mode. Counted from what the notes say.
+if (only.includes('ambition')) for (const c of judgeRounds(notes, { file: notesFile })) list.push({ suite: 'review', name: 'at most 2 review rounds', ...c });
 // The polish round, and that the checks ran again after it. This run counts as that one, so there is never a need for a third.
 const everything = all.every(x => only.includes(x)), log = path.join(out, 'runs.json'), print = fingerprint(pos[0]);
 let runs = []; try { const old = JSON.parse(fs.readFileSync(log, 'utf8')); if (Array.isArray(old)) runs = old; } catch {} // none yet, or not readable

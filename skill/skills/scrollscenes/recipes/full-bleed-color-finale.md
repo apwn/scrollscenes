@@ -33,7 +33,7 @@ weight: under 2 KB
 ```css
 .finale { position: relative; z-index: 1; --flood: #2b4bff; --on-flood: #f4f1ea; --on-cta: #111215; color: var(--on-flood); }
 .flood { position: absolute; inset: 0; z-index: -1; background: var(--flood); pointer-events: none; }
-.finale-in { display: grid; align-content: center; justify-items: center; gap: 24px; min-height: 100vh; min-height: 100svh; padding: 96px 24px; text-align: center; }
+.finale-in { display: grid; align-content: center; justify-items: center; gap: 24px; min-height: 100vh; min-height: 100svh; padding: 96px 28px; text-align: center; }
 .finale h2 { margin: 0; font-size: clamp(3rem, 9vw, 9rem); line-height: .95; }
 .finale p { margin: 0; max-width: 40ch; }
 .finale-cta { padding: 20px 32px; border-radius: 999px; background: var(--on-flood); color: var(--on-cta); font-weight: 600; text-decoration: none; }

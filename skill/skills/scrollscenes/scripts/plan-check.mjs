@@ -22,6 +22,7 @@
 // Exit code 0 = complete, 1 = something is missing, 2 = error.
 import fs from 'node:fs';
 import path from 'node:path';
+import { judgeCreditPlan } from './lib/credits.mjs';
 import { Report, contrast, fatal, parse, parseColor, writeJson } from './lib/common.mjs';
 
 const { pos, opts } = parse(import.meta.url, { values: ['--mode', '--json'], min: 1 });
@@ -76,6 +77,7 @@ else if (!small && intake != null) r.add('intake.md: Design order', 'PASS', firs
 const cap = [intake, plan].map(md => part(md || '', 'Magnific credit cap')).find(v => v != null && !unfilled(v)), number = cap?.replace(/(\d)[,. ](?=\d{3}\b)/g, '$1').match(/\d+/)?.[0], none = /do not generate|no generation|\bnone\b/i.test(cap || '') || number === '0';
 if (cap == null) r.add('intake.md: Magnific credit cap', small ? 'PASS' : 'FAIL', small ? 'not stated, so it is 0: generate nothing' : 'write "- Magnific credit cap: <number>" or "0, do not generate". Three directions with three frames each cost about 585 credits, one frame each about 195');
 else r.add('intake.md: Magnific credit cap', !!number || none, none ? '0, nothing may be generated' : number ? number + ' credits. Log what was really spent in qa-notes.md' : `"${cap.trim().slice(0, 50)}" names no number`);
+const budget = judgeCreditPlan(intake || '', plan || ''); if (budget && !small) r.add(budget.name, budget.status, budget.detail);
 
 if (brand == null) r.add('brand.md', 'FAIL', 'file is missing: finish Step 2');
 else {

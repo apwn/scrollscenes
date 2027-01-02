@@ -24,7 +24,7 @@ weight: none beyond the content of the two chapters
 </section>
 ```
 ```css
-.curtain-a, .curtain-b { display: grid; align-content: center; gap: 16px; min-height: 70svh; padding: 64px 24px; }
+.curtain-a, .curtain-b { display: grid; align-content: center; gap: 16px; min-height: 70svh; padding: 64px 28px; }
 .curtain-a { background: var(--brand-dark, #14161c); color: var(--brand-on-dark, #f2efe9); }
 .curtain-b { background: var(--brand-bg, #f6f3ec); color: var(--brand-ink, #17181c); }
 .curtain.live { height: 260svh; }

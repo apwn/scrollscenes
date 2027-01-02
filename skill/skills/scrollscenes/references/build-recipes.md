@@ -19,7 +19,7 @@ These are one developer's sites, not a law. But 224 KB of framework is most of a
 ## Phone first
 Write the page for 390 px, without a single width query, until it is right. Then add what more room makes possible:
 ```css
-.scene { display: grid; gap: 24px; padding: 64px 20px; }                 /* the phone: no query */
+.scene { display: grid; gap: 24px; padding: 64px 28px; }                 /* the phone: no query */
 .scene-art { min-height: 60svh; }
 @media (min-width: 800px)  { .scene { grid-template-columns: 5fr 7fr; gap: 64px; padding: 128px 48px; } }
 @media (min-width: 1200px) { .scene-art { min-height: 88svh; } }
@@ -33,7 +33,8 @@ Write the page for 390 px, without a single width query, until it is right. Then
 ## Forms
 Most pages end in a form, and a form nobody tried is the most expensive bug on the page.
 - **Without JavaScript** it still does something: a real `action`, or a `mailto:` link beside it. Never a dead button.
-- **No backend yet?** Keep the front end complete, mark the place with one `TODO`, tell the user, and do not claim that something was sent or stored. visual-qa fills the form in and fails when the page says "Thank you" without a request.
+- **No backend yet?** Keep the front end complete, mark the place with one `TODO:`, tell the user, and do not claim that something was sent or stored. Say on the page that it is a preview. visual-qa fills the form in and fails when the page says "Thank you" without a request.
+- **Third-party list or form service?** Call its API from your server with a restricted key, do not post to its embed. Test with a real inbox: [newsletters.md](newsletters.md), "The form".
 - Real `<label>`s, `type` and `autocomplete` set, 16 px text or more, no placeholder as the label.
 - Five states, all designed:
 

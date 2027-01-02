@@ -40,10 +40,14 @@ A page that explains instead of showing fails here, even when every check above 
 - [ ] The centerpiece is unmistakable in the first 3 seconds **and** at the mid-scroll climax, on desktop and phone.
 - [ ] The climax is made like the scenes before it (photo, film, real product), not line art or text on a color. It is the strongest frame of the page, on desktop and phone.
 - [ ] On a phone, every section that is a scene on the desktop stays one down to its last screen. FAQ included.
+- [ ] **No empty scene** on a phone: no caption stands on mostly empty background without a subject, product or chart. The reviewer answered it with YES and a picture.
 - [ ] It changes 3 to 5 times on the way down, as planned in design-plan.md.
 - [ ] Between 50% and 85% of the scroll something is held, changes or can be used, on desktop and phone.
 - [ ] Next to the strips of the chosen references it does not look timid.
-- [ ] The verdict is in `qa-notes.md` with all six answers, the three scores and the phone verdict, without "narrowly", and `qa.mjs` was run after it.
+- [ ] The verdict is in `qa-notes.md` with all seven answers, the review round, the three scores and the phone verdict, without "narrowly", and `qa.mjs` was run after it.
+
+- [ ] **At most 2 review rounds.** After the second, the best passing version shipped, or the user got both verdicts and the open issues.
+- [ ] Elapsed time is in `qa-notes.md`. About one image (65 credits) was still unspent when the review passed.
 
 ## Before brand, references and concepts (after Step 1, not in Polish)
 - [ ] The user was shown the ICP lines (who, what they feel, the job), the offer, what the product contains, and the top objections.
@@ -62,7 +66,7 @@ A page that explains instead of showing fails here, even when every check above 
 - [ ] Nothing of Step 3 or later was started before that.
 
 ## Before code (Steps 0 to 6)
-- [ ] `intake.md` states a Magnific credit cap, or `0, do not generate`.
+- [ ] `intake.md` states a Magnific credit cap, or `0, do not generate`. Under it stands the plan: images x cost, concept frames included, and about 65 in reserve.
 - [ ] Three different directions were shown, at least one of them a lighter L2, each with the reason why its level fits. One was chosen. Its 2 or 3 key references were torn down with `--chosen`.
 - [ ] Full-screen plates have an approved portrait picture and a wide version made from it, the portrait stretched at most 2.0 times on a phone with 3 pixels per point.
 - [ ] Feedback that changed the direction went into the files first: "Feedback during the build" in `intake.md`.
@@ -88,6 +92,7 @@ craft-lint finds these and prints the values. Look at the page as well: a page c
 - [ ] Two families at most, plus one mono, all with `font-display`. At most two preloads, both used on the first screen.
 - [ ] Body 16 px or more, nothing under 12 px, paragraphs 45 to 75 characters wide.
 - [ ] Display line height 0.90 or more (1.0 in capitals), tracking no tighter than -0.07em.
+- [ ] Side padding on a phone is 28 to 32 px and the same in every section. No text is closer than 24 px to either edge, in full-bleed scenes too (craft-31, FAIL). The gaps label, headline, body, source are tokens. Charts and rows of numbers have extra room above.
 - [ ] Spacing comes from one scale, sections breathe, headings sit closer to their own text than to what is above.
 - [ ] One radius system, inner radius smaller than outer.
 - [ ] Hover and focus 200 ms or less with an ease-out, exits shorter than entrances, stagger 80 ms or less.
@@ -96,22 +101,28 @@ craft-lint finds these and prints the values. Look at the page as well: a page c
 
 ## Clarity and conversion
 - [ ] The hero was built and reviewed alone, on all four screens of `hero-sheet.jpg`.
+- [ ] The hero has few words and shows a specific scene: who, where, what happens. Not a mood.
+- [ ] The h1 names the reader and what they get. It is not the brand name (content-check, `brand-h1`).
 - [ ] At 1280x800 the headline, lede, main action and focal point are on screen together.
 - [ ] A person who has never seen the brand can say what it is and who it is for after 3 seconds.
 - [ ] One primary action, verb plus object, with the same words everywhere. It is asked loudly in one place, and repeated at most once as a quiet text link (content-check, `single-ask`).
 - [ ] The CTA works: the link, form and error states were tried.
+- [ ] The form uses the provider's API with a restricted key on the server, and **a mail arrived in a real inbox**. Until then nobody says that it works.
+- [ ] Thank-you page and success message promise only what is set up (content-check, `promise`). No "free with signup" for public content.
 - [ ] The main objections from Step 1 are answered on the page.
 - [ ] Proof is real and sourced. Illustrative data is labelled.
+- [ ] No AI label, badge, caption or watermark on a generated image (content-check, `image-label`).
 - [ ] Every weight, score or time printed on the page comes from the same quiet QA run as the verdict, with method and compression named.
 - [ ] Generated or batch-written copy: content-check has no open finding, and a person read ten of them in a row.
-- [ ] Magnific credits spent are in `qa-notes.md`, and within the cap.
+- [ ] Every generation is in the credit log of `qa-notes.md` with the running total, and the sum is within the cap.
+- [ ] Placeholders all say `TODO:`, the user knows them, and none is left in what ships (content-check, `leftover` and `example-domain`).
 
 ## Newsletters and content sites
 Details: [newsletters.md](newsletters.md).
 - [ ] It opens with one specific hook, story or quote. Not a topic label.
 - [ ] Every item headline states the takeaway. Reading only the bold text gives the whole picture.
 - [ ] 3 or 4 bullets under the opener sum it up.
-- [ ] Each item says why it matters, in a curator's voice. No hype.
+- [ ] Each item has the curator's own take in 2 to 4 sentences: what happened, why it matters, what to do. Quotes and numbers support it, none stands alone (content-check, `curator-take`). No hype.
 - [ ] Real pictures, and charts in live HTML or SVG: bars start at zero, source and date stand below, one currency or a sourced rate.
 - [ ] At 390 px the sample is under 3 phone screens, shows every recurring part and links to the full one (content-check, `sample-length` and `sample-link`).
 
@@ -120,6 +131,7 @@ Details: [newsletters.md](newsletters.md).
 - [ ] `prefers-reduced-motion: reduce`: posters instead of autoplay video, no parallax, no smooth scroll.
 - [ ] The action is in reach from first paint to the footer, desktop and mobile, as a quiet link in the sticky header (weight check verifies this when `--cta` is given).
 - [ ] Real text, sufficient contrast over video (scrim or gradient), visible focus, keyboard access to every interaction.
+- [ ] Tap areas are 44 px in both directions and do not overlap. Source links that stand alone must be (visual-qa, `tap-source`), links inside a sentence as far as the lines allow.
 - [ ] Touch scrolling is never blocked by canvases or doodle layers.
 - [ ] Works with JavaScript off: posters and all story text in order, CTA links work.
 - [ ] Screenshots at 360, 390, 768 and 1440 px: no horizontal overflow, no console errors, no text over text.
@@ -154,6 +166,7 @@ Put the page next to the brand's current site, or next to `brand.md` in New mode
 - [ ] Open Graph and card tags, with the screenshot moment as the share image.
 - [ ] JSON-LD that matches the page.
 - [ ] Alt text on images; captions or transcript if video carries speech or story.
+- [ ] A made-up address answers 404 with a page of its own, not the homepage with 200 (seo-copy-check, `missing-page`). Asked again on the real host.
 - [ ] sitemap.xml, robots.txt allows crawling, no accidental noindex on live pages.
 - [ ] llms.txt at the root; a short plain-text section answering common questions.
 

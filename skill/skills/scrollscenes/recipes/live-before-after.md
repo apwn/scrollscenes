@@ -33,7 +33,7 @@ weight: 30 to 60 KB per print, only when it comes near the screen
 </section>
 ```
 ```css
-.proof { padding: 80px 24px; }
+.proof { padding: 80px 28px; }
 .pair { display: grid; gap: 24px; }
 .pair > * { margin: 0; }
 .print img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; background: #ddd8cc; }

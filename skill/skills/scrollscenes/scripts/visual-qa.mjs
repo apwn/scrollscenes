@@ -28,10 +28,16 @@
 // without sending anything, sticky bars on the same line, a hero in plain vh, canvases without a name,
 // clip-path reveals that Chrome leaves unpainted, and on phones a pinned scene on top of text in the page flow
 // (one check per scene and screen, so each one needs its own waiver).
+// Tap areas at 390 px, 44 px in both directions, padding and ::after included: a source or citation link that stands alone must have it
+// (FAIL), a link inside a running sentence and any other control should (WARN), and two areas should not overlap (WARN).
+// Empty scenes at 390 px: a caption on an even background that fills the screen, with no subject, is a FAIL. Half a screen of it under a strip
+// of picture is a WARN, and the reviewer decides ("No empty scene"). See lib/empty.mjs.
 // Exit code 0 = no FAIL, 1 = FAIL, 2 = error.
 import fs from 'node:fs';
 import path from 'node:path';
 import { bareCanvas, firstScreen, formTruth, heroInVh, hushedLayers, judgeForm, neverSeen, stickyStacks, unpaintedReveals } from './lib/page-checks.mjs';
+import { emptyCheck, emptyStops } from './lib/empty.mjs';
+import { judgeTargets, readTargets } from './lib/targets.mjs';
 import { DESKTOP, MOBILE, Report, contrast, hostLoad, labels, launch, parse, parseColor, renderedFont, scrollThrough, sheet, toUrl, visit, writeJson } from './lib/common.mjs';
 
 const { pos, opts } = parse(import.meta.url, { values: ['--out', '--cta', '--json', '--focal'], flags: ['--hero'], min: 1 });
@@ -232,10 +238,10 @@ async function main(w, device) {
   if (w === 1440 || w === 390) { res.sticky = await page.evaluate(stickyStacks); res.canvas = await page.evaluate(bareCanvas); }
   if (w === 1440) res.hushed = await page.evaluate(hushedLayers);
   if (w === 390) res.vh = await page.evaluate(heroInVh);
+  if (w === 390) res.targets = await page.evaluate(readTargets);
   if (w === 390) res.page = await page.evaluate(() => ({
     noSize: [...document.images].filter(i => !(i.hasAttribute('width') && i.hasAttribute('height')) && getComputedStyle(i).aspectRatio === 'auto').length,
     zoomOff: /user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0*)?\b/i.test(document.querySelector('meta[name=viewport]')?.content || ''),
-    small: [...document.querySelectorAll('a, button, input, select, summary')].filter(e => { const b = e.getBoundingClientRect(), s = getComputedStyle(e); return b.width && b.height && s.display !== 'inline' && s.visibility !== 'hidden' && +s.opacity > 0.05 && b.width > 2 && (b.height < 24 || b.width < 24); }).map(e => (e.innerText || e.getAttribute('aria-label') || e.tagName).trim().slice(0, 30)),
     smallInput: [...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=range]):not([type=button]):not([type=color]):not([type=file]):not([type=hidden]), select, textarea')].filter(e => e.checkVisibility() && parseFloat(getComputedStyle(e).fontSize) < 16).map(e => e.name || e.type),
     twice: [...new Set([...document.querySelectorAll('[id]')].map(e => e.id).filter((x, i, a) => a.indexOf(x) !== i))],
     dead: [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href').slice(1)).filter(h => h && h !== 'top' && !document.getElementById(decodeURIComponent(h))),
@@ -343,7 +349,7 @@ if (opts.hero) {
 let R;
 try {
   // Three pages at a time keeps a loaded machine responsive.
-  const jobs = [['p390', () => main(390, phone(390))], ['p1440', () => main(1440, DESKTOP)], ['m', () => still(MOBILE, true)], ['d', () => still(DESKTOP, false)], ['nojs', noJs], ['p360', () => main(360, phone(360))], ['p768', () => main(768, { viewport: { width: 768, height: 1024 } })], ['p1024', () => main(1024, { viewport: { width: 1024, height: 768 } })], ['short', () => main(390, phone(390, 664))], ['form', emptyForm], ['p1280', () => first({ viewport: { width: 1280, height: 800 } }, '1280x800')], ['fail', scriptsFail], ['truth', () => formTruth(() => open(MOBILE), visit, url)]];
+  const jobs = [['p390', () => main(390, phone(390))], ['p1440', () => main(1440, DESKTOP)], ['m', () => still(MOBILE, true)], ['d', () => still(DESKTOP, false)], ['nojs', noJs], ['p360', () => main(360, phone(360))], ['p768', () => main(768, { viewport: { width: 768, height: 1024 } })], ['p1024', () => main(1024, { viewport: { width: 1024, height: 768 } })], ['short', () => main(390, phone(390, 664))], ['form', emptyForm], ['p1280', () => first({ viewport: { width: 1280, height: 800 } }, '1280x800')], ['fail', scriptsFail], ['empty', async () => { const { page, close } = await open({ ...MOBILE, deviceScaleFactor: 1 }); await visit(page, url, 600); await scrollThrough(page, 40); const s = await emptyStops(page); await close(); return s; }], ['truth', () => formTruth(() => open(MOBILE), visit, url)]];
   R = {}; await Promise.all([0, 1, 2].map(async () => { for (let j; (j = jobs.shift());) R[j[0]] = await j[1](); }));
 } catch (e) { console.error('ERROR: ' + e.message); await browser.close(); process.exit(2); }
 await browser.close();
@@ -398,7 +404,8 @@ if (P.smallInput.length) r.add('form fields use 16px text or more', 'WARN', few(
 if (R.form) r.add('an empty form gives an answer', R.form.error ? 'WARN' : R.form.answers ? 'PASS' : 'FAIL', R.form.error ? 'could not press the button: ' + R.form.error : R.form.answers ? '' : R.form.sent ? 'it is sent empty' : 'nothing visible happens');
 r.add('zoom is allowed', !P.zoomOff);
 r.add('images have width and height', P.noSize ? 'WARN' : 'PASS', P.noSize ? P.noSize + ' without' : '');
-if (P.small.length) r.add('tap targets at least 24px', 'WARN', few(P.small));
+for (const c of judgeTargets(R.p390.targets)) r.add(...c);
+r.add(...emptyCheck(R.empty));
 r.print();
 if (hostLoad().busy) console.log(`NOTE: ${hostLoad().text}. Early frames may be late.`);
 console.log('Now look at 390-scroll.jpg and 1440-scroll.jpg in ' + (path.relative(process.cwd(), out) || '.') + '. The checks cannot see taste.');

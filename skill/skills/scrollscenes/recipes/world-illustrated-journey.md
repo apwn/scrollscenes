@@ -30,7 +30,7 @@ weight: 40 to 120 KB as SVG, up to 300 KB as pictures
 ```css
 .walk { background: var(--brand-bg-alt, #e9efe4); }
 .walk-track { list-style: none; margin: 0; padding: 0; }
-.walk-track li { padding: 48px 24px; }                       /* final state: a normal list */
+.walk-track li { padding: 48px 28px; }                       /* final state: a normal list */
 .walk.live { height: calc(100svh + var(--way, 200vw)); }
 .walk.live .walk-stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
 .walk.live .walk-track { position: absolute; inset: 0 auto 0 0; display: flex; width: max-content; transform: translate3d(calc(var(--q, 0) * var(--way, 200vw) * -1), 0, 0); }

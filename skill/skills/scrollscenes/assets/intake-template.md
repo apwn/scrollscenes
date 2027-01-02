@@ -10,6 +10,8 @@
 - Limits: <deadline, stack, languages, legal text>
 - Design order: phone first
 - Magnific credit cap: <number, or "0, do not generate". Nothing is generated before this line is filled in>
+- Magnific credits planned: <total, then images x cost, concept frames included: 520, 8 images x 65. Leave out with a cap of 0>
+- Magnific credit reserve: <65, one image kept for fixes, or what the user decided>
 
 (Design order stays "phone first" unless the data about the visitors in Step 1 shows mostly desktop traffic, as for some dev tools. Then write: desktop first, because 78% of visits to the docs are on a desktop (Plausible, Nov 2026).)
 
